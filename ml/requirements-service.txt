@@ -1,0 +1,11 @@
+# Runtime dependencies for the standalone, parse-only inference service.
+# Training dependencies stay in requirements.txt.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+pydantic>=2.9,<3
+onnxruntime>=1.20,<2
+numpy>=1.26,<3
+
+# Test-only (fastapi.testclient uses httpx; no network is used by the tests).
+httpx>=0.27,<1
+pytest>=8.3,<10

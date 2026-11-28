@@ -1,0 +1,37 @@
+{
+  "intents": [
+    "add_stock",
+    "check_stock",
+    "create_delivery",
+    "create_order",
+    "edit_order",
+    "list_deliveries",
+    "list_orders",
+    "mark_delivery_done",
+    "mark_delivery_missed",
+    "undo_last"
+  ],
+  "slots": [
+    "B-CUSTOMER",
+    "B-DATE_EXPR",
+    "B-EDIT_ACTION",
+    "B-LOW_FLAG",
+    "B-ORDER_REF",
+    "B-PRODUCT",
+    "B-QTY",
+    "B-STATUS_FILTER",
+    "B-TIME_EXPR",
+    "B-UNIT",
+    "I-CUSTOMER",
+    "I-DATE_EXPR",
+    "I-EDIT_ACTION",
+    "I-ORDER_REF",
+    "I-PRODUCT",
+    "I-QTY",
+    "I-STATUS_FILTER",
+    "I-TIME_EXPR",
+    "I-UNIT",
+    "O"
+  ],
+  "crf": "sklearn-crfsuite"
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "generated_at": "2026-11-28T16:06:21Z",
+  "tenant_agnostic": true,
+  "golden_used": false,
+  "artifact_size_mb": 0.64,
+  "within_size_budget": true,
+  "approach": "char-ngram-tfidf-logreg + crf-viterbi",
+  "intent_accuracy_dev": 1.0,
+  "intent_quantized": true,
+  "slot_quantized": true,
+  "crf_method": "sklearn-crfsuite",
+  "train_examples": 2571,
+  "dev_examples": 574
+}

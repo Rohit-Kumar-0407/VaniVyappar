@@ -1,0 +1,69 @@
+{
+  "dev": {
+    "rows": 511,
+    "intent_accuracy": 0.9912,
+    "per_language": {
+      "en": 0.9895,
+      "hi": 0.9804,
+      "hi_en": 0.9964
+    },
+    "slot_f1": {
+      "CUSTOMER": 0.75,
+      "DATE_EXPR": 0.8462,
+      "ORDER_REF": 1.0,
+      "PRODUCT": 0.9744,
+      "QTY": 0.96,
+      "STATUS_FILTER": 1.0,
+      "TIME_EXPR": 1.0,
+      "UNIT": 0.8,
+      "overall": 0.9167
+    },
+    "calibration_error": 0.0478
+  },
+  "test": {
+    "rows": 502,
+    "intent_accuracy": 0.9982,
+    "per_language": {
+      "en": 0.9946,
+      "hi": 1.0,
+      "hi_en": 1.0
+    },
+    "slot_f1": {
+      "CUSTOMER": 0.8,
+      "DATE_EXPR": 0.9167,
+      "ORDER_REF": 1.0,
+      "PRODUCT": 0.9744,
+      "QTY": 0.96,
+      "STATUS_FILTER": 1.0,
+      "TIME_EXPR": 1.0,
+      "UNIT": 0.8,
+      "overall": 0.9302
+    },
+    "calibration_error": 0.0576
+  },
+  "golden_report_only": {
+    "rows": 73,
+    "intent_accuracy": 0.9125,
+    "per_language": {
+      "en": 1.0,
+      "hi": 0.875,
+      "hi_en": 0.88
+    },
+    "slot_f1": {
+      "CUSTOMER": 0.8571,
+      "DATE_EXPR": 0.7273,
+      "EDIT_ACTION": 0.0,
+      "LOW_FLAG": 0.0,
+      "ORDER_REF": 0.8889,
+      "PRODUCT": 0.9,
+      "QTY": 0.9434,
+      "STATUS_FILTER": 1.0,
+      "TIME_EXPR": 0.8,
+      "UNIT": 0.9231,
+      "overall": 0.8878
+    },
+    "calibration_error": 0.1515
+  },
+  "latency_p95_ms_30words": 7.98,
+  "meets_budget": true
+}
