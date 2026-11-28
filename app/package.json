@@ -1,0 +1,42 @@
+{
+  "name": "vanivyappar",
+  "version": "0.1.0",
+  "private": true,
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "build:debug": "npx expo run:android",
+    "test": "jest",
+    "lint": "npx eslint .",
+    "typecheck": "npx tsc --noEmit"
+  },
+  "dependencies": {
+    "expo": "~52.0.0",
+    "expo-status-bar": "~2.0.0",
+    "expo-audio": "~1.0.0",
+    "expo-secure-store": "~13.0.0",
+    "expo-document-picker": "~12.0.0",
+    "expo-constants": "~16.0.0",
+    "react": "18.3.1",
+    "react-native": "0.76.0",
+    "@react-navigation/native": "^6.1.18",
+    "@react-navigation/bottom-tabs": "^6.5.20",
+    "@react-navigation/stack": "^6.3.30",
+    "axios": "^1.7.0",
+    "zustand": "^4.5.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.0",
+    "@types/react": "~18.3.0",
+    "@types/react-native": "0.76.0",
+    "typescript": "~5.7.0",
+    "jest": "^29.7.0",
+    "react-native-testing-library": "^12.4.0",
+    "eslint": "^8.57.0",
+    "eslint-config-expo": "^5.1.0",
+    "eslint-plugin-react-native": "^4.1.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0"
+  }
+}

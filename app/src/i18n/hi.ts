@@ -1,0 +1,18 @@
+export default {
+  greeting: "नमस्ते",
+  home: "होम",
+  inventory: "इन्वेंट्री",
+  orders: "ऑर्डर",
+  deliveries: "डिलीवरी",
+  activity: "गतिविधि",
+  speak: "बोलें",
+  submit: "जमा करें",
+  discard: "रद्द करें",
+  missing: "गायब",
+  verify: "सत्यापित करें",
+  verified: "सत्यापित",
+  low_stock: "कम स्टॉक",
+  undo: "पूर्ववत करें",
+  retry: "पुनः प्रयास करें",
+  type_instead: "इसके बजाय टाइप करें",
+} as const;

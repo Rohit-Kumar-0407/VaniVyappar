@@ -1,0 +1,18 @@
+export default {
+  greeting: "Good morning",
+  home: "Home",
+  inventory: "Inventory",
+  orders: "Orders",
+  deliveries: "Deliveries",
+  activity: "Activity",
+  speak: "Speak",
+  submit: "Submit",
+  discard: "Discard",
+  missing: "Missing",
+  verify: "Verify",
+  verified: "Verified",
+  low_stock: "Low stock",
+  undo: "Undo",
+  retry: "Retry",
+  type_instead: "Type instead",
+} as const;

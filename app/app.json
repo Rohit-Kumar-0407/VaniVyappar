@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "VaniVyappar",
+    "slug": "vanivyappar",
+    "version": "0.1.0",
+    "platforms": ["android"],
+    "android": {
+      "package": "com.vanivyappar.app",
+      "permissions": [
+        "RECORD_AUDIO",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      "expo-audio"
+    ]
+  }
+}

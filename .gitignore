@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[c]
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+.eggs/
+*.egg-info/
+.dist/
+build/
+dist/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Node
+node_modules/
+.nuxt/
+.next/
+dist/
+build/
+*.log
+npm-debug.log*
+.yarn-integrity
+.expo/
+*.ipynb
+
+# Expo
+.web/
+.expo-shared/
+*.apk
+*.aab
+
+# ML / Git LFS artifacts
+ml/artifacts/**/*.onnx
+ml/artifacts/**/*.bin
+*.onnx
+*.bin
+
+# OS
+Thumbs.db
