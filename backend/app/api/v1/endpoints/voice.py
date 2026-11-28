@@ -6,6 +6,6 @@ router = APIRouter()
 
 
 @router.post("")
-def transcribe_voice():
+def transcribe_voice() -> dict:
     """multipart audio, mode, language_hint -> transcript + pending action, or read-only results."""
     return {"status": "stub", "note": "implemented in Phase 5"}

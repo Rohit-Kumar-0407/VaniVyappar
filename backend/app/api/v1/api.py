@@ -3,17 +3,17 @@
 from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
-    auth,
-    voice,
-    text,
-    pending,
     actions,
+    auth,
     commits,
+    deliveries,
+    import_products,
     inventory,
     orders,
-    deliveries,
+    pending,
     summary,
-    import_products,
+    text,
+    voice,
 )
 
 api_router = APIRouter()

@@ -1,18 +1,15 @@
 """Alembic environment configuration."""
 
-import asyncio
 from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config, pool
-from sqlalchemy.ext.asyncio import AsyncEngine
 
 from alembic import context
 
-from app.core.config import get_settings
-from app.db.base import Base
-
 # Import all models so they are registered on Base.metadata
 from app import models  # noqa: F401  # noqa: E402
+from app.core.config import get_settings
+from app.db.base import Base
 
 config = context.config
 

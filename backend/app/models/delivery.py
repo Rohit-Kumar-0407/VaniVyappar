@@ -1,6 +1,6 @@
 """Delivery model."""
 
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import ForeignKey, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -9,10 +9,15 @@ from app.db.base import Base
 class Delivery(Base):
     """A scheduled delivery for an order."""
 
-    order_id: Mapped[str] = mapped_column(nullable=False, index=True)
-    scheduled_for: Mapped[str] = mapped_column(nullable=False)  # timestamptz stored as string
+    business_id: Mapped[Uuid] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("businesses.id"), nullable=False, index=True
+    )
+    order_id: Mapped[Uuid] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("orders.id"), nullable=False, index=True
+    )
+    scheduled_for: Mapped[str] = mapped_column(nullable=False)
     window_end: Mapped[str | None] = mapped_column(nullable=True)
-    status: Mapped[str] = mapped_column(nullable=False, default="scheduled")  # scheduled, done, missed, cancelled
+    status: Mapped[str] = mapped_column(nullable=False, default="scheduled")
     notes: Mapped[str | None] = mapped_column(nullable=True)
 
     order: Mapped["Order"] = relationship(back_populates="deliveries")

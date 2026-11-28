@@ -6,5 +6,5 @@ router = APIRouter()
 
 
 @router.get("/daily")
-def daily_summary():
+def daily_summary() -> dict:
     return {"status": "stub", "note": "implemented in Phase 7"}

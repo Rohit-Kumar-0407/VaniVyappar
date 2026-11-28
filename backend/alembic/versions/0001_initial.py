@@ -4,17 +4,18 @@ Revision ID: 0001_initial
 Revises:
 Create Date: 2026-01-01 00:00:00.000000
 """
-from typing import Sequence, Union
+from collections.abc import Sequence
 
 import sqlalchemy as sa
-from alembic import op
 from sqlalchemy.dialects import postgresql
+
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = "0001_initial"
-down_revision: Union[str, None] = None
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | None = None
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
@@ -55,7 +56,7 @@ def upgrade() -> None:
         sa.Column("id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("business_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("name", sa.String(), nullable=False),
-        sa.Column("aliases", postgresql.ARRAY(sa.String()), nullable=False, server_default="{}"),
+        sa.Column("aliases", postgresql.JSONB(astext_type=sa.Text()), nullable=False, server_default="[]"),
         sa.Column("name_key", sa.String(), nullable=False),
         sa.Column("variant", sa.String(), nullable=True),
         sa.Column("brand", sa.String(), nullable=True),
@@ -132,7 +133,7 @@ def upgrade() -> None:
         sa.Column("id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("business_id", postgresql.UUID(as_uuid=True), nullable=False),
         sa.Column("name", sa.String(), nullable=False),
-        sa.Column("aliases", postgresql.ARRAY(sa.String()), nullable=False, server_default="{}"),
+        sa.Column("aliases", postgresql.JSONB(astext_type=sa.Text()), nullable=False, server_default="[]"),
         sa.Column("name_key", sa.String(), nullable=False),
         sa.Column("phone", sa.String(), nullable=True),
         sa.Column("notes", sa.String(), nullable=True),

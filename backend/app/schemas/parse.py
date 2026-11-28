@@ -5,11 +5,11 @@ All validation, normalization, entity matching, and stock math happen in
 deterministic code downstream.
 """
 
-from datetime import datetime
 from typing import Any
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field as PydanticField
+from pydantic import BaseModel, ConfigDict
+from pydantic import Field as PydanticField
 
 
 class Field(BaseModel):

@@ -1,11 +1,11 @@
 """Seed data for a sample grocery wholesaler (deliberately ambiguous names/variants)."""
 
+import uuid
 from decimal import Decimal
 
-from app.db.session import SessionLocal, engine
+from app import models
 from app.db.base import Base
-from app import models  # noqa: F401
-import uuid
+from app.db.session import SessionLocal, engine
 
 SEED_BUSINESS_ID = uuid.UUID("11111111-1111-1111-1111-111111111111")
 

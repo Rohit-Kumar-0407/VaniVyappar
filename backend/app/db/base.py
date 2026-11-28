@@ -1,12 +1,12 @@
 """Base model with UUID PK, business scoping, and timestamps."""
 
+import re
 import uuid
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import DateTime, func
-from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import DeclarativeBase, declared_attr, Mapped, mapped_column
+from sqlalchemy import DateTime, Uuid, func
+from sqlalchemy.orm import DeclarativeBase, Mapped, declared_attr, mapped_column
 
 
 class Base(DeclarativeBase):
@@ -19,16 +19,28 @@ class Base(DeclarativeBase):
     """
 
     @declared_attr.directive
-    def __tablename__(cls) -> str:  # noqa: D401
-        return cls.__name__.lower()
+    def __tablename__(cls) -> str:
+        name = re.sub(r"(?<!^)(?=[A-Z])", "_", cls.__name__).lower()
+        irregular = {
+            "inventory": "inventory",
+            "audit_log": "audit_log",
+            "parse_feedback": "parse_feedback",
+        }
+        if name in irregular:
+            return irregular[name]
+        if name.endswith("y"):
+            return name[:-1] + "ies"
+        if name.endswith("s"):
+            return name + "es"
+        return name + "s"
 
     id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True),
+        Uuid(as_uuid=True),
         primary_key=True,
         default=uuid.uuid4,
     )
     business_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True),
+        Uuid(as_uuid=True),
         nullable=False,
         index=True,
     )

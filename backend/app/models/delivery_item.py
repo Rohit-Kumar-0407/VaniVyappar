@@ -1,7 +1,6 @@
 """Delivery item model (supports partial delivery)."""
 
-from sqlalchemy import Numeric
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import ForeignKey, Numeric, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -10,8 +9,15 @@ from app.db.base import Base
 class DeliveryItem(Base):
     """Quantity delivered for an order item."""
 
-    delivery_id: Mapped[str] = mapped_column(nullable=False, index=True)
-    order_item_id: Mapped[str] = mapped_column(nullable=False, index=True)
+    business_id: Mapped[Uuid] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("businesses.id"), nullable=False, index=True
+    )
+    delivery_id: Mapped[Uuid] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("deliveries.id"), nullable=False, index=True
+    )
+    order_item_id: Mapped[Uuid] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("order_items.id"), nullable=False, index=True
+    )
     quantity_base: Mapped[float] = mapped_column(Numeric(18, 6), nullable=False)
 
     delivery: Mapped["Delivery"] = relationship(back_populates="items")

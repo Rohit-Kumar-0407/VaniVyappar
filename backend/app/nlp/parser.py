@@ -47,7 +47,7 @@ class ModelIntentParser(IntentParser):
                 "The parser cannot run without a trained model (no fallback)."
             )
         try:
-            import onnxruntime as ort  # type: ignore
+            import onnxruntime as ort  # type: ignore[import-not-found]  # noqa: PLC0415
         except ImportError as exc:
             raise ImportError(
                 "onnxruntime is required to run the intent model. "

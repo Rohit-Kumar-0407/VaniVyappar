@@ -1,6 +1,5 @@
 """Smoke test: app imports and settings load (Phase 1 scaffold validation)."""
 
-from app.core.config import get_settings
 
 
 def test_settings_load(settings):

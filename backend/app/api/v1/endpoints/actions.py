@@ -6,5 +6,5 @@ router = APIRouter()
 
 
 @router.post("")
-def ui_action():
+def ui_action() -> dict:
     return {"status": "stub", "note": "implemented in Phase 6"}
