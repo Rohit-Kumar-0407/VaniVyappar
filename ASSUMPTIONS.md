@@ -39,6 +39,9 @@
 
 ## Security / privacy
 - No secrets in repo; `.env.example` only. JWT access + refresh tokens stored in expo-secure-store.
+- PINs hashed with bcrypt; seeded demo owner has PIN `1234` (documented in README, change in production).
+- Access tokens (30 min) and refresh tokens (7 days) are stateless HS256 JWTs; there is no revocation denylist in the MVP. Deactivating a user takes effect on the next request because every request re-reads the user row.
+- Login rate limiting is a per-process in-memory sliding window (5 attempts / 60 s). For multi-worker production, back it with a shared store; the dependency interface stays the same.
 - Audio not stored by default; deleted after transcription; kept locally on device until upload succeeds.
 - README notes audio leaves device to Wispr's cloud; pricing/terms/data handling to be reviewed before production.
 

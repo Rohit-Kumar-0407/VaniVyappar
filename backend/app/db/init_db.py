@@ -4,6 +4,7 @@ import uuid
 from decimal import Decimal
 
 from app import models
+from app.core.security import hash_pin
 from app.db.base import Base
 from app.db.session import SessionLocal, engine
 
@@ -32,7 +33,7 @@ def seed() -> None:
             business_id=SEED_BUSINESS_ID,
             name="Owner",
             phone="9999999999",
-            pin_hash="hash",
+            pin_hash=hash_pin("1234"),
             role="owner",
             active=True,
         )

@@ -1,5 +1,7 @@
 """Transcript model (audio deleted after transcription)."""
 
+from uuid import UUID
+
 from sqlalchemy import ForeignKey, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -9,7 +11,7 @@ from app.db.base import Base
 class Transcript(Base):
     """Speech-to-text result. Audio ref is null by default; audio deleted after transcription."""
 
-    business_id: Mapped[Uuid] = mapped_column(
+    business_id: Mapped[UUID] = mapped_column(
         Uuid(as_uuid=True), ForeignKey("businesses.id"), nullable=False, index=True
     )
     text_raw: Mapped[str] = mapped_column(nullable=False)

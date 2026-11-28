@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 30
     refresh_token_expire_days: int = 7
     bcrypt_rounds: int = 12
+    login_max_attempts: int = 5
+    login_window_seconds: int = 60
 
     # Business
     default_timezone: str = "Asia/Kolkata"

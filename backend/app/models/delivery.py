@@ -1,5 +1,7 @@
 """Delivery model."""
 
+from uuid import UUID
+
 from sqlalchemy import ForeignKey, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -9,10 +11,10 @@ from app.db.base import Base
 class Delivery(Base):
     """A scheduled delivery for an order."""
 
-    business_id: Mapped[Uuid] = mapped_column(
+    business_id: Mapped[UUID] = mapped_column(
         Uuid(as_uuid=True), ForeignKey("businesses.id"), nullable=False, index=True
     )
-    order_id: Mapped[Uuid] = mapped_column(
+    order_id: Mapped[UUID] = mapped_column(
         Uuid(as_uuid=True), ForeignKey("orders.id"), nullable=False, index=True
     )
     scheduled_for: Mapped[str] = mapped_column(nullable=False)
