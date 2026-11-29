@@ -41,11 +41,17 @@ npm-debug.log*
 *.apk
 *.aab
 
-# ML / Git LFS artifacts
-ml/artifacts/**/*.onnx
-ml/artifacts/**/*.bin
+# ML artifacts (tracked via Git LFS, see .gitattributes)
 *.onnx
+!ml/artifacts/**/*.onnx
 *.bin
+!ml/artifacts/**/*.bin
+
+# Project build outputs
+frontend/dist/
+backend/dist/
+backend/coverage/
+frontend/coverage/
 
 # OS
 Thumbs.db

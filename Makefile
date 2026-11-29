@@ -1,51 +1,59 @@
-.PHONY: help dev up down backend-up backend-down test lint typecheck fmt data train eval
+.PHONY: help up down ml-data ml-train ml-eval ml-test backend-test backend-lint frontend-test frontend-build test lint typecheck
 
 help:
-	@echo "VaniVyappar MVP"
-	@echo ""
-	@echo "  make dev        Start backend + Postgres with docker compose"
-	@echo "  make up         Alias for make dev"
-	@echo "  make down       Stop docker compose services"
-	@echo "  make backend-up Start backend only (requires local Postgres)"
-	@echo "  make test       Run backend test suite"
-	@echo "  make lint       Run ruff + eslint"
-	@echo "  make typecheck  Run mypy + tsc"
-	@echo "  make fmt        Run ruff format"
-	@echo "  make data       Generate ML training data"
-	@echo "  make train      Train intent model"
-	@echo "  make eval       Evaluate intent model"
+	@echo "VaniVyappar — three independent projects"
+	@echo "  make up              Start Mongo + ML + backend + frontend"
+	@echo "  make down            Stop all containers"
+	@echo "  make ml-data         Regenerate ML train/dev/test/golden data"
+	@echo "  make ml-train        Train the ONNX int8 artifact"
+	@echo "  make ml-eval         Evaluate the artifact (report-only golden)"
+	@echo "  make ml-test         Run ML pytest suite"
+	@echo "  make backend-test    Run Node/Jest backend suite"
+	@echo "  make backend-lint    Run backend lint"
+	@echo "  make frontend-test   Run Vitest frontend suite"
+	@echo "  make frontend-build  Type-check and build the web app"
+	@echo "  make test            Run all three test suites"
+	@echo "  make lint            Lint backend + frontend"
+	@echo "  make typecheck       Type-check frontend"
 
-# ---------- Docker ----------
-dev up:
+up:
 	docker compose up --build
 
 down:
 	docker compose down
 
-backend-up:
-	cd backend && pip install -r requirements.txt && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-
-# ---------- Backend ----------
-test:
-	cd backend && python -m pytest tests/ -v
-
-lint:
-	cd backend && ruff check .
-	cd app && npx eslint .
-
-typecheck:
-	cd backend && mypy .
-	cd app && npx tsc --noEmit
-
-fmt:
-	cd backend && ruff format .
-
 # ---------- ML ----------
-data:
-	cd ml && python -m data.generate
+ml-data:
+	cd ml && python -m data.generator
 
-train:
+ml-train:
 	cd ml && python -m src.train
 
-eval:
+ml-eval:
 	cd ml && python -m src.eval
+
+ml-test:
+	cd ml && python -m pytest -q
+
+# ---------- Backend ----------
+backend-test:
+	cd backend && npm test
+
+backend-lint:
+	cd backend && npm run lint
+
+# ---------- Frontend ----------
+frontend-test:
+	cd frontend && npm test -- --run
+
+frontend-build:
+	cd frontend && npm run typecheck && npm run build
+
+# ---------- Aggregate ----------
+test: ml-test backend-test frontend-test
+
+lint: backend-lint
+	cd frontend && npm run lint
+
+typecheck:
+	cd frontend && npm run typecheck
