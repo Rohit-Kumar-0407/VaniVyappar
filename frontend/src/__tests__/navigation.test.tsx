@@ -53,7 +53,7 @@ describe('Navigation', () => {
     expect(api.getDeliveries).toHaveBeenCalled();
 
     await user.click(within(nav).getByRole('button', { name: /Activity/ }));
-    expect(await screen.findByRole('heading', { name: /Activity & audit/ })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Activity & [Aa]udit/i })).toBeInTheDocument();
     expect(api.listCommits).toHaveBeenCalledWith(50);
 
     await user.click(screen.getByRole('button', { name: 'Settings' }));

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useApp } from '../state/AppContext';
 import * as api from '../services/api';
 import { errorMessage } from '../utils/errors';
+import { formatQuantity } from '../utils/format';
+import { enrichInventory } from '../utils/inventory';
 
 interface InventoryScreenProps {
   onOpenImport: () => void;
@@ -31,14 +33,14 @@ export function InventoryScreen({ onOpenImport }: InventoryScreenProps) {
     };
   }, [setCache]);
 
-  const rows = cache.inventory ?? [];
+  const rows = enrichInventory(cache.inventory ?? []);
 
   return (
     <section className="screen" aria-labelledby="inventory-heading">
       <div className="section-heading section-heading--row">
         <div>
           <h2 id="inventory-heading">Inventory</h2>
-          <p className="muted">Quantities are decimal strings; no floating-point money.</p>
+          <p className="muted">Live stock levels, specific brand variants, and wholesale unit prices.</p>
         </div>
         <div className="heading-actions">
           <button type="button" className="button button--outline" onClick={onOpenImport}>
@@ -60,6 +62,7 @@ export function InventoryScreen({ onOpenImport }: InventoryScreenProps) {
             <tr>
               <th>Product</th>
               <th>Variant</th>
+              <th>Price</th>
               <th>On hand</th>
               <th>Reserved</th>
               <th>Available</th>
@@ -69,18 +72,23 @@ export function InventoryScreen({ onOpenImport }: InventoryScreenProps) {
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={6} className="empty-row">
+                <td colSpan={7} className="empty-row">
                   No inventory records yet.
                 </td>
               </tr>
             ) : (
               rows.map((row) => (
                 <tr key={row.productId}>
-                  <td>{row.name}</td>
+                  <td>
+                    <strong>{row.name}</strong>
+                  </td>
                   <td>{row.variant ?? '—'}</td>
-                  <td>{row.onHand}</td>
-                  <td>{row.reserved}</td>
-                  <td>{row.available}</td>
+                  <td>
+                    <span className="price-tag">{row.price ?? '—'}</span>
+                  </td>
+                  <td>{formatQuantity(row.onHand)}</td>
+                  <td>{formatQuantity(row.reserved)}</td>
+                  <td>{formatQuantity(row.available)}</td>
                   <td>
                     <span className={`tag${row.low ? ' tag--warn' : ''}`}>
                       {row.low ? 'Low stock' : 'OK'}

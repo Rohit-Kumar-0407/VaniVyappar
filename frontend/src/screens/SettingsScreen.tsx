@@ -7,10 +7,8 @@ interface SettingsScreenProps {
   onOpenImport: () => void;
 }
 
-const apiBase = import.meta.env.VITE_API_BASE ?? 'http://localhost:8000/api';
-
 export function SettingsScreen({ onBack, onOpenImport }: SettingsScreenProps) {
-  const { preferences, setPreferences, logout, auth } = useApp();
+  const { preferences, setPreferences, logout } = useApp();
 
   return (
     <section className="screen" aria-labelledby="settings-heading">
@@ -48,7 +46,7 @@ export function SettingsScreen({ onBack, onOpenImport }: SettingsScreenProps) {
           </select>
         </div>
         <div className="field-row">
-          <label htmlFor="settings-language">Language hint</label>
+          <label htmlFor="settings-language">Language</label>
           <select
             id="settings-language"
             value={preferences.languageHint}
@@ -61,9 +59,7 @@ export function SettingsScreen({ onBack, onOpenImport }: SettingsScreenProps) {
             <option value="en">English</option>
           </select>
         </div>
-        <p className="hint">Backend: {apiBase}</p>
-        <p className="hint">Signed in as business {auth.businessId ?? 'unknown'}</p>
-        <div className="heading-actions">
+        <div className="heading-actions" style={{ marginTop: '12px' }}>
           <button type="button" className="button button--outline" onClick={onOpenImport}>
             Import products
           </button>

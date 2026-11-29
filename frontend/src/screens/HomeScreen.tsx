@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { CommitSummary } from '../components/CommitSummary';
 import { MicButton } from '../components/MicButton';
 import { ReviewCard } from '../components/ReviewCard';
@@ -24,6 +24,65 @@ export function HomeScreen() {
   const [pipeline, setPipeline] = useState<PipelineResponse | null>(null);
   const [edits, setEdits] = useState<Record<string, unknown>>({});
   const [autoConfirmEligible, setAutoConfirmEligible] = useState(false);
+  const [showTypedInput, setShowTypedInput] = useState(false);
+  const [micPermission, setMicPermission] = useState<'prompt' | 'granted' | 'denied' | 'unknown'>('unknown');
+  const [showMicPrompt, setShowMicPrompt] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+    async function checkMicPermission() {
+      try {
+        const alreadyPrompted = window.sessionStorage.getItem('vanivyappar.mic_prompted');
+        if (alreadyPrompted === 'true') {
+          return;
+        }
+
+        if (navigator.permissions && typeof navigator.permissions.query === 'function') {
+          const status = await navigator.permissions.query({ name: 'microphone' as PermissionName });
+          if (!isMounted) return;
+          setMicPermission(status.state as 'prompt' | 'granted' | 'denied');
+          if (status.state === 'prompt') {
+            setShowMicPrompt(true);
+          }
+          status.onchange = () => {
+            if (isMounted) {
+              setMicPermission(status.state as 'prompt' | 'granted' | 'denied');
+              if (status.state === 'granted') setShowMicPrompt(false);
+            }
+          };
+        } else {
+          if (isMounted) setShowMicPrompt(true);
+        }
+      } catch {
+        if (isMounted && window.sessionStorage.getItem('vanivyappar.mic_prompted') !== 'true') {
+          setShowMicPrompt(true);
+        }
+      }
+    }
+
+    void checkMicPermission();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  async function handleRequestPermission() {
+    try {
+      if (navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function') {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach((track) => track.stop());
+        setMicPermission('granted');
+        setShowMicPrompt(false);
+        window.sessionStorage.setItem('vanivyappar.mic_prompted', 'true');
+      } else {
+        setShowMicPrompt(false);
+      }
+    } catch {
+      setMicPermission('denied');
+      setShowMicPrompt(false);
+      window.sessionStorage.setItem('vanivyappar.mic_prompted', 'true');
+    }
+  }
 
   const activeDraft = drafts.find((draft) => draft.status === 'pending') ?? drafts[0] ?? null;
   const fields = useMemo(
@@ -132,13 +191,44 @@ export function HomeScreen() {
   }
 
   return (
-    <section className="screen" aria-labelledby="home-heading">
-      <div className="section-heading">
-        <h2 id="home-heading">Speak or type an instruction</h2>
-        <p className="muted">
-          Audio goes to the backend for transcription; parsing is backend-side only. No spoken replies.
-        </p>
-      </div>
+    <section className="screen screen--home" aria-labelledby="voice-assistant-heading">
+      {/* Microphone Permission Request Modal */}
+      {showMicPrompt ? (
+        <div className="mic-permission-overlay" role="dialog" aria-modal="true" aria-labelledby="mic-permission-title">
+          <div className="mic-permission-card">
+            <div className="mic-permission-icon-wrap" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="22" />
+              </svg>
+            </div>
+            <h3 id="mic-permission-title">Allow Microphone Access</h3>
+            <p className="mic-permission-text">
+              VaniVyappar uses your voice to record orders, update stock, and manage your shop hands-free in Hindi, Hinglish, or English.
+            </p>
+            <div className="mic-permission-actions">
+              <button
+                type="button"
+                className="button button--primary mic-allow-btn"
+                onClick={handleRequestPermission}
+              >
+                🎙️ Allow Microphone Access
+              </button>
+              <button
+                type="button"
+                className="button button--ghost mic-dismiss-btn"
+                onClick={() => {
+                  setShowMicPrompt(false);
+                  window.sessionStorage.setItem('vanivyappar.mic_prompted', 'true');
+                }}
+              >
+                Not Now
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {error ? (
         <p className="alert" role="alert">
@@ -146,96 +236,190 @@ export function HomeScreen() {
         </p>
       ) : null}
 
-      <div className="capture-grid">
-        <div className="panel mic-panel">
-          <MicButton
-            mode={preferences.micMode}
-            onModeChange={(micMode) => setPreferences({ micMode })}
-            onAudio={handleAudio}
-            disabled={busy}
-          />
-          <p className="hint">
-            In hold mode, press and hold; in tap mode, tap once to start and once to stop.
-          </p>
+      <div className="voice-assistant-column">
+        {/* Top Controls: Order Type on left, Choose Language on right, with rounded boxes */}
+        <div className="voice-side-by-side-bar">
+          <div className="control-side-group">
+            <span className="control-side-label">Order Type</span>
+            <div className="control-box-group" role="group" aria-label="Order Type">
+              <button
+                type="button"
+                className={`control-box-btn ${preferences.pipelineMode === 'short' ? 'control-box-btn--active' : ''}`}
+                onClick={() => setPreferences({ pipelineMode: 'short' })}
+                title="Fast single-step command mode"
+              >
+                ⚡ Short Order
+              </button>
+              <button
+                type="button"
+                className={`control-box-btn ${preferences.pipelineMode === 'large' ? 'control-box-btn--active' : ''}`}
+                onClick={() => setPreferences({ pipelineMode: 'large' })}
+                title="Multi-operation or bulk instruction mode"
+              >
+                📦 Large Order
+              </button>
+            </div>
+          </div>
+
+          <div className="control-side-group">
+            <span className="control-side-label">Choose Language</span>
+            <div className="control-box-group" role="group" aria-label="Choose Language">
+              {(
+                [
+                  { id: 'hi_en', label: 'Hinglish' },
+                  { id: 'hi', label: 'हिंदी' },
+                  { id: 'en', label: 'English' },
+                ] as const
+              ).map((lang) => (
+                <button
+                  key={lang.id}
+                  type="button"
+                  className={`control-box-btn ${preferences.languageHint === lang.id ? 'control-box-btn--active' : ''}`}
+                  onClick={() => setPreferences({ languageHint: lang.id as LanguageHint })}
+                >
+                  {lang.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <form className="panel typed-panel" onSubmit={handleTextSubmit}>
-          <label htmlFor="typed-instruction">Typed text fallback</label>
-          <textarea
-            id="typed-instruction"
-            rows={4}
-            value={text}
-            placeholder="e.g. Rahul bhai ko 2 carton chawal do"
-            onChange={(event) => setText(event.target.value)}
-          />
-          <div className="field-row">
-            <label htmlFor="pipeline-mode">Mode</label>
-            <select
-              id="pipeline-mode"
-              value={preferences.pipelineMode}
-              onChange={(event) =>
-                setPreferences({ pipelineMode: event.target.value as Mode })
-              }
-            >
-              <option value="large">Large</option>
-              <option value="short">Short</option>
-            </select>
-            <label htmlFor="language-hint">Language</label>
-            <select
-              id="language-hint"
-              value={preferences.languageHint}
-              onChange={(event) =>
-                setPreferences({ languageHint: event.target.value as LanguageHint })
-              }
-            >
-              <option value="hi_en">Hinglish</option>
-              <option value="hi">Hindi</option>
-              <option value="en">English</option>
-            </select>
+        {/* Dedicated Voice Assistant Card with Big Mic */}
+        <div className="voice-assistant-card">
+          <div className="voice-card-header">
+            <span className="voice-indicator-dot" aria-hidden="true" />
+            <h2 id="voice-assistant-heading" className="voice-card-title">
+              Voice Assistant
+            </h2>
           </div>
-          <label className="checkbox-row">
-            <input
-              type="checkbox"
-              checked={autoConfirmEligible}
-              onChange={(event) => setAutoConfirmEligible(event.target.checked)}
+
+          <p className="voice-card-description">
+            Speak natural operations in Hindi, Hinglish or English. Operations will be verified before saving.
+          </p>
+
+          <div className="voice-mic-stage">
+            <MicButton
+              mode={preferences.micMode}
+              onModeChange={(micMode) => setPreferences({ micMode })}
+              onAudio={handleAudio}
+              disabled={busy}
+              size="large"
+              showModeToggle={false}
             />
-            <span>Short-mode auto-confirm eligible (backend decides; no local auto-write)</span>
-          </label>
-          <button className="button button--green" type="submit" disabled={busy || text.trim() === ''}>
-            Parse text
+          </div>
+
+          {/* Quick Voice Hints */}
+          <div className="voice-hints">
+            <span className="voice-hints-label">Try saying:</span>
+            <div className="voice-hints-list">
+              <span className="voice-hint-chip">"Add 50 bags sugar to inventory"</span>
+              <span className="voice-hint-chip">"Sharmaji ko 20 packet tel bhejo"</span>
+              <span className="voice-hint-chip">"Delivery schedule kal subah 11 baje"</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Collapsible Typing Fallback for Shopkeeper */}
+        <div className="typing-fallback-container">
+          <button
+            type="button"
+            className="typing-toggle-btn"
+            onClick={() => setShowTypedInput((prev) => !prev)}
+            aria-expanded={showTypedInput}
+          >
+            <span className="typing-toggle-content">
+              <svg
+                className="keyboard-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2.5" />
+                <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10" />
+              </svg>
+              <span>{showTypedInput ? 'Hide typed instruction' : 'Type instruction instead'}</span>
+            </span>
+            <span className="toggle-chevron" aria-hidden="true">{showTypedInput ? '▲' : '▼'}</span>
           </button>
-        </form>
-      </div>
 
-      {pipeline ? (
-        <section className="panel" aria-label="Pipeline result">
-          <h3>Transcript</h3>
-          <p>{pipeline.transcript}</p>
-          {pipeline.pending ? null : (
-            <>
-              <h3>Read-only result</h3>
-              <pre className="result-block">{formatValue(pipeline.results)}</pre>
-            </>
+          {showTypedInput && (
+            <form className="panel typed-panel-embedded" onSubmit={handleTextSubmit}>
+              <label htmlFor="typed-instruction">Type instruction in Hindi, Hinglish or English</label>
+              <textarea
+                id="typed-instruction"
+                rows={3}
+                value={text}
+                placeholder="e.g. Rahul bhai ko 2 carton chawal do aur kal 11 baje tak deliver karo"
+                onChange={(event) => setText(event.target.value)}
+              />
+
+              <div className="typed-actions-row">
+                <label className="checkbox-row" style={{ margin: 0 }}>
+                  <input
+                    type="checkbox"
+                    checked={autoConfirmEligible}
+                    onChange={(event) => setAutoConfirmEligible(event.target.checked)}
+                  />
+                  <span>Short-mode auto-confirm eligible</span>
+                </label>
+                <button
+                  className="button button--green"
+                  type="submit"
+                  disabled={busy || text.trim() === ''}
+                >
+                  {busy ? 'Parsing...' : 'Parse Text'}
+                </button>
+              </div>
+            </form>
           )}
-        </section>
-      ) : null}
+        </div>
 
-      {activeDraft ? (
-        <ReviewCard
-          fields={fields}
-          transcript={pipeline?.transcript}
-          summary={activeDraft.summary}
-          warnings={pipeline?.warnings ?? []}
-          busy={busy}
-          onValueChange={handleValueChange}
-          onSubmit={() => void handleSubmitDraft()}
-          onReject={() => void handleReject()}
-        />
-      ) : null}
+        {/* Parsed Result / Transcript */}
+        {pipeline ? (
+          <section className="panel voice-pipeline-result" aria-label="Pipeline result">
+            <div className="transcript-header">
+              <span className="badge badge--green">Transcribed Voice</span>
+            </div>
+            <p className="transcript-quote">"{pipeline.transcript}"</p>
+            {pipeline.pending ? null : (
+              <>
+                <h3 className="result-subheading">Read-only result</h3>
+                <pre className="result-block">{formatValue(pipeline.results)}</pre>
+              </>
+            )}
+          </section>
+        ) : null}
 
-      {lastCommit ? (
-        <CommitSummary commit={lastCommit} busy={busy} onUndo={() => void handleUndo()} />
-      ) : null}
+        {/* Review Card for editable draft verification */}
+        {activeDraft ? (
+          <ReviewCard
+            fields={fields}
+            transcript={pipeline?.transcript}
+            summary={activeDraft.summary}
+            warnings={pipeline?.warnings ?? []}
+            busy={busy}
+            onValueChange={handleValueChange}
+            onSubmit={() => void handleSubmitDraft()}
+            onReject={() => void handleReject()}
+          />
+        ) : null}
+
+        {/* Confirmation Summary with Undo */}
+        {lastCommit ? (
+          <CommitSummary
+            commit={lastCommit}
+            busy={busy}
+            onUndo={() => void handleUndo()}
+            onRecordNext={() => setLastCommit(null)}
+          />
+        ) : null}
+      </div>
     </section>
   );
 }
