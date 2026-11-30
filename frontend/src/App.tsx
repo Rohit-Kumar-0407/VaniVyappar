@@ -1,6 +1,6 @@
 import { AppShell } from './components/AppShell';
 // import { LoginScreen } from './components/LoginScreen';
-import { AppProvider, useApp } from './state/AppContext';
+import { AppProvider } from './state/AppContext';
 
 // function AppContent() {
 //   const { auth } = useApp();

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { FieldCandidate, FieldState } from '../types/api';
+import type { FieldCandidate, FieldState, PendingOut } from '../types/api';
 import {
   candidateLabel,
   formatValue,
@@ -7,12 +7,16 @@ import {
 } from '../utils/review';
 
 interface ReviewCardProps {
+  /** Optional draft context; used for its summary only, never auto-selected. */
+  draft?: PendingOut | null;
   fields: ReviewField[];
   transcript?: string;
   summary?: string | null;
   warnings?: string[];
   busy?: boolean;
   submitLabel?: string;
+  autoConfirmEligible?: boolean;
+  onAutoConfirmToggle?: (enabled: boolean) => void;
   onValueChange: (field: ReviewField, value: unknown) => void;
   onSubmit: () => void;
   onReject?: () => void;
@@ -34,18 +38,22 @@ function sameValue(left: unknown, right: unknown): boolean {
 }
 
 export function ReviewCard({
+  draft,
   fields,
   transcript,
   summary,
   warnings = [],
   busy = false,
   submitLabel = 'Submit',
+  autoConfirmEligible = false,
+  onAutoConfirmToggle,
   onValueChange,
   onSubmit,
   onReject,
 }: ReviewCardProps) {
   // Guessed candidates are never preselected: the map starts empty on every review.
   const [selected, setSelected] = useState<Record<string, unknown>>({});
+  const displaySummary = summary ?? draft?.summary ?? null;
 
   function select(field: ReviewField, candidate: FieldCandidate) {
     setSelected((previous) => ({ ...previous, [field.key]: candidate.value }));
@@ -61,7 +69,7 @@ export function ReviewCard({
       {transcript ? (
         <blockquote className="transcript">“{transcript}”</blockquote>
       ) : null}
-      {summary ? <p className="summary-line">{summary}</p> : null}
+      {displaySummary ? <p className="summary-line">{displaySummary}</p> : null}
       {warnings.length > 0 ? (
         <div className="warning-box" role="status">
           {warnings.map((warning) => (
@@ -110,6 +118,16 @@ export function ReviewCard({
       </ul>
 
       <div className="review-actions">
+        {onAutoConfirmToggle ? (
+          <label className="auto-confirm-toggle">
+            <input
+              type="checkbox"
+              checked={autoConfirmEligible}
+              onChange={(event) => onAutoConfirmToggle(event.target.checked)}
+            />
+            Allow auto-confirm (short orders only)
+          </label>
+        ) : null}
         {onReject ? (
           <button type="button" className="button button--ghost" onClick={onReject} disabled={busy}>
             Reject draft

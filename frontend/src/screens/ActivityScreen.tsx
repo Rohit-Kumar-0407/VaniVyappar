@@ -48,7 +48,7 @@ export const DEMO_COMMITS: CommitOut[] = [
     id: 'cmt-101',
     businessId: 'bus-001',
     status: 'active',
-    summary: 'Scheduled Delivery #1 for Sharma Kirana Store (Tomorrow, 11:00 AM)',
+    summary: 'Scheduled Delivery 1 for Sharma Kirana Store (Tomorrow, 11:00 AM)',
     actor: 'Dispatch Manager',
     createdAt: 'Today, 08:45 AM',
   },

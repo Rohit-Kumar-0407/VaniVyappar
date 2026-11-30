@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import { config as defaultConfig } from './config.js';
+import { config as defaultConfig, featureFlags } from './config.js';
 import { MongoRepository } from './repositories/mongo.js';
 import { createAuthService, createLoginRateLimiter } from './services/auth.js';
 import { createMlClient } from './services/mlClient.js';
@@ -57,7 +57,11 @@ export function createApp(overrides = {}) {
 
   // Public Vercel traffic enters the backend under /api/*, so expose the
   // health check there as well as at the internal /health path.
-  app.get(['/health', '/api/health'], (_req, res) => res.json({ status: 'ok' }));
+  // Health exposes only booleans, never secret values.
+  app.get(['/health', '/api/health'], (_req, res) => res.json({
+    status: 'ok',
+    features: featureFlags(cfg),
+  }));
   app.use('/api/auth', authRouter(deps));
   app.use('/api/text', textRouter(deps));
   app.use('/api/voice', voiceRouter(deps));

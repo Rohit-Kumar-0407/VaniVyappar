@@ -2,12 +2,28 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
+import { LoginScreen } from '../components/LoginScreen';
+import { AppProvider, useApp } from '../state/AppContext';
 import * as api from '../services/api';
 
 vi.mock('../services/api', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../services/api')>();
   return { ...actual, login: vi.fn() };
 });
+
+function AuthStatus() {
+  const { auth } = useApp();
+  return <output data-testid="auth-status">{auth.status}</output>;
+}
+
+function renderLoginScreen() {
+  return render(
+    <AppProvider>
+      <LoginScreen />
+      <AuthStatus />
+    </AppProvider>,
+  );
+}
 
 beforeEach(() => {
   vi.mocked(api.login).mockReset();
@@ -16,16 +32,16 @@ beforeEach(() => {
 });
 
 describe('Login & Signup flows', () => {
-  it('signs in with email/phone and PIN and opens the app shell', async () => {
+  it('signs in with email/phone and PIN and marks the session signed in', async () => {
     vi.mocked(api.login).mockResolvedValue({
       accessToken: 'access-1',
       refreshToken: 'refresh-1',
       businessId: 'biz-1',
     });
     const user = userEvent.setup();
-    render(<App />);
+    renderLoginScreen();
 
-    // Verify "Enter Email / Phone" label
+    expect(screen.getByTestId('auth-status')).toHaveTextContent('signedOut');
     expect(screen.getByLabelText(/enter email \/ phone/i)).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/enter email \/ phone/i), '9999999999');
@@ -33,21 +49,20 @@ describe('Login & Signup flows', () => {
     await user.click(screen.getByRole('button', { name: /sign in/i }));
 
     await waitFor(() => expect(api.login).toHaveBeenCalledWith('9999999999', '1234'));
-    expect(await screen.findByRole('navigation', { name: /primary/i })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /sign in/i })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId('auth-status')).toHaveTextContent('signedIn'));
   });
 
   it('shows an error and stays signed out when login fails', async () => {
     vi.mocked(api.login).mockRejectedValue(new Error('Invalid PIN'));
     const user = userEvent.setup();
-    render(<App />);
+    renderLoginScreen();
 
     await user.type(screen.getByLabelText(/enter email \/ phone/i), '9999999999');
     await user.type(screen.getByLabelText(/pin/i), '0000');
     await user.click(screen.getByRole('button', { name: /sign in/i }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Invalid PIN');
-    expect(screen.queryByRole('navigation', { name: /primary/i })).not.toBeInTheDocument();
+    expect(screen.getByTestId('auth-status')).toHaveTextContent('signedOut');
   });
 
   it('allows full signup flow with shop details, name, email, phone, and PIN', async () => {
@@ -57,7 +72,7 @@ describe('Login & Signup flows', () => {
       businessId: 'biz-signup',
     });
     const user = userEvent.setup();
-    render(<App />);
+    renderLoginScreen();
 
     // Switch to signup
     await user.click(screen.getByRole('button', { name: /let's get started/i }));
@@ -95,23 +110,23 @@ describe('Login & Signup flows', () => {
     // Submit signup
     await user.click(screen.getByRole('button', { name: /^create account$/i }));
 
-    // Opens app shell and header displays custom shop name
-    expect(await screen.findByRole('navigation', { name: /primary/i })).toBeInTheDocument();
-    expect(screen.getByText('Gupta Super Kirana')).toBeInTheDocument();
+    await waitFor(() =>
+      expect(api.login).toHaveBeenCalledWith('9876543210', '4321'),
+    );
+    await waitFor(() => expect(screen.getByTestId('auth-status')).toHaveTextContent('signedIn'));
+    expect(JSON.parse(window.localStorage.getItem('vanivyappar.profile') ?? '{}')).toMatchObject({
+      fullName: 'Rajesh Gupta',
+      shopName: 'Gupta Super Kirana',
+    });
   });
 
   it('prompts for microphone permission upon landing on the voice screen', async () => {
-    vi.mocked(api.login).mockResolvedValue({
-      accessToken: 'access-1',
-      refreshToken: 'refresh-1',
-      businessId: 'biz-1',
-    });
     const user = userEvent.setup();
     render(<App />);
 
-    await user.type(screen.getByLabelText(/enter email \/ phone/i), '9999999999');
-    await user.type(screen.getByLabelText(/pin/i), '1234');
-    await user.click(screen.getByRole('button', { name: /sign in/i }));
+    // Login is intentionally bypassed locally, so the voice screen is reachable directly.
+    const openVoiceBtn = await screen.findByRole('button', { name: /speak order or stock/i });
+    await user.click(openVoiceBtn);
 
     // Microphone permission modal appears
     expect(await screen.findByRole('dialog', { name: /allow microphone access/i })).toBeInTheDocument();

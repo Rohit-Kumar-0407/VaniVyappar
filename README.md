@@ -50,6 +50,20 @@ make up                     # Mongo + ML + backend + frontend
 - Backend API: http://localhost:8000/api
 - ML service: http://localhost:8001/health
 
+### Starting without secrets
+
+A fresh checkout runs with **no API keys**. In development the backend creates
+an ephemeral JWT secret in memory, so sessions simply reset when it restarts.
+Mongo and ML still come from Docker Compose. The health check reports only
+capability flags (`/api/health` → `features.voice`), never secret values. Typed
+text works without Deepgram; `/api/voice` returns a clear `502` until
+`DEEPGRAM_API_KEY` is supplied. To run completely key-free, delete or rename
+`backend/.env` before `make up`.
+
+Production is deliberately stricter: `MONGODB_URI` and `JWT_SECRET` are required
+and missing values fail startup with an explicit error. `DEEPGRAM_API_KEY`
+remains optional at boot so the typed pipeline can still be deployed.
+
 Seeded demo login: phone `9999999999`, PIN `1234` (change for production).
 
 ## Development

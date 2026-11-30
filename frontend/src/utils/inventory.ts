@@ -100,7 +100,7 @@ export function enrichInventory(backendRows: InventoryItem[]): InventoryItem[] {
     return DEFAULT_SUPPLEMENTAL_INVENTORY;
   }
 
-  const enriched = backendRows.map((row) => {
+  const enriched: InventoryItem[] = backendRows.map((row): InventoryItem => {
     let name = row.name;
     let price = row.price ?? '—';
     let variant = row.variant ?? '—';

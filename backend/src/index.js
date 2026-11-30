@@ -1,4 +1,4 @@
-import { config } from './config.js';
+import { config, assertProductionConfig } from './config.js';
 import { connect } from './db/connection.js';
 import { createApp } from './app.js';
 
@@ -8,6 +8,8 @@ import { createApp } from './app.js';
  * by Vercel as ML_SERVICE_URL and read by config.js at runtime.
  */
 let connectionPromise;
+
+assertProductionConfig();
 
 function ensureConnected() {
   if (!connectionPromise) connectionPromise = connect(config.mongoUri);

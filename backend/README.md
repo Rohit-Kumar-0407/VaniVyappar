@@ -73,6 +73,21 @@ All quantities/amounts are decimal strings (6-place base quantization via
   `undo_last` produce no draft; use `PATCH /api/pending/:id` or
   `POST /api/commits/:id/undo` explicitly.
 
+## Secrets and key-free startup
+
+No source file contains a real credential. Runtime configuration reads
+`MONGODB_URI`, `JWT_SECRET`, `DEEPGRAM_API_KEY` and `ML_SERVICE_URL` from the
+environment (local `backend/.env` is git-ignored, Vercel uses dashboard env
+vars).
+
+- Development starts with no keys. `JWT_SECRET` falls back to a random in-memory
+  value, so tokens are invalidated on restart.
+- Deepgram is validated only inside `DeepgramSTT.transcribe()`. With no key,
+  `/api/voice` fails with `502` and typed `/api/text` keeps working.
+- `/api/health` exposes boolean capability flags only, never values.
+- Production requires `MONGODB_URI` and `JWT_SECRET`; startup fails fast with a
+  named list of missing variables.
+
 ## API
 
 See [`docs/API.md`](../docs/API.md) for the exact contract. Routes implemented:

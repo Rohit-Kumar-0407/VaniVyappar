@@ -13,11 +13,29 @@ export interface LoginResponse {
   businessId: string;
 }
 
+export interface TextRequest {
+  text: string;
+  mode: Mode;
+  languageHint: LanguageHint;
+  autoConfirmEligible: boolean;
+}
+
+export interface VoiceRequest {
+  audio: Blob;
+  filename: string;
+  mode: Mode;
+  languageHint: LanguageHint;
+  autoConfirmEligible: boolean;
+}
+
 export interface Candidate {
   value: string;
   label?: string;
   confidence?: number;
 }
+
+/** Review chips are non-binding candidates; the user must tap one to apply it. */
+export type FieldCandidate = Candidate;
 
 export interface ActionItemSpec {
   productId?: string | null;
@@ -46,14 +64,35 @@ export interface ActionSpec {
   [key: string]: unknown;
 }
 
-export interface PipelineParse {
-  intent?: string;
-  mode?: Mode;
-  languageHint?: LanguageHint;
-  actions?: ActionSpec[];
-  warnings?: string[];
-  confidence?: number;
+export interface ActionPayload {
+  actions: ActionSpec[];
+  [key: string]: unknown;
 }
+
+export interface ParseField {
+  value?: unknown;
+  state: FieldState;
+  confidence?: number;
+  candidates?: FieldCandidate[];
+  rawSpan?: string | null;
+  issues?: string[];
+}
+
+export interface ParseIntent {
+  type: string;
+  issues?: string[];
+  fields: Record<string, ParseField>;
+}
+
+/** Exact parse-only contract from the ML service, passed through the backend. */
+export interface ParseResult {
+  language?: LanguageHint | string;
+  intents: ParseIntent[];
+  warnings?: string[];
+}
+
+/** Backwards-compatible alias for older callers. */
+export type PipelineParse = ParseResult;
 
 export interface PendingPatch {
   expectedVersion: number;
@@ -66,7 +105,7 @@ export interface PendingOut {
   businessId: string;
   version: number;
   status: 'pending' | 'confirmed' | 'rejected';
-  payload: Record<string, unknown>;
+  payload: ActionPayload;
   summary?: string | null;
   confidenceSummary?: Record<string, unknown>;
   fieldStates?: Record<string, FieldState>;
@@ -80,6 +119,8 @@ export interface CommitOut {
   businessId: string;
   status: 'active' | 'undone';
   summary?: string | null;
+  actor?: string | null;
+  undoneAt?: string | null;
   undoDeadline?: string | null;
   createdAt?: string;
   [key: string]: unknown;
@@ -87,7 +128,7 @@ export interface CommitOut {
 
 export interface PipelineResponse {
   transcript: string;
-  parse: PipelineParse;
+  parse: ParseResult;
   pending?: PendingOut | null;
   results?: unknown;
   warnings?: string[];
@@ -154,4 +195,16 @@ export interface DailySummary {
   deliveries: number | { count: number; byStatus?: Record<string, number> };
   stockMovements: number | { count: number; byStatus?: Record<string, number> };
   warnings?: string[];
+}
+
+export interface ImportError {
+  row?: number;
+  message: string;
+}
+
+export interface ImportResult {
+  created: number;
+  updated: number;
+  /** Backend currently returns human-readable strings; structured rows are also accepted. */
+  errors: Array<ImportError | string>;
 }

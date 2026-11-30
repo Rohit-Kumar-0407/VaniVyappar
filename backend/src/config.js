@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -7,12 +8,18 @@ const int = (value, fallback) => {
   return Number.isFinite(n) ? n : fallback;
 };
 
+const nodeEnv = process.env.NODE_ENV || 'development';
+// Development can start with no JWT_SECRET. The generated value is process-local
+// only, so tokens stop working on restart. Production must supply its own secret.
+const jwtSecret = process.env.JWT_SECRET
+  || (nodeEnv === 'production' ? '' : randomBytes(32).toString('hex'));
+
 /** Runtime configuration. Secrets come from the environment only. */
 export const config = Object.freeze({
   port: int(process.env.PORT, 8000),
-  nodeEnv: process.env.NODE_ENV || 'development',
+  nodeEnv,
   mongoUri: process.env.MONGODB_URI || 'mongodb://localhost:27017/vanivyappar',
-  jwtSecret: process.env.JWT_SECRET || 'dev-only-insecure-secret-change-me',
+  jwtSecret,
   accessTtl: process.env.ACCESS_TOKEN_TTL || '30m',
   refreshTtl: process.env.REFRESH_TOKEN_TTL || '7d',
   bcryptRounds: int(process.env.BCRYPT_ROUNDS, 10),
@@ -40,3 +47,23 @@ export const config = Object.freeze({
   loginMaxAttempts: 5,
   loginWindowSeconds: 60,
 });
+
+/**
+ * Production must provide real secrets. Development deliberately does not:
+ * this keeps a fresh checkout runnable without any keys.
+ */
+export function assertProductionConfig() {
+  if (config.nodeEnv !== 'production') return;
+  const missing = ['MONGODB_URI', 'JWT_SECRET'].filter((name) => !process.env[name]);
+  if (missing.length > 0) {
+    throw new Error(`Missing required production environment variables: ${missing.join(', ')}`);
+  }
+}
+
+/** Non-secret capability flags for /api/health; values are never exposed. */
+export function featureFlags(cfg = config) {
+  return {
+    auth: Boolean(cfg.jwtSecret),
+    voice: Boolean(cfg.deepgramApiKey),
+  };
+}

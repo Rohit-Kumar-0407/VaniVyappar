@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { enrichInventory, DEFAULT_SUPPLEMENTAL_INVENTORY } from '../utils/inventory';
+import { enrichInventory } from '../utils/inventory';
 import type { InventoryItem } from '../types/api';
 
 describe('enrichInventory', () => {
