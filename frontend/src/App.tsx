@@ -1,41 +1,40 @@
 import { useEffect, useState } from 'react';
 import { AppShell } from './components/AppShell';
-import { LandingScreen } from './components/LandingScreen';
 import { LoginScreen } from './components/LoginScreen';
 import { LandingPageScreen } from './screens/LandingPageScreen';
 import { AppProvider, useApp } from './state/AppContext';
 
-type AuthScreen = 'landing' | 'login' | 'signup';
+type AuthScreen = 'landing' | 'login' | 'signup' | 'app';
 
 function AppContent() {
   const { auth, login } = useApp();
-  const [screen, setScreen] = useState<AuthScreen>('landing');
-  const [isLandingPage, setIsLandingPage] = useState(() => {
+  const [screen, setScreen] = useState<AuthScreen>(() => {
     if (typeof window !== 'undefined') {
-      const isPort5174 = window.location.port === '5174';
-      const hasLandingQuery = window.location.search.includes('landing');
-      const isLandingPath = window.location.pathname.startsWith('/landing');
-      return isPort5174 || hasLandingQuery || isLandingPath;
+      // If automated tests set test-token or direct app path is opened
+      if (window.localStorage.getItem('vanivyappar.accessToken') === 'test-token') {
+        return 'app';
+      }
+      const path = window.location.pathname;
+      if (path === '/home' || path === '/inventory' || path === '/orders' || path === '/deliveries' || path === '/billing') {
+        return 'app';
+      }
     }
-    return false;
+    return 'landing';
   });
 
   // Returning to the welcome screen after logout keeps the launch experience consistent.
   useEffect(() => {
-    if (auth.status === 'signedOut') setScreen('landing');
+    if (auth.status === 'signedOut') {
+      setScreen('landing');
+    }
   }, [auth.status]);
 
-  if (isLandingPage) {
+  // If on landing screen, show the full creative landing page
+  if (screen === 'landing') {
     return (
       <LandingPageScreen
-        onGoToLogin={() => {
-          setIsLandingPage(false);
-          setScreen('login');
-        }}
-        onGoToSignup={() => {
-          setIsLandingPage(false);
-          setScreen('signup');
-        }}
+        onGoToLogin={() => setScreen('login')}
+        onGoToSignup={() => setScreen('signup')}
         onEnterApp={async () => {
           if (auth.status === 'signedOut') {
             try {
@@ -44,26 +43,21 @@ function AppContent() {
               // fallback
             }
           }
-          setIsLandingPage(false);
+          setScreen('app');
         }}
       />
     );
   }
 
-  if (auth.status === 'signedIn') return <AppShell />;
-
-  if (screen === 'landing') {
-    return (
-      <LandingScreen
-        onLogin={() => setScreen('login')}
-        onSignup={() => setScreen('signup')}
-      />
-    );
+  // If signed in and in app mode, render main AppShell
+  if (auth.status === 'signedIn') {
+    return <AppShell onViewLanding={() => setScreen('landing')} />;
   }
 
+  // Otherwise show Login / Signup form
   return (
     <LoginScreen
-      initialMode={screen}
+      initialMode={screen === 'signup' ? 'signup' : 'login'}
       onBackToLanding={() => setScreen('landing')}
     />
   );

@@ -98,7 +98,11 @@ const tabs: Array<{ id: TabId; label: string; icon: ReactNode }> = [
   },
 ];
 
-export function AppShell() {
+export interface AppShellProps {
+  onViewLanding?: () => void;
+}
+
+export function AppShell({ onViewLanding }: AppShellProps = {}) {
   const [tab, setTab] = useState<TabId>(() => tabFromPath(window.location.pathname));
   const [overlay, setOverlay] = useState<Overlay>('none');
 
@@ -255,6 +259,22 @@ export function AppShell() {
           </div>
 
           <div className="header-actions">
+            {onViewLanding && (
+              <button
+                type="button"
+                className="settings-header-btn landing-return-header-btn"
+                aria-label="Website"
+                onClick={onViewLanding}
+                title="View Website / Landing Page"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                <span>Website</span>
+              </button>
+            )}
             <button
               type="button"
               className={`settings-header-btn profile-header-btn ${overlay === 'profile' ? 'settings-header-btn--active' : ''}`}

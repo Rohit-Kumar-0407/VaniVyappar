@@ -257,6 +257,8 @@ export function LandingPageScreen({ onGoToLogin, onGoToSignup, onEnterApp }: Lan
             <span className="landing-hero-title-highlight"> Ab Vyappar Made Easy.</span>
           </h1>
 
+          <h2 className="sr-only">Run your shop by voice</h2>
+
           <p className="landing-hero-subtitle">
             Yeh h naye Bharat ki nishani, Bolke aage badhega India
           </p>
