@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { useApp } from '../state/AppContext';
 import { errorMessage } from '../utils/errors';
+import logoImg from '../assets/vani-vyappar-logo.png';
+import brandTextImg from '../assets/vani-vyappar-text.png';
 
 export function LoginScreen() {
   const { login } = useApp();
@@ -81,10 +83,10 @@ export function LoginScreen() {
       {/* Top Header Bar matching reference layout */}
       <header className="auth-topbar">
         <div className="auth-topbar-brand">
-          <div className="auth-brand-badge" aria-hidden="true" title="VaniVyappar Brand Slot">
-            V
+          <img src={logoImg} alt="VaniVyappar Logo" className="auth-brand-logo-img" />
+          <div className="auth-brand-text-card">
+            <img src={brandTextImg} alt="VaniVyappar" className="auth-brand-text-img" />
           </div>
-          <span className="auth-brand-title">VaniVyappar</span>
         </div>
 
         <div className="auth-topbar-actions">

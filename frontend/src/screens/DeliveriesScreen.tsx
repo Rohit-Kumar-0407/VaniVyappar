@@ -133,7 +133,7 @@ export function DeliveriesScreen() {
                     ) : null}
                   </td>
                   <td>
-                    <span>Order #{row.orderNumber ?? row.orderId ?? '—'}</span>
+                    <span>Order {row.orderNumber ?? row.orderId ?? '—'}</span>
                   </td>
                   <td>{row.scheduledDate ?? row.scheduledTime ?? '—'}</td>
                   <td>

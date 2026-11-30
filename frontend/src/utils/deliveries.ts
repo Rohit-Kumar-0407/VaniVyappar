@@ -7,7 +7,7 @@ export const DEMO_DELIVERIES: Delivery[] = [
     orderNumber: 1,
     customerName: 'Rahul Sharma (Sharma Kirana Store)',
     scheduledDate: 'Tomorrow, 11:00 AM',
-    address: 'Shop #14, Main Mandi Road, Sadar Bazar',
+    address: 'Shop 14, Main Mandi Road, Sadar Bazar',
     priority: 'high',
     status: 'scheduled',
   },

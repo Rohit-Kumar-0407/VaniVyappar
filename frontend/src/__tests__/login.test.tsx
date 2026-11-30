@@ -113,6 +113,10 @@ describe('Login & Signup flows', () => {
     await user.type(screen.getByLabelText(/pin/i), '1234');
     await user.click(screen.getByRole('button', { name: /sign in/i }));
 
+    // Open voice assistant to start voice operations
+    const openVoiceBtn = await screen.findByRole('button', { name: /speak order or stock/i });
+    await user.click(openVoiceBtn);
+
     // Microphone permission modal appears
     expect(await screen.findByRole('dialog', { name: /allow microphone access/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /allow microphone access/i })).toBeInTheDocument();

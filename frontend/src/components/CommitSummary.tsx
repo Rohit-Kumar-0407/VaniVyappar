@@ -57,8 +57,55 @@ export const SAMPLE_INVOICE: InvoiceData = {
   grandTotal: 306,
 };
 
+export const SAMPLE_INVOICE_2: InvoiceData = {
+  storeName: 'Shri Ganesh Kirana & General Store',
+  storeAddress: 'Shop No. 4, Main Market, Subhash Chowk, Ward 12, Pune - 411002',
+  gstin: '27AABCS1429B1Z8',
+  contact: '+91 98201 44521',
+  orderType: 'Large Order',
+  dateStr: 'Today, 10:15 AM',
+  customerName: 'Shri Rajesh Verma',
+  customerPhone: '+91 98234 56789',
+  paymentMethod: 'UPI / ONLINE PAID (GPay)',
+  dispatchSlot: 'Morning Express (10 AM – 1 PM)',
+  items: [
+    {
+      name: 'Fortune Sunlite Refined Sunflower Oil',
+      hindiName: 'फॉर्च्यून सनफ्लावर तेल',
+      quantity: '2 L',
+      rate: 145,
+      amount: 290,
+    },
+    {
+      name: 'Madhur Pure & Hygienic Crystal Sugar',
+      hindiName: 'मधुर शुद्ध चीनी',
+      quantity: '5 kg',
+      rate: 44,
+      amount: 220,
+    },
+    {
+      name: 'India Gate Basmati Rice Feast Rozzana',
+      hindiName: 'बासमती चावल',
+      quantity: '1 kg',
+      rate: 95,
+      amount: 95,
+    },
+    {
+      name: 'Maggi 2-Minute Masala Noodles 4-Pack',
+      hindiName: 'मैगी नूडल्स',
+      quantity: '1 pack',
+      rate: 55,
+      amount: 55,
+    },
+  ],
+  subtotal: 660,
+  discount: 30,
+  grandTotal: 630,
+};
+
 interface CommitSummaryProps {
   commit: CommitOut;
+  invoice?: InvoiceData;
   onUndo?: () => void;
   busy?: boolean;
   onRecordNext?: () => void;
@@ -69,6 +116,7 @@ interface CommitSummaryProps {
 
 export function CommitSummary({
   commit,
+  invoice: customInvoice,
   onUndo,
   busy = false,
   onRecordNext,
@@ -79,7 +127,7 @@ export function CommitSummary({
   const undone = Boolean(commit.undoneAt || commit.status === 'undone');
 
   // Extract or fall back to realistic wholesale invoice data
-  const invoice = SAMPLE_INVOICE;
+  const invoice = customInvoice ?? SAMPLE_INVOICE;
 
   function handleDefaultPrint() {
     if (onPrint) {

@@ -63,8 +63,6 @@ export function InventoryScreen({ onOpenImport }: InventoryScreenProps) {
               <th>Product</th>
               <th>Variant</th>
               <th>Price</th>
-              <th>On hand</th>
-              <th>Reserved</th>
               <th>Available</th>
               <th>Status</th>
             </tr>
@@ -72,7 +70,7 @@ export function InventoryScreen({ onOpenImport }: InventoryScreenProps) {
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={7} className="empty-row">
+                <td colSpan={5} className="empty-row">
                   No inventory records yet.
                 </td>
               </tr>
@@ -86,8 +84,6 @@ export function InventoryScreen({ onOpenImport }: InventoryScreenProps) {
                   <td>
                     <span className="price-tag">{row.price ?? '—'}</span>
                   </td>
-                  <td>{formatQuantity(row.onHand)}</td>
-                  <td>{formatQuantity(row.reserved)}</td>
                   <td>{formatQuantity(row.available)}</td>
                   <td>
                     <span className={`tag${row.low ? ' tag--warn' : ''}`}>

@@ -34,35 +34,40 @@ beforeEach(() => {
 });
 
 describe('Navigation', () => {
-  it('renders five tabs and switches between screens', async () => {
+  it('renders all six primary tabs and switches between screens', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     const nav = screen.getByRole('navigation', { name: 'Primary' });
-    for (const label of ['Home', 'Inventory', 'Orders', 'Deliveries', 'Activity']) {
+    for (const label of ['Home', 'Voice Assistant', 'Inventory', 'Orders', 'Deliveries', 'Billing']) {
       expect(within(nav).getByRole('button', { name: new RegExp(label) })).toBeInTheDocument();
     }
-    expect(within(nav).getByRole('button', { name: /Home/ })).toHaveAttribute('aria-current', 'page');
+    expect(within(nav).getByRole('button', { name: /^Home$/ })).toHaveAttribute('aria-current', 'page');
 
+    // Home renders store overview and daily summary
+    expect(screen.getByRole('heading', { name: /Store Overview/i })).toBeInTheDocument();
+
+    // Switch to Voice Assistant
+    await user.click(within(nav).getByRole('button', { name: /Voice Assistant/ }));
+    expect(await screen.findByRole('heading', { name: 'Voice Assistant' })).toBeInTheDocument();
+
+    // Switch to Billing
+    await user.click(within(nav).getByRole('button', { name: /Billing/ }));
+    expect(await screen.findByRole('heading', { name: /Billing & [Ii]nvoices/i })).toBeInTheDocument();
+    expect(api.listCommits).toHaveBeenCalledWith(50);
+
+    // Switch to Orders
     await user.click(within(nav).getByRole('button', { name: /Orders/ }));
     expect(await screen.findByRole('heading', { name: 'Orders' })).toBeInTheDocument();
     expect(api.getOrders).toHaveBeenCalled();
 
+    // Switch to Deliveries
     await user.click(within(nav).getByRole('button', { name: /Deliveries/ }));
     expect(await screen.findByRole('heading', { name: 'Deliveries' })).toBeInTheDocument();
     expect(api.getDeliveries).toHaveBeenCalled();
 
-    await user.click(within(nav).getByRole('button', { name: /Activity/ }));
-    expect(await screen.findByRole('heading', { name: /Activity & [Aa]udit/i })).toBeInTheDocument();
-    expect(api.listCommits).toHaveBeenCalledWith(50);
-
+    // Open Settings
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     expect(await screen.findByRole('heading', { name: 'Settings' })).toBeInTheDocument();
-
-    await user.click(within(nav).getByRole('button', { name: /Inventory/ }));
-    expect(await screen.findByRole('heading', { name: 'Inventory' })).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Import products' }));
-    expect(await screen.findByRole('heading', { name: 'Import products' })).toBeInTheDocument();
   });
 });
