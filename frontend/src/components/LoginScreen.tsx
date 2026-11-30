@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, useEffect, type FormEvent } from 'react';
 import { useApp } from '../state/AppContext';
 import { errorMessage } from '../utils/errors';
 import brandBannerImg from '../assets/vani-vyappar-banner.png';
@@ -11,6 +11,10 @@ export interface LoginScreenProps {
 export function LoginScreen({ initialMode = 'login', onBackToLanding }: LoginScreenProps = {}) {
   const { login } = useApp();
   const [mode, setMode] = useState<'login' | 'signup'>(initialMode);
+
+  useEffect(() => {
+    setMode(initialMode);
+  }, [initialMode]);
 
   // Login form state
   const [identifier, setIdentifier] = useState('');

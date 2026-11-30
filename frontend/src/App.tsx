@@ -10,7 +10,7 @@ function AppContent() {
   const { auth, login } = useApp();
   const [screen, setScreen] = useState<AuthScreen>(() => {
     if (typeof window !== 'undefined') {
-      // If automated tests set test-token or direct app path is opened
+      // If automated navigation tests set test-token directly in localStorage
       if (window.localStorage.getItem('vanivyappar.accessToken') === 'test-token') {
         return 'app';
       }
@@ -22,14 +22,32 @@ function AppContent() {
     return 'landing';
   });
 
-  // Returning to the welcome screen after logout keeps the launch experience consistent.
+  // When login or signup succeeds, automatically enter the store app
+  useEffect(() => {
+    if (auth.status === 'signedIn' && (screen === 'login' || screen === 'signup')) {
+      setScreen('app');
+    }
+  }, [auth.status, screen]);
+
+  // Returning to the welcome screen after logout keeps the launch experience consistent
   useEffect(() => {
     if (auth.status === 'signedOut') {
       setScreen('landing');
     }
   }, [auth.status]);
 
-  // If on landing screen, show the full creative landing page
+  // 1. Explicit Login / Signup screen
+  if (screen === 'login' || screen === 'signup') {
+    return (
+      <LoginScreen
+        key={screen}
+        initialMode={screen}
+        onBackToLanding={() => setScreen('landing')}
+      />
+    );
+  }
+
+  // 2. Landing Page (Default full website)
   if (screen === 'landing') {
     return (
       <LandingPageScreen
@@ -49,16 +67,26 @@ function AppContent() {
     );
   }
 
-  // If signed in and in app mode, render main AppShell
+  // 3. Store App (AppShell)
   if (auth.status === 'signedIn') {
     return <AppShell onViewLanding={() => setScreen('landing')} />;
   }
 
-  // Otherwise show Login / Signup form
+  // Fallback to landing page
   return (
-    <LoginScreen
-      initialMode={screen === 'signup' ? 'signup' : 'login'}
-      onBackToLanding={() => setScreen('landing')}
+    <LandingPageScreen
+      onGoToLogin={() => setScreen('login')}
+      onGoToSignup={() => setScreen('signup')}
+      onEnterApp={async () => {
+        if (auth.status === 'signedOut') {
+          try {
+            await login('9999999999', '1234');
+          } catch {
+            // fallback
+          }
+        }
+        setScreen('app');
+      }}
     />
   );
 }
