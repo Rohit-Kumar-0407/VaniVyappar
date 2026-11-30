@@ -1,9 +1,9 @@
 :root {
   --mic: #dc3838;
-  --green: #1e8c6e;
+  --green: #24a883;
   --green-dark: #0f513d;
-  --panel-green-bg: #3ecf9e;
-  --panel-green-border: #2bb78c;
+  --panel-green-bg: #8ee4c7;
+  --panel-green-border: #5ccf9f;
   --ink: #17251f;
   --muted: #61726a;
   --bg: #f3f6f3;
@@ -1305,8 +1305,8 @@ thead tr th:last-child {
 
 .home-summary-panel,
 .home-quick-ops-panel {
-  background: var(--panel-green-bg, #3ecf9e) !important;
-  border: 1px solid var(--panel-green-border, #2bb78c) !important;
+  background: var(--panel-green-bg, #8ee4c7) !important;
+  border: 1px solid var(--panel-green-border, #5ccf9f) !important;
   border-radius: 14px;
   box-shadow: 0 4px 16px rgba(34, 157, 121, 0.18);
   width: 100%;
@@ -1316,14 +1316,15 @@ thead tr th:last-child {
 
 .home-summary-panel .home-panel-title,
 .home-quick-ops-panel .home-panel-title {
-  color: #ffffff !important;
-  font-weight: 700;
+  color: #064e3b !important;
+  font-weight: 800;
   letter-spacing: 0.2px;
 }
 
 .home-quick-ops-panel .home-panel-subtitle {
-  color: #bbf7d0 !important;
-  opacity: 0.92;
+  color: #065f46 !important;
+  opacity: 0.95;
+  font-weight: 500;
 }
 
 .pending-review-panel {
@@ -1373,8 +1374,8 @@ thead tr th:last-child {
   gap: 12px;
   padding: 12px 16px;
   margin-top: 8px;
-  background: var(--panel-green-bg, #3ecf9e);
-  border: 1px solid var(--panel-green-border, #2bb78c);
+  background: var(--panel-green-bg, #8ee4c7);
+  border: 1px solid var(--panel-green-border, #5ccf9f);
   border-radius: 12px;
   width: 100%;
   box-sizing: border-box;
@@ -1697,8 +1698,8 @@ thead tr th:last-child {
   width: 100%;
   padding: 13px 20px;
   border-radius: 12px;
-  border: 1px solid var(--panel-green-border, #2bb78c);
-  background: var(--panel-green-bg, #3ecf9e);
+  border: 1px solid var(--panel-green-border, #5ccf9f);
+  background: var(--panel-green-bg, #8ee4c7);
   color: #ffffff;
   font-size: 0.92rem;
   font-weight: 600;
@@ -1761,8 +1762,8 @@ thead tr th:last-child {
    Voice Assistant Screen: Chat History Column
    ============================================================ */
 .voice-chat-history-panel {
-  background: var(--panel-green-bg, #3ecf9e) !important;
-  border: 1px solid var(--panel-green-border, #2bb78c) !important;
+  background: var(--panel-green-bg, #8ee4c7) !important;
+  border: 1px solid var(--panel-green-border, #5ccf9f) !important;
   border-radius: 18px;
   padding: 18px 20px;
   box-shadow: 0 4px 18px rgba(34, 157, 121, 0.18);
@@ -2125,8 +2126,8 @@ thead tr th:last-child {
    Commit Summary / Wholesale Order Receipt Card & Actions
    ============================================================ */
 .panel--customer-receipts {
-  background: var(--panel-green-bg, #3ecf9e) !important;
-  border: 1px solid var(--panel-green-border, #2bb78c) !important;
+  background: var(--panel-green-bg, #8ee4c7) !important;
+  border: 1px solid var(--panel-green-border, #5ccf9f) !important;
   border-radius: 14px;
   box-shadow: 0 4px 16px rgba(34, 157, 121, 0.18);
   width: 100%;
@@ -2135,46 +2136,47 @@ thead tr th:last-child {
 }
 
 .panel--customer-receipts #receipts-heading {
-  color: #ffffff !important;
-  font-weight: 700;
+  color: #064e3b !important;
+  font-weight: 800;
   letter-spacing: 0.2px;
 }
 
 .panel--customer-receipts .muted {
-  color: #bbf7d0 !important;
-  opacity: 0.94;
+  color: #065f46 !important;
+  opacity: 0.95;
+  font-weight: 500;
 }
 
 .panel--customer-receipts .control-box-group {
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(6, 78, 59, 0.12);
+  border: 1px solid rgba(6, 78, 59, 0.2);
   padding: 4px;
   border-radius: 999px;
   gap: 4px;
 }
 
 .panel--customer-receipts .control-box-btn {
-  color: rgba(255, 255, 255, 0.88);
+  color: #064e3b;
   border: none;
   background: transparent;
   padding: 5px 12px;
   border-radius: 999px;
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .panel--customer-receipts .control-box-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
+  color: #022c22;
+  background: rgba(6, 78, 59, 0.08);
 }
 
 .panel--customer-receipts .control-box-btn--active {
   background: #ffffff !important;
-  color: #176b52 !important;
-  font-weight: 700;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  color: #064e3b !important;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(6, 78, 59, 0.2);
 }
 
 .panel--customer-receipts .receipt-card {
@@ -2626,7 +2628,7 @@ thead tr th:last-child {
 
 .activity-metric-qr-wrapper {
   background: #ffffff;
-  border: 1.5px solid var(--panel-green-border, #2bb78c);
+  border: 1.5px solid var(--panel-green-border, #5ccf9f);
   border-radius: 8px;
   padding: 2px;
   display: flex;
@@ -2691,7 +2693,7 @@ thead tr th:last-child {
   width: 100%;
   text-align: center;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-  border: 2px solid var(--panel-green-border, #2bb78c);
+  border: 2px solid var(--panel-green-border, #5ccf9f);
   animation: qrModalPop 0.2s ease-out;
 }
 
@@ -2744,7 +2746,7 @@ thead tr th:last-child {
   background: #f0fdf4;
   padding: 16px;
   border-radius: 16px;
-  border: 2px dashed #3ecf9e;
+  border: 2px dashed #8ee4c7;
   display: inline-block;
   margin: 8px auto 16px;
 }
@@ -2948,9 +2950,9 @@ thead tr th:last-child {
 }
 
 .landing-btn--primary {
-  background: #3ecf9e;
+  background: #8ee4c7;
   color: #ffffff;
-  border: 1px solid #2bb78c;
+  border: 1px solid #5ccf9f;
   box-shadow: 0 2px 8px rgba(34, 157, 121, 0.3);
 }
 
@@ -3050,9 +3052,9 @@ thead tr th:last-child {
 }
 
 .landing-hero-cta-btn--primary {
-  background: #3ecf9e;
+  background: #8ee4c7;
   color: #ffffff;
-  border: 1px solid #2bb78c;
+  border: 1px solid #5ccf9f;
   box-shadow: 0 4px 18px rgba(34, 157, 121, 0.45);
 }
 
@@ -3180,7 +3182,7 @@ thead tr th:last-child {
 .landing-why-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 20px rgba(23, 107, 82, 0.08);
-  border-color: #3ecf9e;
+  border-color: #8ee4c7;
 }
 
 .landing-why-icon-badge {
@@ -3283,12 +3285,12 @@ thead tr th:last-child {
 
 .landing-demo-scenario-btn:hover {
   background: #f0fdf4;
-  border-color: #3ecf9e;
+  border-color: #8ee4c7;
 }
 
 .landing-demo-scenario-btn--active {
   background: #ecfdf5;
-  border-color: #3ecf9e;
+  border-color: #8ee4c7;
   box-shadow: 0 2px 10px rgba(34, 157, 121, 0.18);
 }
 
@@ -3359,8 +3361,8 @@ thead tr th:last-child {
 
 /* Right Column Execution Card */
 .landing-demo-execution-card {
-  background: var(--panel-green-bg, #3ecf9e);
-  border: 1px solid var(--panel-green-border, #2bb78c);
+  background: var(--panel-green-bg, #8ee4c7);
+  border: 1px solid var(--panel-green-border, #5ccf9f);
   border-radius: 16px;
   padding: 20px;
   color: #ffffff;
@@ -3587,7 +3589,7 @@ thead tr th:last-child {
 
 .landing-roi-slider {
   width: 100%;
-  accent-color: #3ecf9e;
+  accent-color: #8ee4c7;
   cursor: pointer;
   height: 8px;
 }
@@ -3751,9 +3753,9 @@ thead tr th:last-child {
 }
 
 .landing-final-btn--primary {
-  background: #3ecf9e;
+  background: #8ee4c7;
   color: #ffffff;
-  border: 1px solid #2bb78c;
+  border: 1px solid #5ccf9f;
   box-shadow: 0 4px 18px rgba(34, 157, 121, 0.45);
 }
 
