@@ -26,7 +26,7 @@ ml/         Python 3.11+ training + FastAPI inference service (parse only)
    is recorded.
 6. **Voice in, visual out.** No spoken replies, no voice confirmation.
 7. **One implementation per interface.** No MockSTT, no external LLM API.
-   STT is Wispr Flow only, called by the backend so the API key stays server-side.
+   STT is Deepgram only, called by the backend so the API key stays server-side.
 8. **No money floats.** Quantities are decimal strings handled by `decimal.js`
    in Node; never JavaScript `number`.
 
@@ -34,7 +34,7 @@ ml/         Python 3.11+ training + FastAPI inference service (parse only)
 
 ```
 Browser (mic / typing)
-   -> backend /api/voice   -> Wispr Flow REST API (server-side key)
+   -> backend /api/voice   -> Deepgram listen REST API (server-side key)
    -> backend /api/text    -> ml /parse (ONNX int8, local CPU)
    -> backend deterministic resolver -> pending draft (MongoDB)
    -> user reviews and taps Submit -> atomic commit + summary

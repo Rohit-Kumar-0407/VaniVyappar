@@ -49,7 +49,7 @@ span text and states only; it does not know tenant IDs.
   {"text":"...","mode":"large","languageHint":"hi_en","autoConfirmEligible":false}
   ```
 - `POST /api/voice` `multipart/form-data`: `audio` (16 kHz mono WAV), `mode`,
-  `languageHint`, `autoConfirmEligible`. Backend calls Wispr Flow and deletes
+  `languageHint`, `autoConfirmEligible`. Backend calls Deepgram and deletes
   audio after transcription.
 - Both return:
   ```json
@@ -103,4 +103,6 @@ Action types: `add_stock`, `create_order`, `cancel_order`, `create_delivery`,
 ## 3. Frontend (`frontend`)
 
 Uses only the backend API above. The ML service is never called from the
-browser. Environment: `VITE_API_BASE=http://localhost:8000/api`.
+browser. The default base is the same-origin `/api` path, rewritten to the
+backend by Vercel and proxied to `localhost:8000` by local Vite/nginx. Override
+with `VITE_API_BASE` only when the API is on a different origin.

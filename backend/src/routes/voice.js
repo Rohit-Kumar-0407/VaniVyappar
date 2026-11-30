@@ -16,7 +16,7 @@ export function voiceRouter(deps) {
       if (!audio) throw new ValidationError('audio file is required');
       const hint = String(req.body.languageHint ?? 'hi');
       const textRequest = textRequestSchema.parse({
-        text: 'x', // placeholder; replaced by Wispr transcript below
+        text: 'x', // placeholder; replaced by the Deepgram transcript below
         mode: req.body.mode ?? 'large',
         languageHint: hint,
         autoConfirmEligible: String(req.body.autoConfirmEligible ?? 'false') === 'true',

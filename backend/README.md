@@ -33,7 +33,7 @@ docker run --env-file .env -p 8000:8000 vanivyappar-backend
 | `npm start` | `node src/server.js` |
 | `npm run seed` | Seed the demo business, owner, products, customers and inventory |
 | `npm test` | Full Jest suite (live STT excluded) |
-| `npm run test:live` | Opt-in real Wispr Flow test (`LIVE_STT=1 LIVE_AUDIO_PATH=...`) |
+| `npm run test:live` | Opt-in real Deepgram test (`LIVE_STT=1 LIVE_AUDIO_PATH=...`) |
 | `npm run lint` | ESLint 9 flat config |
 
 ## Architecture
@@ -52,8 +52,8 @@ docker run --env-file .env -p 8000:8000 vanivyappar-backend
   commit recipes and guarded undo recipes.
 - `src/services/mlClient.js` – the only ML integration: `POST {ML_SERVICE_URL}/parse`
   with `{text, language}`; upstream failure is a `502`, with no fallback parser.
-- `src/services/stt.js` – one production implementation: Wispr Flow Voice
-  Interface API. The key stays server-side and audio is memory-only.
+- `src/services/stt.js` – one production implementation: Deepgram Pre-Recorded
+  REST API. The key stays server-side and audio is memory-only.
 - `src/repositories/mongo.js` – every query is `businessId`-scoped; commits run
   in a Mongo transaction when the deployment supports them.
 
@@ -99,4 +99,4 @@ under test is the real backend code. `live.test.js` is skipped unless
   (no formulas, styles or multi-sheet workbooks).
 - Login rate limiting is per process; use a shared store for multi-worker
   deployments.
-- The Wispr live test requires a real `WISPR_API_KEY` and a local audio file.
+- The Deepgram live test requires a real `DEEPGRAM_API_KEY` and a local audio file.

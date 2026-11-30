@@ -29,9 +29,9 @@
 - Where MongoDB transactions are unavailable, commits use deterministic ordered writes plus audit records; undo refuses with `cannot undo:` if state changed.
 
 ## STT
-- Wispr Flow Voice Interface API only. Backend-mediated: browser uploads audio to `/api/voice`; backend calls Wispr with `WISPR_API_KEY` from env.
-- Official REST endpoint: `https://platform-api.wisprflow.ai/api/v1/dash/api`, Bearer API key, base64 16 kHz WAV, `language` array. No unofficial SDK.
-- Language hints: `hi` and `en`; Hinglish follows auto-detect/code-switching behavior.
+- Deepgram Pre-Recorded REST API only. Backend-mediated: browser uploads audio to `/api/voice`; backend calls Deepgram with `DEEPGRAM_API_KEY` from env.
+- Official REST endpoint: `https://api.deepgram.com/v1/listen`, `Authorization: Token <key>`, raw 16 kHz WAV body, `model=nova-3&smart_format=true`. No unofficial SDK.
+- Language hints: `hi` and `en` are passed as `language`; `hi_en` uses Nova-3 multilingual `language=multi` with `hi`/`en` hints.
 - No MockSTT. Unit tests stub the HTTP layer; one `live.test.js` runs only with LIVE_STT=1 and a real key.
 - Audio is deleted after transcription; never persisted server-side.
 
@@ -50,7 +50,7 @@
 
 ## Security / privacy
 - No secrets in repo; `.env.example` files only.
-- README notes audio leaves the browser to Wispr's cloud; review pricing/terms/data handling before production.
+- README notes audio leaves the browser to Deepgram's cloud; review pricing/terms/data handling before production.
 - Audit log records transcript, drafts, commits, undo, and parse feedback (corrections only; no automated retraining).
 
 ## Testing

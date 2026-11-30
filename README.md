@@ -14,7 +14,7 @@ status; review the parsed result visually; tap to commit; undo when needed.
 | Directory | Stack | Port | Responsibility |
 |-----------|-------|------|----------------|
 | [`ml/`](ml/README.md) | Python, scikit-learn + CRF, ONNX int8, FastAPI | 8001 | **Parse only** — clause intents + character spans |
-| [`backend/`](backend/README.md) | Node.js, Express, MongoDB, TypeScript/JS | 8000 | Auth, Wispr STT, deterministic resolution, drafts, commits, undo, audit, read APIs |
+| [`backend/`](backend/README.md) | Node.js, Express, MongoDB, TypeScript/JS | 8000 | Auth, Deepgram STT, deterministic resolution, drafts, commits, undo, audit, read APIs |
 | [`frontend/`](frontend/README.md) | React 18, TypeScript, Vite | 8080 (nginx) | Web UI; Flutter wrapper planned later |
 
 The browser **never** calls the ML service directly. All cross-project
@@ -29,7 +29,7 @@ communication goes through the contract in [`docs/API.md`](docs/API.md).
 3. Tap-only confirmation (except eligible Short-mode auto-confirm).
 4. Review before commit; undo after commit; full audit trail.
 5. Voice in, visual out — no spoken replies or voice confirmation.
-6. One implementation per interface: Wispr Flow STT only, local ONNX parser
+6. One implementation per interface: Deepgram STT only, local ONNX parser
    only, no external LLM API, no mock parser.
 7. Decimal arithmetic only (`decimal.js`), never floating-point money.
 8. Every query is tenant-scoped by `businessId`.
@@ -39,10 +39,10 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the request flow and
 
 ## Quick start
 
-Requires Docker Desktop and a Wispr Flow API key.
+Requires Docker Desktop and a Deepgram API key.
 
 ```bash
-cp .env.example .env        # fill in WISPR_API_KEY and JWT_SECRET
+cp .env.example .env        # fill in DEEPGRAM_API_KEY and JWT_SECRET
 make up                     # Mongo + ML + backend + frontend
 ```
 

@@ -16,7 +16,9 @@ import type {
   VoiceRequest,
 } from '../types/api';
 
-const DEFAULT_API_BASE = 'http://localhost:8000/api';
+// Same-origin public path. Vercel rewrites /api/* to the backend service;
+// local Vite dev proxies it to localhost:8000 (see vite.config.ts).
+const DEFAULT_API_BASE = '/api';
 const ACCESS_TOKEN_KEY = 'vanivyappar.accessToken';
 const REFRESH_TOKEN_KEY = 'vanivyappar.refreshToken';
 const BUSINESS_ID_KEY = 'vanivyappar.businessId';

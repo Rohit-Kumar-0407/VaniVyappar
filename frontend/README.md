@@ -47,9 +47,9 @@ Demo login (backend seed): phone `9999999999`, PIN `1234`.
   summary and the activity log.
 - Access/refresh tokens and preferences are stored in `localStorage` for the
   web MVP. A Flutter wrapper should move tokens to platform secure storage.
-- Audio leaves the browser and is transcribed by the backend through Wispr
-  Flow; the backend deletes it after transcription. Review privacy/pricing
-  before production use.
+- Audio leaves the browser and is transcribed by the backend through Deepgram;
+  the backend deletes it after transcription. Review privacy/pricing before
+  production use.
 
 ## Docker
 

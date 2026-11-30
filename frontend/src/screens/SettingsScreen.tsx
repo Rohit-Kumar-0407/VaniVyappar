@@ -71,7 +71,7 @@ export function SettingsScreen({ onBack, onOpenImport }: SettingsScreenProps) {
       <div className="panel">
         <h3>Privacy &amp; scope</h3>
         <p className="muted">
-          Audio leaves this device and is transcribed by the backend via Wispr Flow; it is deleted
+          Audio leaves this device and is transcribed by the backend via Deepgram; it is deleted
           after transcription. There is no voice confirmation or spoken reply, no external LLM,
           and the browser never calls the ML service directly.
         </p>

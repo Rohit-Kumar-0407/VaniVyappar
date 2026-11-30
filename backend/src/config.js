@@ -18,12 +18,14 @@ export const config = Object.freeze({
   bcryptRounds: int(process.env.BCRYPT_ROUNDS, 10),
   mlUrl: (process.env.ML_SERVICE_URL || 'http://localhost:8001').replace(/\/+$/, ''),
   mlTimeoutMs: int(process.env.ML_TIMEOUT_MS, 5000),
-  wisprApiKey: process.env.WISPR_API_KEY || '',
-  wisprApiUrl:
-    process.env.WISPR_API_URL ||
-    'https://platform-api.wisprflow.ai/api/v1/dash/api',
-  wisprTimeoutMs: int(process.env.WISPR_TIMEOUT_MS, 60000),
-  wisprMaxRetries: int(process.env.WISPR_MAX_RETRIES, 3),
+  deepgramApiKey: process.env.DEEPGRAM_API_KEY || '',
+  deepgramApiUrl:
+    process.env.DEEPGRAM_API_URL ||
+    'https://api.deepgram.com/v1/listen',
+  deepgramModel: process.env.DEEPGRAM_MODEL || 'nova-3',
+  deepgramTimeoutMs: int(process.env.DEEPGRAM_TIMEOUT_MS, 60000),
+  deepgramMaxRetries: int(process.env.DEEPGRAM_MAX_RETRIES, 3),
+  deepgramRetryDelayMs: int(process.env.DEEPGRAM_RETRY_DELAY_MS, 250),
   timezone: process.env.DEFAULT_TIMEZONE || 'Asia/Kolkata',
   businessHoursStart: process.env.BUSINESS_HOURS_START || '09:00',
   businessHoursEnd: process.env.BUSINESS_HOURS_END || '21:00',

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "VaniVyappar MERN backend: auth, Wispr STT, deterministic parse-to-action pipeline, drafts, commits, undo, audit.",
+  "description": "VaniVyappar MERN backend: auth, Deepgram STT, deterministic parse-to-action pipeline, drafts, commits, undo, audit.",
   "engines": {
     "node": ">=20"
   },

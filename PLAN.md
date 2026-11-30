@@ -11,7 +11,7 @@ Three independent projects, one thin root orchestration layer:
 | Project | Stack | Runs on | Owns |
 |---------|-------|---------|------|
 | `ml/` | Python 3.11+, scikit-learn, CRF, ONNX int8, FastAPI | port 8001 | training, evaluation, `POST /parse` only |
-| `backend/` | Node.js 20+, Express, MongoDB/Mongoose, Jest | port 8000 | auth, Wispr STT, deterministic resolvers, drafts, commits, undo, audit, read APIs |
+| `backend/` | Node.js 20+, Express, MongoDB/Mongoose, Jest | port 8000 | auth, Deepgram STT, deterministic resolvers, drafts, commits, undo, audit, read APIs |
 | `frontend/` | React 18 + TypeScript + Vite, Vitest/RTL | port 5173 | web UI, later wrapped with Flutter |
 
 The browser never calls the ML service directly. See `docs/API.md` for the
@@ -26,7 +26,7 @@ exact request/response contract.
 3. Tap-only confirmation, except eligible Short-mode auto-confirm.
 4. Review before commit; undo after commit; full audit trail.
 5. Voice in, visual out. No spoken replies or voice confirmation.
-6. One implementation per interface: Wispr Flow STT only, local ONNX parser
+6. One implementation per interface: Deepgram STT only, local ONNX parser
    only, no external LLM API, no MockSTT.
 7. Decimal arithmetic only (`decimal.js` in Node), never floating point money.
 8. Tenant scoping on every query; no cross-business reads.
@@ -36,7 +36,7 @@ exact request/response contract.
 | Phase | Goal | Deliverables | Commit message |
 |-------|------|--------------|----------------|
 | M1 | Independent ML service | `ml/service/`, `/parse`, `/health`, `/model/info`, tests, README, Dockerfile, `.env.example`, artifact v1 | `feat: standalone python ML parse service` |
-| M2 | MERN backend (core + lifecycle) | Express app, Mongo models, auth, WisprFlowSTT, `/api/text`, `/api/voice`, deterministic resolvers, pending drafts, confirm/undo, idempotency, audit, read APIs, daily summary, CSV import, 73-case golden suite | `feat: standalone MERN backend with deterministic pipeline` |
+| M2 | MERN backend (core + lifecycle) | Express app, Mongo models, auth, DeepgramSTT, `/api/text`, `/api/voice`, deterministic resolvers, pending drafts, confirm/undo, idempotency, audit, read APIs, daily summary, CSV import, 73-case golden suite | `feat: standalone MERN backend with deterministic pipeline` |
 | M3 | React web frontend | Vite app, 5-tab nav, mic, review, submission summary, undo, inventory/orders/deliveries, tests | `feat: standalone React web frontend` |
 | M4 | Integration & docs | docker-compose, Makefile, root README, privacy/setup notes, end-to-end smoke test | `docs: integration setup and MERN architecture` |
 
