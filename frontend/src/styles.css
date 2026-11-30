@@ -1,9 +1,9 @@
 :root {
   --mic: #dc3838;
-  --green: #176b52;
+  --green: #1e8c6e;
   --green-dark: #0f513d;
-  --panel-green-bg: #229d79;
-  --panel-green-border: #1a8264;
+  --panel-green-bg: #3ecf9e;
+  --panel-green-border: #2bb78c;
   --ink: #17251f;
   --muted: #61726a;
   --bg: #f3f6f3;
@@ -1305,8 +1305,8 @@ thead tr th:last-child {
 
 .home-summary-panel,
 .home-quick-ops-panel {
-  background: var(--panel-green-bg, #229d79) !important;
-  border: 1px solid var(--panel-green-border, #1a8264) !important;
+  background: var(--panel-green-bg, #3ecf9e) !important;
+  border: 1px solid var(--panel-green-border, #2bb78c) !important;
   border-radius: 14px;
   box-shadow: 0 4px 16px rgba(34, 157, 121, 0.18);
   width: 100%;
@@ -1373,8 +1373,8 @@ thead tr th:last-child {
   gap: 12px;
   padding: 12px 16px;
   margin-top: 8px;
-  background: var(--panel-green-bg, #229d79);
-  border: 1px solid var(--panel-green-border, #1a8264);
+  background: var(--panel-green-bg, #3ecf9e);
+  border: 1px solid var(--panel-green-border, #2bb78c);
   border-radius: 12px;
   width: 100%;
   box-sizing: border-box;
@@ -1697,8 +1697,8 @@ thead tr th:last-child {
   width: 100%;
   padding: 13px 20px;
   border-radius: 12px;
-  border: 1px solid var(--panel-green-border, #1a8264);
-  background: var(--panel-green-bg, #229d79);
+  border: 1px solid var(--panel-green-border, #2bb78c);
+  background: var(--panel-green-bg, #3ecf9e);
   color: #ffffff;
   font-size: 0.92rem;
   font-weight: 600;
@@ -1761,8 +1761,8 @@ thead tr th:last-child {
    Voice Assistant Screen: Chat History Column
    ============================================================ */
 .voice-chat-history-panel {
-  background: var(--panel-green-bg, #229d79) !important;
-  border: 1px solid var(--panel-green-border, #1a8264) !important;
+  background: var(--panel-green-bg, #3ecf9e) !important;
+  border: 1px solid var(--panel-green-border, #2bb78c) !important;
   border-radius: 18px;
   padding: 18px 20px;
   box-shadow: 0 4px 18px rgba(34, 157, 121, 0.18);
@@ -2123,8 +2123,8 @@ thead tr th:last-child {
    Commit Summary / Wholesale Order Receipt Card & Actions
    ============================================================ */
 .panel--customer-receipts {
-  background: var(--panel-green-bg, #229d79) !important;
-  border: 1px solid var(--panel-green-border, #1a8264) !important;
+  background: var(--panel-green-bg, #3ecf9e) !important;
+  border: 1px solid var(--panel-green-border, #2bb78c) !important;
   border-radius: 14px;
   box-shadow: 0 4px 16px rgba(34, 157, 121, 0.18);
   width: 100%;
@@ -2624,7 +2624,7 @@ thead tr th:last-child {
 
 .activity-metric-qr-wrapper {
   background: #ffffff;
-  border: 1.5px solid var(--panel-green-border, #1a8264);
+  border: 1.5px solid var(--panel-green-border, #2bb78c);
   border-radius: 8px;
   padding: 2px;
   display: flex;
@@ -2689,7 +2689,7 @@ thead tr th:last-child {
   width: 100%;
   text-align: center;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-  border: 2px solid var(--panel-green-border, #1a8264);
+  border: 2px solid var(--panel-green-border, #2bb78c);
   animation: qrModalPop 0.2s ease-out;
 }
 
@@ -2742,7 +2742,7 @@ thead tr th:last-child {
   background: #f0fdf4;
   padding: 16px;
   border-radius: 16px;
-  border: 2px dashed #229d79;
+  border: 2px dashed #3ecf9e;
   display: inline-block;
   margin: 8px auto 16px;
 }
@@ -2946,9 +2946,9 @@ thead tr th:last-child {
 }
 
 .landing-btn--primary {
-  background: #229d79;
+  background: #3ecf9e;
   color: #ffffff;
-  border: 1px solid #1a8264;
+  border: 1px solid #2bb78c;
   box-shadow: 0 2px 8px rgba(34, 157, 121, 0.3);
 }
 
@@ -3048,9 +3048,9 @@ thead tr th:last-child {
 }
 
 .landing-hero-cta-btn--primary {
-  background: #229d79;
+  background: #3ecf9e;
   color: #ffffff;
-  border: 1px solid #1a8264;
+  border: 1px solid #2bb78c;
   box-shadow: 0 4px 18px rgba(34, 157, 121, 0.45);
 }
 
@@ -3178,7 +3178,7 @@ thead tr th:last-child {
 .landing-why-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 20px rgba(23, 107, 82, 0.08);
-  border-color: #229d79;
+  border-color: #3ecf9e;
 }
 
 .landing-why-icon-badge {
@@ -3281,12 +3281,12 @@ thead tr th:last-child {
 
 .landing-demo-scenario-btn:hover {
   background: #f0fdf4;
-  border-color: #229d79;
+  border-color: #3ecf9e;
 }
 
 .landing-demo-scenario-btn--active {
   background: #ecfdf5;
-  border-color: #229d79;
+  border-color: #3ecf9e;
   box-shadow: 0 2px 10px rgba(34, 157, 121, 0.18);
 }
 
@@ -3357,8 +3357,8 @@ thead tr th:last-child {
 
 /* Right Column Execution Card */
 .landing-demo-execution-card {
-  background: var(--panel-green-bg, #229d79);
-  border: 1px solid var(--panel-green-border, #1a8264);
+  background: var(--panel-green-bg, #3ecf9e);
+  border: 1px solid var(--panel-green-border, #2bb78c);
   border-radius: 16px;
   padding: 20px;
   color: #ffffff;
@@ -3585,7 +3585,7 @@ thead tr th:last-child {
 
 .landing-roi-slider {
   width: 100%;
-  accent-color: #229d79;
+  accent-color: #3ecf9e;
   cursor: pointer;
   height: 8px;
 }
@@ -3749,9 +3749,9 @@ thead tr th:last-child {
 }
 
 .landing-final-btn--primary {
-  background: #229d79;
+  background: #3ecf9e;
   color: #ffffff;
-  border: 1px solid #1a8264;
+  border: 1px solid #2bb78c;
   box-shadow: 0 4px 18px rgba(34, 157, 121, 0.45);
 }
 
