@@ -1,5 +1,4 @@
 import { randomUUID, clone, nowIso } from '../utils.js';
-import { buildSeed } from '../db/seedData.js';
 
 const COLLECTIONS = [
   'businesses', 'users', 'products', 'customers', 'inventories', 'orders', 'deliveries',
@@ -12,26 +11,27 @@ const COLLECTIONS = [
  * Production uses MongoRepository; no test-only code paths exist in the services.
  */
 export class MemoryRepository {
-  constructor({ seed = true, pinHash } = {}) {
+  constructor({ fixture = null } = {}) {
     this.data = Object.fromEntries(COLLECTIONS.map((c) => [c, []]));
-    if (seed) this.loadSeed({ pinHash });
+    if (fixture) this.loadFixture(fixture);
   }
 
-  loadSeed({ pinHash } = {}) {
-    const data = buildSeed({ pinHash });
+  loadFixture(data) {
     this.data.businesses = [clone(data.business)];
     this.data.users = [clone(data.user)];
-    this.data.products = clone(data.products);
-    this.data.customers = clone(data.customers);
-    this.data.inventories = clone(data.inventories);
+    this.data.products = clone(data.products ?? []);
+    this.data.customers = clone(data.customers ?? []);
+    this.data.inventories = clone(data.inventories ?? []);
     for (const name of ['orders', 'deliveries', 'stockMovements', 'pendings', 'commits', 'audits', 'transcripts', 'feedback', 'idempotencies']) {
       this.data[name] = [];
     }
     return data;
   }
 
-  reset(options) {
-    return this.loadSeed(options);
+  reset(fixture = null) {
+    this.data = Object.fromEntries(COLLECTIONS.map((c) => [c, []]));
+    if (fixture) this.loadFixture(fixture);
+    return fixture;
   }
 
   async transaction(fn) {

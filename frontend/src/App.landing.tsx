@@ -5,7 +5,7 @@ import { LandingPageScreen } from './screens/LandingPageScreen';
 import { AppProvider, useApp } from './state/AppContext';
 
 function AppContent() {
-  const { auth, login } = useApp();
+  const { auth } = useApp();
   const [view, setView] = useState<'landing' | 'app' | 'auth'>(() => {
     if (typeof window !== 'undefined') {
       const isPort5174 = window.location.port === '5174';
@@ -30,13 +30,11 @@ function AppContent() {
           setAuthMode('signup');
           setView('auth');
         }}
-        onEnterApp={async () => {
+        onEnterApp={() => {
           if (auth.status === 'signedOut') {
-            try {
-              await login('9999999999', '1234');
-            } catch {
-              // If dev memory server isn't running or demo pin fails, user can enter credentials in LoginScreen
-            }
+            setAuthMode('login');
+            setView('auth');
+            return;
           }
           setView('app');
         }}

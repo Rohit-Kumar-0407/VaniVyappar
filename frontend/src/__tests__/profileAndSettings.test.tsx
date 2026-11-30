@@ -1,10 +1,34 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
+import * as api from '../services/api';
+
+vi.mock('../services/api', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../services/api')>();
+  return {
+    ...actual,
+    login: vi.fn(),
+    getInventory: vi.fn().mockResolvedValue([]),
+    getOrders: vi.fn().mockResolvedValue([]),
+    getDeliveries: vi.fn().mockResolvedValue([]),
+    listCommits: vi.fn().mockResolvedValue([]),
+    listPending: vi.fn().mockResolvedValue([]),
+  };
+});
 
 describe('Profile and Settings Functional Flows', () => {
   beforeEach(() => {
+    vi.mocked(api.login).mockResolvedValue({
+      accessToken: 'access-1',
+      refreshToken: 'refresh-1',
+      businessId: 'biz-1',
+    });
+    vi.mocked(api.listCommits).mockResolvedValue([]);
+    vi.mocked(api.listPending).mockResolvedValue([]);
+    vi.mocked(api.getInventory).mockResolvedValue([]);
+    vi.mocked(api.getOrders).mockResolvedValue([]);
+    vi.mocked(api.getDeliveries).mockResolvedValue([]);
     window.localStorage.clear();
   });
 

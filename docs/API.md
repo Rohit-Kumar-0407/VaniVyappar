@@ -39,7 +39,7 @@ span text and states only; it does not know tenant IDs.
 ## 2. MERN backend (`backend`, default `http://localhost:8000`)
 
 ### Auth
-- `POST /api/auth/login` `{"phone":"9999999999","pin":"1234"}` → `{"accessToken","refreshToken","businessId"}`
+- `POST /api/auth/login` `{"phone":"<phone>","pin":"<pin>"}` → `{"accessToken","refreshToken","businessId"}`
 - `POST /api/auth/refresh` `{"refreshToken"}` → `{"accessToken"}`
 - Bearer token required on every other endpoint.
 

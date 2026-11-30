@@ -64,7 +64,7 @@ Production is deliberately stricter: `MONGODB_URI` and `JWT_SECRET` are required
 and missing values fail startup with an explicit error. `DEEPGRAM_API_KEY`
 remains optional at boot so the typed pipeline can still be deployed.
 
-Seeded demo login: phone `9999999999`, PIN `1234` (change for production).
+Configure `MONGODB_URI`, `JWT_SECRET`, and `DEEPGRAM_API_KEY` in environment variables; app data is loaded from MongoDB.
 
 ## Development
 

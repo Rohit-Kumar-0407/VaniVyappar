@@ -22,7 +22,7 @@
 ## Backend (MERN)
 - MongoDB stores business data; tenant scoping is enforced on every query by `businessId`.
 - All quantities/decimals use `decimal.js` strings; never JavaScript `number` for money.
-- PINs hashed with bcrypt; seeded demo owner has phone `9999999999`, PIN `1234` (documented, change in production).
+- PINs are hashed with bcrypt; create users in MongoDB for each business environment.
 - JWT access (30 min) + refresh (7 days) HS256; stateless, no revocation denylist in MVP. Deactivated users take effect on the next request.
 - Login rate limiting is per-process in-memory sliding window (5 attempts / 60 s); use a shared store for multi-worker production.
 - Idempotency keys on confirm/undo. Undo allowed only if invariants hold and no later commit touched the same records.

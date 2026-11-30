@@ -142,10 +142,10 @@ export function SettingsScreen({
       return;
     }
 
-    // Verify current PIN from storage or default 1234
-    const storedPin = window.localStorage.getItem('vanivyappar.pin') || '1234';
-    if (currentPin !== storedPin && currentPin !== '1234') {
-      setPinError('Current PIN is incorrect. (Default PIN is 1234)');
+    // Verify current PIN from local storage when available.
+    const storedPin = window.localStorage.getItem('vanivyappar.pin');
+    if (storedPin && currentPin !== storedPin) {
+      setPinError('Current PIN is incorrect.');
       return;
     }
 
@@ -426,7 +426,7 @@ export function SettingsScreen({
               <form onSubmit={handleUpdatePin} style={{ display: 'flex', flexDirection: 'column', gap: '14px', maxWidth: '420px', background: '#ffffff', padding: '20px', borderRadius: '14px', boxShadow: '0 2px 10px rgba(0,0,0,0.1)' }}>
                 <div className="field-group">
                   <label htmlFor="current-pin" style={{ fontSize: '0.85rem', fontWeight: 600, color: '#374151', display: 'block', marginBottom: '4px' }}>
-                    Current 4-Digit PIN <span style={{ color: '#9ca3af', fontWeight: 400 }}>(Default is 1234)</span>
+                    Current 4-Digit PIN
                   </label>
                   <input
                     id="current-pin"

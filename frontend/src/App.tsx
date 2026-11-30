@@ -7,7 +7,7 @@ import { AppProvider, useApp } from './state/AppContext';
 type AuthScreen = 'landing' | 'login' | 'signup' | 'app';
 
 function AppContent() {
-  const { auth, login } = useApp();
+  const { auth } = useApp();
   const [screen, setScreen] = useState<AuthScreen>(() => {
     if (typeof window !== 'undefined') {
       // If automated navigation tests set test-token directly in localStorage
@@ -53,13 +53,10 @@ function AppContent() {
       <LandingPageScreen
         onGoToLogin={() => setScreen('login')}
         onGoToSignup={() => setScreen('signup')}
-        onEnterApp={async () => {
+        onEnterApp={() => {
           if (auth.status === 'signedOut') {
-            try {
-              await login('9999999999', '1234');
-            } catch {
-              // fallback
-            }
+            setScreen('login');
+            return;
           }
           setScreen('app');
         }}
@@ -77,13 +74,10 @@ function AppContent() {
     <LandingPageScreen
       onGoToLogin={() => setScreen('login')}
       onGoToSignup={() => setScreen('signup')}
-      onEnterApp={async () => {
+      onEnterApp={() => {
         if (auth.status === 'signedOut') {
-          try {
-            await login('9999999999', '1234');
-          } catch {
-            // fallback
-          }
+          setScreen('login');
+          return;
         }
         setScreen('app');
       }}

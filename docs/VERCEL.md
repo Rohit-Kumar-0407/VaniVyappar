@@ -41,16 +41,13 @@ Set these in the Vercel dashboard (do not commit them):
 | `JWT_SECRET` | Long random secret for HS256 tokens |
 | `DEEPGRAM_API_KEY` | Deepgram server-side key |
 | `CORS_ORIGINS` | Production frontend origin(s), comma-separated |
-| `SEED_ON_START` | `1` for the first deploy to create the demo business; remove afterwards |
-
 `MONGODB_URI` and `JWT_SECRET` are required in production; the app fails fast
 with a named list if either is missing. `DEEPGRAM_API_KEY` is optional at boot:
 typed `/api/text` works without it, while `/api/voice` reports `502` until a key
 is configured. `/api/health` exposes only boolean capability flags, never
 secret values.
 
-Demo login after seeding: `9999999999` / PIN `1234`. Remove or change it before
-real use.
+Create users in MongoDB before exposing the deployment publicly.
 
 ## Verify locally
 

@@ -40,7 +40,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
       DEEPGRAM_API_KEY: ${DEEPGRAM_API_KEY:-}
       ML_SERVICE_URL: http://ml:8001
-      SEED_ON_START: "1"
+      # SEED_ON_START removed - app uses MongoDB data
       CORS_ORIGINS: http://localhost:8080
     ports:
       - "8000:8000"

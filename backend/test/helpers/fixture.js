@@ -1,21 +1,16 @@
 import bcrypt from 'bcryptjs';
-import { nameKey } from '../services/entity.js';
-import { config } from '../config.js';
+import { nameKey } from '../../src/services/entity.js';
 
-export const SEED_BUSINESS_ID = '11111111-1111-1111-1111-111111111111';
-export const SEED_OWNER_PHONE = '9999999999';
-export const SEED_OWNER_PIN = '1234';
+export const TEST_BUSINESS_ID = '11111111-1111-1111-1111-111111111111';
+export const TEST_OWNER_PHONE = '9999999999';
+export const TEST_OWNER_PIN = '1234';
 
-const seededId = (n) => `22222222-2222-4222-8222-${String(n).padStart(12, '0')}`;
+const fid = (n) => `22222222-2222-4222-8222-${String(n).padStart(12, '0')}`;
 
-/**
- * Demo grocery wholesaler with deliberately ambiguous names/variants.
- * Mirrors the legacy init_db.py seed: two Cooking Oil variants, Rice (chawal),
- * Sugar (chini), two Rahul customers. Deterministic IDs keep tests reproducible.
- */
-export function buildSeed({ rounds = config.bcryptRounds, pinHash = null, now = new Date().toISOString() } = {}) {
+/** Deterministic test fixture. Not used by production runtime. */
+export function buildTestFixture({ pinHash = null, now = new Date().toISOString() } = {}) {
   const business = {
-    id: SEED_BUSINESS_ID,
+    id: TEST_BUSINESS_ID,
     name: 'Kirana Wholesalers',
     timezone: 'Asia/Kolkata',
     settings: {},
@@ -23,11 +18,11 @@ export function buildSeed({ rounds = config.bcryptRounds, pinHash = null, now = 
     updatedAt: now,
   };
   const user = {
-    id: seededId(1),
-    businessId: SEED_BUSINESS_ID,
+    id: fid(1),
+    businessId: TEST_BUSINESS_ID,
     name: 'Owner',
-    phone: SEED_OWNER_PHONE,
-    pinHash: pinHash ?? bcrypt.hashSync(SEED_OWNER_PIN, rounds),
+    phone: TEST_OWNER_PHONE,
+    pinHash: pinHash ?? bcrypt.hashSync(TEST_OWNER_PIN, 4),
     role: 'owner',
     active: true,
     createdAt: now,
@@ -42,8 +37,8 @@ export function buildSeed({ rounds = config.bcryptRounds, pinHash = null, now = 
   ];
   const products = rawProducts.map((p, i) => ({
     ...p,
-    id: seededId(10 + i),
-    businessId: SEED_BUSINESS_ID,
+    id: fid(10 + i),
+    businessId: TEST_BUSINESS_ID,
     nameKey: nameKey(p.name),
     productUnits: [
       { unit: 'carton', factorToBase: '10' },
@@ -60,16 +55,16 @@ export function buildSeed({ rounds = config.bcryptRounds, pinHash = null, now = 
   ];
   const customers = rawCustomers.map((c, i) => ({
     ...c,
-    id: seededId(30 + i),
-    businessId: SEED_BUSINESS_ID,
+    id: fid(30 + i),
+    businessId: TEST_BUSINESS_ID,
     nameKey: nameKey(c.name),
     createdAt: now,
     updatedAt: now,
   }));
 
   const inventories = [
-    { id: seededId(50), businessId: SEED_BUSINESS_ID, productId: products[0].id, onHand: '100', reserved: '0', createdAt: now, updatedAt: now },
-    { id: seededId(51), businessId: SEED_BUSINESS_ID, productId: products[1].id, onHand: '20', reserved: '0', createdAt: now, updatedAt: now },
+    { id: fid(50), businessId: TEST_BUSINESS_ID, productId: products[0].id, onHand: '100', reserved: '0', createdAt: now, updatedAt: now },
+    { id: fid(51), businessId: TEST_BUSINESS_ID, productId: products[1].id, onHand: '20', reserved: '0', createdAt: now, updatedAt: now },
   ];
 
   return { business, user, products, customers, inventories };

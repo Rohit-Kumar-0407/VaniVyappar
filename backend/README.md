@@ -14,7 +14,7 @@ npm run seed                  # idempotent demo seed
 npm run dev                   # http://localhost:8000/health
 ```
 
-Seeded demo owner: phone `9999999999`, PIN `1234`.
+Create users in MongoDB for your business and sign in with the configured credentials.
 
 Production:
 
@@ -31,7 +31,7 @@ docker run --env-file .env -p 8000:8000 vanivyappar-backend
 | --- | --- |
 | `npm run dev` | `node --watch src/server.js` |
 | `npm start` | `node src/server.js` |
-| `npm run seed` | Seed the demo business, owner, products, customers and inventory |
+
 | `npm test` | Full Jest suite (live STT excluded) |
 | `npm run test:live` | Opt-in real Deepgram test (`LIVE_STT=1 LIVE_AUDIO_PATH=...`) |
 | `npm run lint` | ESLint 9 flat config |

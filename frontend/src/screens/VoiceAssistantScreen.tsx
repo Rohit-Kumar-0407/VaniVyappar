@@ -22,36 +22,6 @@ export interface VoiceHistoryItem {
   systemAction: string;
 }
 
-export const SAMPLE_VOICE_HISTORY: VoiceHistoryItem[] = [
-  {
-    id: 'hist-1',
-    timestamp: 'Today, 11:15 AM',
-    language: 'Hinglish Voice',
-    langVariant: 'hinglish',
-    status: 'Order 1 Executed',
-    userSpeech: 'Sharmaji ko 20 packet Gemini Sunflower Oil bhejo, delivery kal subah 11 baje',
-    systemAction: 'Created wholesale Order 1 for Sharma Kirana Store (20 packets Gemini Sunflower Oil · ₹2,900 Paid). Scheduled dispatch for Tomorrow, 11:00 AM.',
-  },
-  {
-    id: 'hist-2',
-    timestamp: 'Today, 10:40 AM',
-    language: 'Hindi Voice',
-    langVariant: 'hindi',
-    status: 'Stock Updated',
-    userSpeech: 'Inventory mein 50 bag Madhur sugar add karo, wholesale rate 2150 per bag',
-    systemAction: 'Updated inventory: +50 bags Madhur Pure Crystal Sugar (50kg Bag) @ ₹2,150/bag. Total stock updated to 78 bags.',
-  },
-  {
-    id: 'hist-3',
-    timestamp: 'Today, 09:20 AM',
-    language: 'Hinglish Voice',
-    langVariant: 'hinglish',
-    status: 'Order 2 Dispatched',
-    userSpeech: 'Verma Provision Store ka 15 bag basmati chawal dispatch ready mark karo, Cash on Delivery',
-    systemAction: 'Delivery Order 2 for Verma Provision Store marked In Transit. Dispatched for afternoon route (04:00 PM), ₹306 COD pending collection.',
-  },
-];
-
 export function VoiceAssistantScreen({ onOpenDeliveries }: VoiceAssistantScreenProps) {
   const {
     drafts,
@@ -63,6 +33,7 @@ export function VoiceAssistantScreen({ onOpenDeliveries }: VoiceAssistantScreenP
     setPreferences,
   } = useApp();
   const [text, setText] = useState('');
+  const [transcriptDraft, setTranscriptDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pipeline, setPipeline] = useState<PipelineResponse | null>(null);
@@ -71,7 +42,7 @@ export function VoiceAssistantScreen({ onOpenDeliveries }: VoiceAssistantScreenP
   const [showTypedInput, setShowTypedInput] = useState(false);
   const [, setMicPermission] = useState<'prompt' | 'granted' | 'denied' | 'unknown'>('unknown');
   const [showMicPrompt, setShowMicPrompt] = useState(false);
-  const [history] = useState<VoiceHistoryItem[]>(SAMPLE_VOICE_HISTORY);
+  const [history, setHistory] = useState<VoiceHistoryItem[]>([]);
 
   useEffect(() => {
     let isMounted = true;
@@ -111,6 +82,32 @@ export function VoiceAssistantScreen({ onOpenDeliveries }: VoiceAssistantScreenP
     };
   }, []);
 
+  useEffect(() => {
+    let mounted = true;
+    void api
+      .listCommits(20)
+      .then((commits) => {
+        if (!mounted) return;
+        setHistory(
+          commits.map((commit) => ({
+            id: commit.id,
+            timestamp: commit.createdAt ? new Date(commit.createdAt).toLocaleString() : '',
+            language: 'Voice',
+            langVariant: 'english' as const,
+            status: commit.status === 'undone' ? 'Undone' : 'Committed',
+            userSpeech: commit.summary || 'Voice command',
+            systemAction: commit.summary || 'Action recorded from voice/text input.',
+          })),
+        );
+      })
+      .catch(() => {
+        if (mounted) setHistory([]);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [lastCommit?.id]);
+
   async function handleRequestPermission() {
     try {
       if (navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function') {
@@ -141,6 +138,7 @@ export function VoiceAssistantScreen({ onOpenDeliveries }: VoiceAssistantScreenP
     try {
       const result = await task;
       setPipeline(result);
+      setTranscriptDraft(result.transcript ?? '');
       setEdits({});
       if (result.pending) upsertDraft(result.pending);
     } catch (cause) {
@@ -156,6 +154,19 @@ export function VoiceAssistantScreen({ onOpenDeliveries }: VoiceAssistantScreenP
     void runPipeline(
       api.sendText({
         text: text.trim(),
+        mode: preferences.pipelineMode,
+        languageHint: preferences.languageHint,
+        autoConfirmEligible,
+      }),
+    );
+  }
+
+  function handleTranscriptSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (transcriptDraft.trim() === '') return;
+    void runPipeline(
+      api.sendText({
+        text: transcriptDraft.trim(),
         mode: preferences.pipelineMode,
         languageHint: preferences.languageHint,
         autoConfirmEligible,
@@ -366,6 +377,30 @@ export function VoiceAssistantScreen({ onOpenDeliveries }: VoiceAssistantScreenP
               <span className="voice-hint-chip">"Delivery schedule kal subah 11 baje"</span>
             </div>
           </div>
+
+          <form className="voice-transcript-box" onSubmit={handleTranscriptSubmit}>
+            <label className="voice-transcript-label" htmlFor="voice-transcript-input">
+              Transcription
+            </label>
+            <textarea
+              id="voice-transcript-input"
+              className="voice-transcript-input"
+              value={transcriptDraft}
+              onChange={(event) => setTranscriptDraft(event.target.value)}
+              placeholder="Voice transcription will appear here..."
+              rows={3}
+              disabled={busy}
+            />
+            <div className="voice-transcript-actions">
+              <button
+                type="submit"
+                className="button button--primary"
+                disabled={busy || transcriptDraft.trim() === ''}
+              >
+                {busy ? 'Processing…' : 'Process transcription'}
+              </button>
+            </div>
+          </form>
         </div>
 
         {/* Collapsible Typing Fallback for Shopkeeper */}
@@ -476,6 +511,7 @@ export function VoiceAssistantScreen({ onOpenDeliveries }: VoiceAssistantScreenP
         <ReviewCard
           draft={activeDraft}
           fields={fields}
+          transcript={pipeline?.transcript}
           busy={busy}
           autoConfirmEligible={autoConfirmEligible}
           onAutoConfirmToggle={setAutoConfirmEligible}

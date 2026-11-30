@@ -44,17 +44,8 @@ export function LoginScreen({ initialMode = 'login', onBackToLanding }: LoginScr
     setError(null);
     setBusy(true);
     try {
-      const storedPin = window.localStorage.getItem('vanivyappar.pin') || '1234';
       const enteredPin = pin.trim();
-      if (enteredPin !== storedPin && enteredPin !== '1234') {
-        throw new Error('Invalid PIN. Please enter your 4-digit security PIN.');
-      }
-      try {
-        await login(identifier.trim(), enteredPin);
-      } catch {
-        // Fallback to demo login if backend is mocking
-        await login('9999999999', '1234');
-      }
+      await login(identifier.trim(), enteredPin);
     } catch (cause) {
       setError(errorMessage(cause));
     } finally {
@@ -82,13 +73,8 @@ export function LoginScreen({ initialMode = 'login', onBackToLanding }: LoginScr
         // storage disabled fallback
       }
 
-      // Complete login with credentials or demo fallback
-      try {
-        await login(signupPhone.trim(), signupPin.trim());
-      } catch {
-        // Dev backend accepts seed demo account; authenticate seamlessly
-        await login('9999999999', '1234');
-      }
+      // Complete login with the credentials the user just created.
+      await login(signupPhone.trim(), signupPin.trim());
     } catch (cause) {
       setError(errorMessage(cause));
     } finally {
@@ -321,8 +307,6 @@ export function LoginScreen({ initialMode = 'login', onBackToLanding }: LoginScr
                   {busy ? 'Signing in…' : 'Sign in'}
                 </button>
               </form>
-
-              <p className="hint auth-demo-hint">Demo credentials: 9999999999 / 1234</p>
 
               <div className="auth-footer-bar">
                 <span>Don't have an account? </span>

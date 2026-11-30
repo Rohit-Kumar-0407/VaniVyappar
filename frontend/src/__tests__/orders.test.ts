@@ -1,19 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { enrichOrders, formatOrderItems, DEMO_ORDERS } from '../utils/orders';
+import { enrichOrders, formatOrderItems } from '../utils/orders';
 
 describe('orders utility', () => {
-  it('returns demo orders with human-readable numbers Order #1, Order #2, priority and payment status', () => {
-    const result = enrichOrders([]);
-    expect(result.length).toBeGreaterThan(0);
+  it('enriches orders with human-readable numbers, priority and payment status', () => {
+    const result = enrichOrders([
+      { id: 'o1', status: 'pending' },
+      { id: 'o2', status: 'confirmed' },
+    ]);
+    expect(result).toHaveLength(2);
     expect(result[0].orderNumber).toBe(1);
     expect(result[1].orderNumber).toBe(2);
-    expect(result.some((o) => o.priority === 'high')).toBe(true);
-    expect(result.some((o) => o.paymentStatus === 'paid')).toBe(true);
-    expect(result.some((o) => o.paymentStatus === 'cod')).toBe(true);
+    expect(result[0].priority).toBe('high');
+    expect(result[0].paymentStatus).toBe('paid');
+    expect(result[1].paymentStatus).toBe('cod');
   });
 
   it('formats order items into clear readable string', () => {
-    const formatted = formatOrderItems(DEMO_ORDERS[0].items);
+    const formatted = formatOrderItems([
+      { name: 'Gemini Sunflower Oil', quantity: '20', unit: 'packets' },
+      { name: 'Madhur Crystal Sugar', quantity: '5', unit: 'bags' },
+    ]);
     expect(formatted).toContain('Gemini Sunflower Oil');
     expect(formatted).toContain('Madhur Crystal Sugar');
   });

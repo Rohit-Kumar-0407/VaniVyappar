@@ -1,20 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { enrichDeliveries, getDateRangeFromPreset, DEMO_DELIVERIES } from '../utils/deliveries';
+import { enrichDeliveries, getDateRangeFromPreset } from '../utils/deliveries';
 
 describe('deliveries utility', () => {
-  it('returns demo deliveries with human-readable numbers Delivery #1, Delivery #2 and priority', () => {
-    const result = enrichDeliveries([]);
-    expect(result.length).toBeGreaterThan(0);
+  it('enriches deliveries with human-readable numbers and priority', () => {
+    const result = enrichDeliveries([
+      { id: 'd1', status: 'scheduled', customerName: 'Rahul Sharma', address: 'Main Road' },
+      { id: 'd2', status: 'in_transit' },
+      { id: 'd3', status: 'delivered' },
+    ]);
+    expect(result).toHaveLength(3);
     expect(result[0].deliveryNumber).toBe(1);
     expect(result[1].deliveryNumber).toBe(2);
-    expect(result.some((d) => d.priority === 'high')).toBe(true);
-    expect(result.some((d) => d.priority === 'medium')).toBe(true);
-    expect(result.some((d) => d.priority === 'low')).toBe(true);
-  });
-
-  it('contains customer name and delivery address', () => {
-    expect(DEMO_DELIVERIES[0].customerName).toContain('Rahul Sharma');
-    expect(DEMO_DELIVERIES[0].address).toBeDefined();
+    expect(result[0].priority).toBe('high');
+    expect(result[1].priority).toBe('low');
+    expect(result[2].priority).toBe('medium');
   });
 
   it('computes correct date range for presets', () => {

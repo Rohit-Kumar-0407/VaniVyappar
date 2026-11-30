@@ -40,7 +40,6 @@ export const config = Object.freeze({
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean),
-  seedOnStart: process.env.SEED_ON_START === '1',
   maxAudioBytes: 10 * 1024 * 1024,
   shortDraftMinutes: 10,
   largeDraftHours: 24,

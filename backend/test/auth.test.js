@@ -4,7 +4,7 @@ import { makeTestApp, loginAsOwner, authHeader } from './helpers/testApp.js';
 import { config } from '../src/config.js';
 
 describe('auth', () => {
-  test('seeded owner can log in with 9999999999 / 1234 and receives businessId claim', async () => {
+  test('owner can log in and receives businessId claim', async () => {
     const { app } = makeTestApp();
     const body = await loginAsOwner(app);
     expect(body.businessId).toBe('11111111-1111-1111-1111-111111111111');

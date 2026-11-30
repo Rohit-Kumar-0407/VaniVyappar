@@ -1970,6 +1970,47 @@ thead tr th:last-child {
   border: 1px solid #d2e4db;
 }
 
+.voice-transcript-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid #d5e3dc;
+  border-radius: 14px;
+  background: #f8fbf9;
+}
+
+.voice-transcript-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #355146;
+}
+
+.voice-transcript-input {
+  width: 100%;
+  min-height: 76px;
+  resize: vertical;
+  border: 1px solid #c8d8d1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: #17251f;
+  background: #ffffff;
+}
+
+.voice-transcript-input:focus {
+  outline: 2px solid rgba(23, 107, 82, 0.2);
+  border-color: var(--green);
+}
+
+.voice-transcript-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .typing-fallback-container {
   display: flex;
   flex-direction: column;

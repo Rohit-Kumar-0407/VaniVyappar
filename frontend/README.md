@@ -16,7 +16,7 @@ cp .env.example .env       # VITE_API_BASE=http://localhost:8000/api
 npm run dev                # http://localhost:5173
 ```
 
-Demo login (backend seed): phone `9999999999`, PIN `1234`.
+Sign in with a user that exists in your MongoDB database.
 
 ## Scripts
 
