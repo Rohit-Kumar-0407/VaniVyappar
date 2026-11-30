@@ -18,10 +18,27 @@ vi.mock('../services/api', async (importOriginal) => {
   };
 });
 
+function mockMatchMedia(matches: boolean) {
+  Object.defineProperty(window, 'matchMedia', {
+    writable: true,
+    value: vi.fn().mockImplementation((query: string) => ({
+      matches,
+      media: query,
+      onchange: null,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })),
+  });
+}
+
 beforeEach(() => {
   window.history.pushState({}, '', '/');
   window.localStorage.clear();
   window.sessionStorage.clear();
+  mockMatchMedia(false);
   vi.mocked(api.login).mockReset();
   vi.mocked(api.getInventory).mockResolvedValue([]);
   vi.mocked(api.getOrders).mockResolvedValue([]);
