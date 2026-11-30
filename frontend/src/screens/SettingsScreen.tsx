@@ -220,22 +220,22 @@ export function SettingsScreen({
         /* ========================================================
             1. MERCHANT PROFILE SECTION
             ======================================================== */
-        <div className="panel profile-section-panel" style={{ background: '#ffffff', border: '1.5px solid #d5e3dc', borderRadius: '16px', padding: '24px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', borderBottom: '1px solid #eef2f0', paddingBottom: '14px', marginBottom: '18px' }}>
+        <div className="panel profile-section-panel" style={{ background: 'var(--panel-green-bg, #0f513d)', border: '1.5px solid var(--panel-green-border, #0b3d2e)', borderRadius: '16px', padding: '24px', boxShadow: '0 4px 18px rgba(15, 81, 61, 0.22)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', borderBottom: '1px solid rgba(255, 255, 255, 0.18)', paddingBottom: '14px', marginBottom: '18px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: '#e6f4ea', color: '#0f513d', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', fontWeight: 700 }}>
+              <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(255, 255, 255, 0.16)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', fontWeight: 700 }}>
                 🏪
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#0f513d', fontWeight: 700 }}>{profile.shopName}</h3>
-                <span style={{ fontSize: '0.82rem', color: '#61726a' }}>Official details appearing on customer invoices &amp; WhatsApp slips</span>
+                <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#ffffff', fontWeight: 700 }}>{profile.shopName}</h3>
+                <span style={{ fontSize: '0.82rem', color: '#bbf7d0' }}>Official details appearing on customer invoices &amp; WhatsApp slips</span>
               </div>
             </div>
 
             <button
               type="button"
               className="button button--outline"
-              style={{ fontSize: '0.84rem', padding: '6px 16px', borderColor: '#229d79', color: '#176b52', fontWeight: 600 }}
+              style={{ fontSize: '0.84rem', padding: '6px 16px', borderColor: 'rgba(255, 255, 255, 0.45)', color: '#ffffff', background: 'rgba(255, 255, 255, 0.12)', fontWeight: 600 }}
               onClick={() => setIsEditingProfile(!isEditingProfile)}
             >
               {isEditingProfile ? 'Cancel' : '✎ Edit Details'}
@@ -246,7 +246,7 @@ export function SettingsScreen({
             /* View Mode */
             <div className="profile-details-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
               {/* Owner Name */}
-              <div className="profile-info-card" style={{ background: '#f8faf9', padding: '14px 16px', borderRadius: '12px', border: '1px solid #e5ede8' }}>
+              <div className="profile-info-card" style={{ background: '#ffffff', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.2)', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
                 <span style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#6b7280', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
                   Owner Name
                 </span>
@@ -254,7 +254,7 @@ export function SettingsScreen({
               </div>
 
               {/* Mobile Number */}
-              <div className="profile-info-card" style={{ background: '#f8faf9', padding: '14px 16px', borderRadius: '12px', border: '1px solid #e5ede8' }}>
+              <div className="profile-info-card" style={{ background: '#ffffff', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.2)', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
                 <span style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#6b7280', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
                   Mobile Number
                 </span>
@@ -262,7 +262,7 @@ export function SettingsScreen({
               </div>
 
               {/* Gmail / Email */}
-              <div className="profile-info-card" style={{ background: '#f8faf9', padding: '14px 16px', borderRadius: '12px', border: '1px solid #e5ede8' }}>
+              <div className="profile-info-card" style={{ background: '#ffffff', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.2)', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
                 <span style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#6b7280', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
                   Gmail / Email
                 </span>
@@ -270,7 +270,7 @@ export function SettingsScreen({
               </div>
 
               {/* Shop Name */}
-              <div className="profile-info-card" style={{ background: '#f8faf9', padding: '14px 16px', borderRadius: '12px', border: '1px solid #e5ede8' }}>
+              <div className="profile-info-card" style={{ background: '#ffffff', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.2)', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
                 <span style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#6b7280', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
                   Shop Name
                 </span>
@@ -278,7 +278,7 @@ export function SettingsScreen({
               </div>
 
               {/* Type of Shop */}
-              <div className="profile-info-card" style={{ background: '#f8faf9', padding: '14px 16px', borderRadius: '12px', border: '1px solid #e5ede8' }}>
+              <div className="profile-info-card" style={{ background: '#ffffff', padding: '14px 16px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.2)', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
                 <span style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#6b7280', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
                   Type of Shop
                 </span>
@@ -289,7 +289,7 @@ export function SettingsScreen({
             </div>
           ) : (
             /* Edit Mode Form */
-            <form onSubmit={handleSaveProfile} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <form onSubmit={handleSaveProfile} style={{ display: 'flex', flexDirection: 'column', gap: '16px', background: '#ffffff', padding: '22px', borderRadius: '14px', boxShadow: '0 2px 10px rgba(0,0,0,0.1)' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
                 <div className="field-group">
                   <label htmlFor="profile-owner" style={{ fontSize: '0.85rem', fontWeight: 600, color: '#374151', display: 'block', marginBottom: '6px' }}>Owner Name</label>
@@ -391,22 +391,22 @@ export function SettingsScreen({
             ======================================================== */
         <>
           {/* Security & PIN */}
-          <div className="panel settings-panel" style={{ background: '#ffffff', border: '1.5px solid #d5e3dc', borderRadius: '16px', padding: '24px', marginBottom: '20px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', borderBottom: '1px solid #eef2f0', paddingBottom: '14px', marginBottom: '16px' }}>
+          <div className="panel settings-panel" style={{ background: 'var(--panel-green-bg, #0f513d)', border: '1.5px solid var(--panel-green-border, #0b3d2e)', borderRadius: '16px', padding: '24px', marginBottom: '20px', boxShadow: '0 4px 18px rgba(15, 81, 61, 0.22)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', borderBottom: '1px solid rgba(255, 255, 255, 0.18)', paddingBottom: '14px', marginBottom: '16px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#fef3c7', color: '#b45309', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
+                <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.16)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
                   🔒
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#0f513d', fontWeight: 700 }}>Counter Security &amp; PIN</h3>
-                  <span style={{ fontSize: '0.82rem', color: '#61726a' }}>4-digit PIN for quick terminal authentication</span>
+                  <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#ffffff', fontWeight: 700 }}>Counter Security &amp; PIN</h3>
+                  <span style={{ fontSize: '0.82rem', color: '#bbf7d0' }}>4-digit PIN for quick terminal authentication</span>
                 </div>
               </div>
 
               <button
                 type="button"
                 className="button button--outline"
-                style={{ fontSize: '0.84rem', padding: '6px 16px', borderColor: '#229d79', color: '#176b52', fontWeight: 600 }}
+                style={{ fontSize: '0.84rem', padding: '6px 16px', borderColor: 'rgba(255, 255, 255, 0.45)', color: '#ffffff', background: 'rgba(255, 255, 255, 0.12)', fontWeight: 600 }}
                 onClick={() => {
                   setIsChangingPin(!isChangingPin);
                   setPinError(null);
@@ -423,7 +423,7 @@ export function SettingsScreen({
             )}
 
             {isChangingPin ? (
-              <form onSubmit={handleUpdatePin} style={{ display: 'flex', flexDirection: 'column', gap: '14px', maxWidth: '420px' }}>
+              <form onSubmit={handleUpdatePin} style={{ display: 'flex', flexDirection: 'column', gap: '14px', maxWidth: '420px', background: '#ffffff', padding: '20px', borderRadius: '14px', boxShadow: '0 2px 10px rgba(0,0,0,0.1)' }}>
                 <div className="field-group">
                   <label htmlFor="current-pin" style={{ fontSize: '0.85rem', fontWeight: 600, color: '#374151', display: 'block', marginBottom: '4px' }}>
                     Current 4-Digit PIN <span style={{ color: '#9ca3af', fontWeight: 400 }}>(Default is 1234)</span>
@@ -479,7 +479,7 @@ export function SettingsScreen({
                 </div>
               </form>
             ) : (
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f8faf9', padding: '14px 18px', borderRadius: '12px', border: '1px solid #e5ede8' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#ffffff', padding: '14px 18px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.2)', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
                 <div>
                   <strong style={{ fontSize: '0.94rem', color: '#111827', display: 'block' }}>Active 4-Digit Security PIN</strong>
                   <span style={{ fontSize: '0.8rem', color: '#6b7280' }}>PIN is active and verified for merchant sign-in</span>
@@ -492,11 +492,11 @@ export function SettingsScreen({
           </div>
 
           {/* Voice Register & App Preferences */}
-          <div className="panel settings-panel" style={{ background: '#ffffff', border: '1.5px solid #d5e3dc', borderRadius: '16px', padding: '24px', marginBottom: '20px' }}>
-            <h3 style={{ margin: '0 0 16px 0', fontSize: '1.15rem', color: '#0f513d', fontWeight: 700 }}>Voice Register &amp; Pipeline Preferences</h3>
+          <div className="panel settings-panel" style={{ background: 'var(--panel-green-bg, #0f513d)', border: '1.5px solid var(--panel-green-border, #0b3d2e)', borderRadius: '16px', padding: '24px', marginBottom: '20px', boxShadow: '0 4px 18px rgba(15, 81, 61, 0.22)' }}>
+            <h3 style={{ margin: '0 0 16px 0', fontSize: '1.15rem', color: '#ffffff', fontWeight: 700 }}>Voice Register &amp; Pipeline Preferences</h3>
 
             <div className="field-row">
-              <label htmlFor="settings-mic">Microphone Mode</label>
+              <label htmlFor="settings-mic" style={{ color: "#ffffff", fontWeight: 600 }}>Microphone Mode</label>
               <select
                 id="settings-mic"
                 value={preferences.micMode}
@@ -508,7 +508,7 @@ export function SettingsScreen({
             </div>
 
             <div className="field-row">
-              <label htmlFor="settings-mode">Order Pipeline Mode</label>
+              <label htmlFor="settings-mode" style={{ color: "#ffffff", fontWeight: 600 }}>Order Pipeline Mode</label>
               <select
                 id="settings-mode"
                 value={preferences.pipelineMode}
@@ -520,7 +520,7 @@ export function SettingsScreen({
             </div>
 
             <div className="field-row">
-              <label htmlFor="settings-language">Default Language Hint</label>
+              <label htmlFor="settings-language" style={{ color: "#ffffff", fontWeight: 600 }}>Default Language Hint</label>
               <select
                 id="settings-language"
                 value={preferences.languageHint}
@@ -535,10 +535,10 @@ export function SettingsScreen({
             </div>
 
             <div className="heading-actions" style={{ marginTop: '20px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-              <button type="button" className="button button--outline" onClick={onOpenImport} style={{ fontWeight: 600 }}>
+              <button type="button" className="button button--outline" onClick={onOpenImport} style={{ fontWeight: 600, color: '#ffffff', borderColor: 'rgba(255, 255, 255, 0.45)', background: 'rgba(255, 255, 255, 0.12)' }}>
                 📥 Import Products (CSV / JSON)
               </button>
-              <button type="button" className="button button--ghost" onClick={logout} style={{ color: '#dc2626', fontWeight: 600 }}>
+              <button type="button" className="button button--ghost" onClick={logout} style={{ color: '#fca5a5', fontWeight: 600 }}>
                 🚪 Sign Out of Store Terminal
               </button>
             </div>
