@@ -13,6 +13,21 @@ import brandTextImg from '../assets/vani-vyappar-text.png';
 type TabId = 'home' | 'voice' | 'inventory' | 'orders' | 'deliveries' | 'billing';
 type Overlay = 'none' | 'import' | 'settings';
 
+const tabPaths: Record<TabId, string> = {
+  voice: '/',
+  home: '/home',
+  inventory: '/inventory',
+  orders: '/orders',
+  deliveries: '/deliveries',
+  billing: '/billing',
+};
+
+function tabFromPath(pathname: string): TabId {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  const match = (Object.keys(tabPaths) as TabId[]).find((id) => tabPaths[id] === path);
+  return match ?? 'voice';
+}
+
 const tabs: Array<{ id: TabId; label: string; icon: ReactNode }> = [
   {
     id: 'home',
@@ -85,7 +100,7 @@ const tabs: Array<{ id: TabId; label: string; icon: ReactNode }> = [
 ];
 
 export function AppShell() {
-  const [tab, setTab] = useState<TabId>('home');
+  const [tab, setTab] = useState<TabId>(() => tabFromPath(window.location.pathname));
   const [overlay, setOverlay] = useState<Overlay>('none');
 
   const [shopName, setShopName] = useState(() => {
@@ -121,9 +136,37 @@ export function AppShell() {
     return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
+  // Browser back/forward keeps the visible screen in sync with the URL.
+  useEffect(() => {
+    const handlePopState = () => {
+      setTab(tabFromPath(window.location.pathname));
+      setOverlay('none');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   function selectTab(next: TabId) {
     setTab(next);
     setOverlay('none');
+    if (window.location.pathname !== tabPaths[next]) {
+      window.history.pushState({}, '', tabPaths[next]);
+    }
+  }
+
+  function renderTab(item: (typeof tabs)[number]) {
+    return (
+      <button
+        key={item.id}
+        type="button"
+        className="nav-button"
+        onClick={() => selectTab(item.id)}
+        aria-current={tab === item.id && overlay === 'none' ? 'page' : undefined}
+      >
+        <span className="nav-icon">{item.icon}</span>
+        <span>{item.label}</span>
+      </button>
+    );
   }
 
   function renderContent() {
@@ -259,18 +302,28 @@ export function AppShell() {
       </header>
       <main className="content">{renderContent()}</main>
       <nav className="bottom-nav" aria-label="Primary">
-        {tabs.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className="nav-button"
-            onClick={() => selectTab(item.id)}
-            aria-current={tab === item.id && overlay === 'none' ? 'page' : undefined}
-          >
-            <span className="nav-icon">{item.icon}</span>
-            <span>{item.label}</span>
-          </button>
-        ))}
+        <div className="nav-side nav-side--left">
+          {tabs.filter((item) => item.id === 'home' || item.id === 'inventory' || item.id === 'orders').map(renderTab)}
+        </div>
+        <button
+          type="button"
+          className="nav-voice"
+          aria-label="Voice Assistant"
+          aria-current={tab === 'voice' && overlay === 'none' ? 'page' : undefined}
+          onClick={() => selectTab('voice')}
+        >
+          <span className="nav-voice-badge">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+            </svg>
+          </span>
+          <span className="nav-voice-label">Voice</span>
+        </button>
+        <div className="nav-side nav-side--right">
+          {tabs.filter((item) => item.id === 'deliveries' || item.id === 'billing').map(renderTab)}
+        </div>
       </nav>
     </div>
   );

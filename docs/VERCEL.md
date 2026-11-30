@@ -6,13 +6,17 @@ the top level.
 
 | Service | Root | Exposure | Entry |
 |---------|------|----------|-------|
-| `frontend` | `frontend/` | public, `/` (catch-all) | Vite build → `dist` |
+| `frontend` | `frontend/` | public, `/` and `/home` (catch-all) | Vite build → `dist` |
 | `backend` | `backend/` | public, `/api/*` | `src/index.js` (Express app export) |
 | `ml` | `ml/` | internal only | `service.app:app` (FastAPI) |
 
 Public requests keep their original path, so `/api/text` reaches the backend as
 `/api/text` — matching its existing route mounts. `ml` has no public rewrite;
 it is reachable only through a binding.
+
+Frontend SPA routes are served by the catch-all rewrite: `/` opens the Voice
+Assistant, and the Home button routes to `/home`. Other tabs use `/inventory`,
+`/orders`, `/deliveries`, and `/billing`.
 
 ## Binding
 

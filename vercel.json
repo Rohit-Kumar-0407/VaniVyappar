@@ -34,6 +34,12 @@
       }
     },
     {
+      "source": "/home",
+      "destination": {
+        "service": "frontend"
+      }
+    },
+    {
       "source": "/(.*)",
       "destination": {
         "service": "frontend"

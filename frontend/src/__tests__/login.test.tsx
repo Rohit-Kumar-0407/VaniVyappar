@@ -121,12 +121,13 @@ describe('Login & Signup flows', () => {
   });
 
   it('prompts for microphone permission upon landing on the voice screen', async () => {
+    window.history.pushState({}, '', '/');
+    window.localStorage.setItem('vanivyappar.accessToken', 'test-token');
     const user = userEvent.setup();
     render(<App />);
 
-    // Login is intentionally bypassed locally, so the voice screen is reachable directly.
-    const openVoiceBtn = await screen.findByRole('button', { name: /speak order or stock/i });
-    await user.click(openVoiceBtn);
+    // "/" opens Voice Assistant directly, so the prompt appears on entry.
+    expect(await screen.findByRole('heading', { name: /voice assistant/i })).toBeInTheDocument();
 
     // Microphone permission modal appears
     expect(await screen.findByRole('dialog', { name: /allow microphone access/i })).toBeInTheDocument();

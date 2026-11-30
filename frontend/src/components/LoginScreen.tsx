@@ -4,9 +4,14 @@ import { errorMessage } from '../utils/errors';
 import logoImg from '../assets/vani-vyappar-logo.png';
 import brandTextImg from '../assets/vani-vyappar-text.png';
 
-export function LoginScreen() {
+interface LoginScreenProps {
+  initialMode?: 'login' | 'signup';
+  onBackToLanding?: () => void;
+}
+
+export function LoginScreen({ initialMode = 'login', onBackToLanding }: LoginScreenProps) {
   const { login } = useApp();
-  const [mode, setMode] = useState<'login' | 'signup'>('login');
+  const [mode, setMode] = useState<'login' | 'signup'>(initialMode);
 
   // Login form state
   const [identifier, setIdentifier] = useState('');
@@ -90,6 +95,15 @@ export function LoginScreen() {
         </div>
 
         <div className="auth-topbar-actions">
+          {onBackToLanding ? (
+            <button
+              type="button"
+              className="auth-topbar-btn auth-topbar-btn--back"
+              onClick={onBackToLanding}
+            >
+              ← Back to welcome
+            </button>
+          ) : null}
           {mode === 'signup' ? (
             <button
               type="button"
