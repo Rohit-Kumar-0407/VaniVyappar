@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+data/external/*
+!data/external/LICENSES.md
+data/processed/*
+artifacts/
+artifacts/v1/pt*/
+artifacts/v1/pt*/

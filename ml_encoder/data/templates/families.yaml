@@ -1,0 +1,1393 @@
+- family: create_order_basic_001
+  intent: create_order
+  lang: hinglish
+  patterns:
+    - "{CUSTOMER} ke liye {PRODUCT} ke {QTY} {UNIT} ka order bana do"
+    - "{CUSTOMER} ka {PRODUCT} ke {QTY} {UNIT} ka order laga do"
+    - "{CUSTOMER} ke naam par {QTY} {UNIT} {PRODUCT} book kar do"
+
+- family: create_order_basic_002
+  intent: create_order
+  lang: hi
+  patterns:
+    - "{CUSTOMER} के लिए {PRODUCT} के {QTY} {UNIT} का ऑर्डर बना दो"
+    - "{CUSTOMER} के नाम से {PRODUCT} के {QTY} {UNIT} दर्ज करो"
+    - "{CUSTOMER} का {QTY} {UNIT} {PRODUCT} का ऑर्डर लगा दो"
+
+- family: create_order_basic_003
+  intent: create_order
+  lang: en
+  patterns:
+    - "Create an order for {CUSTOMER} with {QTY} {UNIT} of {PRODUCT}"
+    - "Place an order for {CUSTOMER}: {QTY} {UNIT} {PRODUCT}"
+    - "Make a new order for {CUSTOMER} containing {PRODUCT} {QTY} {UNIT}"
+
+- family: create_order_basic_004
+  intent: create_order
+  lang: mixed
+  patterns:
+    - "{CUSTOMER} ke liye {PRODUCT} ke {QTY} {UNIT} ka new order create karo"
+    - "{CUSTOMER} ka order banao with {QTY} {UNIT} {PRODUCT}"
+    - "{CUSTOMER} ke naam se {PRODUCT} ke {QTY} {UNIT} book karo"
+
+- family: create_order_basic_005
+  intent: create_order
+  lang: hinglish
+  patterns:
+    - "{PRODUCT} ke {QTY} {UNIT} ka order bana do"
+    - "{QTY} {UNIT} {PRODUCT} order mein laga do"
+    - "{PRODUCT} ke {QTY} {UNIT} ki booking kar do"
+
+- family: create_order_basic_006
+  intent: create_order
+  lang: hi
+  patterns:
+    - "{PRODUCT} के {QTY} {UNIT} का नया ऑर्डर बनाओ"
+    - "{QTY} {UNIT} {PRODUCT} का ऑर्डर दर्ज कर दो"
+    - "{PRODUCT} की {QTY} {UNIT} की बुकिंग कर दो"
+
+- family: create_order_basic_007
+  intent: create_order
+  lang: en
+  patterns:
+    - "Create a new order for {PRODUCT}, quantity {QTY} {UNIT}"
+    - "Place {QTY} {UNIT} of {PRODUCT} in a new order"
+    - "Make an order containing {PRODUCT} in quantity {QTY} {UNIT}"
+
+- family: create_order_basic_008
+  intent: create_order
+  lang: mixed
+  patterns:
+    - "{PRODUCT} ke {QTY} {UNIT} ka order place kar do"
+    - "new order mein {QTY} {UNIT} {PRODUCT} add karo"
+    - "{PRODUCT} ki {QTY} {UNIT} booking confirm kar do"
+
+- family: create_order_basic_009
+  intent: create_order
+  lang: hinglish
+  patterns:
+    - "{CUSTOMER} ko {DATE_EXPR} delivery ke liye {PRODUCT} ke {QTY} {UNIT} ka order do"
+    - "{CUSTOMER} ka {PRODUCT} order {DATE_EXPR} bhejne ke liye bana do"
+    - "{CUSTOMER} ke liye {QTY} {UNIT} {PRODUCT} {DATE_EXPR} tak ready rakhna"
+
+- family: create_order_basic_010
+  intent: create_order
+  lang: hi
+  patterns:
+    - "{CUSTOMER} को {DATE_EXPR} डिलीवरी के लिए {PRODUCT} के {QTY} {UNIT} का ऑर्डर दो"
+    - "{CUSTOMER} का {PRODUCT} ऑर्डर {DATE_EXPR} भेजने के लिए बना दो"
+    - "{DATE_EXPR} तक {CUSTOMER} के लिए {QTY} {UNIT} {PRODUCT} तैयार रखो"
+
+- family: create_order_basic_011
+  intent: create_order
+  lang: en
+  patterns:
+    - "Create an order for {CUSTOMER} with {PRODUCT} delivered on {DATE_EXPR}"
+    - "Schedule {QTY} {UNIT} of {PRODUCT} for {CUSTOMER} on {DATE_EXPR}"
+    - "Place {CUSTOMER}'s order for {PRODUCT}, delivery on {DATE_EXPR}"
+
+- family: create_order_basic_012
+  intent: create_order
+  lang: mixed
+  patterns:
+    - "{CUSTOMER} ke liye {PRODUCT} ka order {DATE_EXPR} delivery ke saath create karo"
+    - "{DATE_EXPR} ko {CUSTOMER} ko {QTY} {UNIT} {PRODUCT} deliver karna hai, order banao"
+    - "{CUSTOMER} ka {PRODUCT} order {DATE_EXPR} ke liye schedule karo"
+
+- family: create_order_basic_013
+  intent: create_order
+  lang: hinglish
+  patterns:
+    - "{PRODUCT} ke {QTY} {UNIT} ka order {DATE_EXPR} ke liye bana do"
+    - "{DATE_EXPR} delivery ke liye {QTY} {UNIT} {PRODUCT} book kar do"
+    - "{PRODUCT} ka order lagao aur delivery {DATE_EXPR} rakhna"
+
+- family: create_order_basic_014
+  intent: create_order
+  lang: hi
+  patterns:
+    - "{PRODUCT} के {QTY} {UNIT} का ऑर्डर {DATE_EXPR} के लिए बनाओ"
+    - "{DATE_EXPR} की डिलीवरी के लिए {QTY} {UNIT} {PRODUCT} बुक करो"
+    - "{PRODUCT} का ऑर्डर लगाओ और डिलीवरी {DATE_EXPR} रखो"
+
+- family: create_order_basic_015
+  intent: create_order
+  lang: en
+  patterns:
+    - "Order {QTY} {UNIT} of {PRODUCT} for delivery on {DATE_EXPR}"
+    - "Create an order for {PRODUCT} and deliver it {DATE_EXPR}"
+    - "Book {PRODUCT} quantity {QTY} {UNIT}, delivery {DATE_EXPR}"
+
+- family: create_order_basic_016
+  intent: create_order
+  lang: mixed
+  patterns:
+    - "{PRODUCT} ka {QTY} {UNIT} order banao, delivery {DATE_EXPR}"
+    - "{DATE_EXPR} ke liye {PRODUCT} ke {QTY} {UNIT} book karo"
+    - "order place karo {PRODUCT} ka, delivery {DATE_EXPR} ko"
+
+- family: create_order_basic_017
+  intent: create_order
+  lang: hinglish
+  patterns:
+    - "{PRODUCT} ke {QTY} {UNIT} aur {PRODUCT} ke {QTY} {UNIT} ka order banao"
+    - "{PRODUCT} aur {PRODUCT} dono ke {QTY} {UNIT} order mein daal do"
+    - "{QTY} {UNIT} {PRODUCT} plus {QTY} {UNIT} {PRODUCT} ka order laga do"
+
+- family: create_order_basic_018
+  intent: create_order
+  lang: hi
+  patterns:
+    - "{PRODUCT} के {QTY} {UNIT} और {PRODUCT} के {QTY} {UNIT} का ऑर्डर बनाओ"
+    - "दोनों {PRODUCT} के {QTY} {UNIT} ऑर्डर में जोड़ दो"
+    - "{QTY} {UNIT} {PRODUCT} और {QTY} {UNIT} {PRODUCT} का ऑर्डर दर्ज करो"
+
+- family: create_order_basic_019
+  intent: create_order
+  lang: en
+  patterns:
+    - "Order {QTY} {UNIT} of {PRODUCT} and {QTY} {UNIT} of {PRODUCT}"
+    - "Create one order containing {PRODUCT} and {PRODUCT}, {QTY} {UNIT} each"
+    - "Place a combined order for {QTY} {UNIT} {PRODUCT} plus {QTY} {UNIT} {PRODUCT}"
+
+- family: create_order_basic_020
+  intent: create_order
+  lang: mixed
+  patterns:
+    - "{PRODUCT} ke {QTY} {UNIT} aur {PRODUCT} ke {QTY} {UNIT} add karke order banao"
+    - "combined order banao {PRODUCT} aur {PRODUCT} ka"
+    - "{PRODUCT} plus {PRODUCT}, dono ka {QTY} {UNIT} order place karo"
+
+- family: create_order_basic_021
+  intent: create_order
+  lang: hinglish
+  patterns:
+    - "{CUSTOMER} ka order bana do"
+    - "{CUSTOMER} ke naam se naya order laga do"
+    - "{CUSTOMER} ke liye booking kar do"
+
+- family: create_order_basic_022
+  intent: create_order
+  lang: hi
+  patterns:
+    - "{CUSTOMER} के नाम से नया ऑर्डर बनाओ"
+    - "{CUSTOMER} के लिए ऑर्डर दर्ज कर दो"
+    - "{CUSTOMER} की बुकिंग कर दो"
+
+- family: create_order_basic_023
+  intent: create_order
+  lang: en
+  patterns:
+    - "Create a new order for {CUSTOMER}"
+    - "Place an order under {CUSTOMER}"
+    - "Start a booking for {CUSTOMER}"
+
+- family: create_order_basic_024
+  intent: create_order
+  lang: mixed
+  patterns:
+    - "{CUSTOMER} ke naam par new order create karo"
+    - "{CUSTOMER} ke liye order booking start karo"
+    - "{CUSTOMER} ka order register kar do"
+
+- family: create_order_basic_025
+  intent: create_order
+  lang: hinglish
+  patterns:
+    - "{QTY} {UNIT} ka order bana do"
+    - "{QTY} {UNIT} book kar do"
+    - "itna maal order mein laga do {QTY} {UNIT}"
+
+- family: create_order_basic_026
+  intent: create_order
+  lang: hi
+  patterns:
+    - "{QTY} {UNIT} का ऑर्डर बना दो"
+    - "{QTY} {UNIT} बुक कर दो"
+    - "{QTY} {UNIT} का नया ऑर्डर दर्ज करो"
+
+- family: create_order_basic_027
+  intent: create_order
+  lang: en
+  patterns:
+    - "Create an order for {QTY} {UNIT}"
+    - "Place a new order of {QTY} {UNIT}"
+    - "Book {QTY} {UNIT} for the order"
+
+- family: create_order_basic_028
+  intent: create_order
+  lang: mixed
+  patterns:
+    - "{QTY} {UNIT} ka order place kar do"
+    - "new order mein {QTY} {UNIT} book karo"
+    - "{QTY} {UNIT} order ke liye register karo"
+
+- family: create_order_basic_029
+  intent: create_order
+  lang: hinglish
+  patterns:
+    - "{PRODUCT} ka order bana do"
+    - "{PRODUCT} book kar do"
+    - "{PRODUCT} ka naya order laga do"
+
+- family: create_order_basic_030
+  intent: create_order
+  lang: hi
+  patterns:
+    - "{PRODUCT} का ऑर्डर बना दो"
+    - "{PRODUCT} बुक कर दो"
+    - "{PRODUCT} का नया ऑर्डर दर्ज करो"
+
+- family: edit_order_basic_001
+  intent: edit_order
+  subtype: add_item
+  lang: hinglish
+  patterns:
+    - "{EDIT_ACTION} {PRODUCT} ko {ORDER_REF} mein"
+    - "{ORDER_REF} mein {PRODUCT} ke {QTY} {UNIT} aur {EDIT_ACTION}"
+    - "{PRODUCT} bhi is order mein {EDIT_ACTION}"
+    - "{ORDER_REF} ke andar ek aur {PRODUCT} {EDIT_ACTION}"
+
+- family: edit_order_basic_002
+  intent: edit_order
+  subtype: add_item
+  lang: hi
+  patterns:
+    - "{ORDER_REF} में {PRODUCT} {EDIT_ACTION}"
+    - "{PRODUCT} को इस ऑर्डर में {EDIT_ACTION}"
+    - "{ORDER_REF} में {QTY} {UNIT} {PRODUCT} और {EDIT_ACTION}"
+    - "इस ऑर्डर में {PRODUCT} भी {EDIT_ACTION}"
+
+- family: edit_order_basic_003
+  intent: edit_order
+  subtype: add_item
+  lang: en
+  patterns:
+    - "{EDIT_ACTION} {PRODUCT} to {ORDER_REF}"
+    - "{EDIT_ACTION} {QTY} {UNIT} of {PRODUCT} in this order"
+    - "{EDIT_ACTION} another {PRODUCT} item to the order"
+    - "{EDIT_ACTION} {PRODUCT} to {ORDER_REF}"
+
+- family: edit_order_basic_004
+  intent: edit_order
+  subtype: add_item
+  lang: mixed
+  patterns:
+    - "{ORDER_REF} mein {PRODUCT} {EDIT_ACTION}"
+    - "इस order में {PRODUCT} {EDIT_ACTION}"
+    - "{PRODUCT} ke {QTY} {UNIT} aur {EDIT_ACTION}"
+    - "please {ORDER_REF} mein {PRODUCT} bhi {EDIT_ACTION}"
+
+- family: edit_order_basic_005
+  intent: edit_order
+  subtype: remove_item
+  lang: hinglish
+  patterns:
+    - "{ORDER_REF} se {PRODUCT} {EDIT_ACTION}"
+    - "{PRODUCT} ko is order se {EDIT_ACTION}"
+    - "{ORDER_REF} mein se {PRODUCT} {EDIT_ACTION}"
+    - "is order mein {PRODUCT} nahi chahiye, {EDIT_ACTION}"
+
+- family: edit_order_basic_006
+  intent: edit_order
+  subtype: remove_item
+  lang: hi
+  patterns:
+    - "{ORDER_REF} से {PRODUCT} {EDIT_ACTION}"
+    - "इस ऑर्डर में से {PRODUCT} {EDIT_ACTION}"
+    - "{PRODUCT} को ऑर्डर से बाहर {EDIT_ACTION}"
+    - "{ORDER_REF} में {PRODUCT} नहीं रखना है, {EDIT_ACTION}"
+
+- family: edit_order_basic_007
+  intent: edit_order
+  subtype: remove_item
+  lang: en
+  patterns:
+    - "{EDIT_ACTION} {PRODUCT} from {ORDER_REF}"
+    - "{EDIT_ACTION} the {PRODUCT} item from this order"
+    - "{EDIT_ACTION} {PRODUCT} out of the order"
+    - "{EDIT_ACTION} {PRODUCT} from {ORDER_REF}"
+
+- family: edit_order_basic_008
+  intent: edit_order
+  subtype: remove_item
+  lang: mixed
+  patterns:
+    - "{ORDER_REF} se {PRODUCT} {EDIT_ACTION}"
+    - "इस order से {PRODUCT} {EDIT_ACTION}"
+    - "{PRODUCT} ko order list se {EDIT_ACTION}"
+    - "please {ORDER_REF} se {PRODUCT} {EDIT_ACTION}"
+
+- family: edit_order_basic_009
+  intent: edit_order
+  subtype: set_quantity
+  lang: hinglish
+  patterns:
+    - "{ORDER_REF} mein {PRODUCT} ki quantity {QTY} {UNIT} {EDIT_ACTION}"
+    - "{PRODUCT} ke {QTY} {UNIT} {EDIT_ACTION}"
+    - "{ORDER_REF} ka {PRODUCT} quantity {EDIT_ACTION}"
+    - "{PRODUCT} ab {QTY} {UNIT} hi {EDIT_ACTION}"
+
+- family: edit_order_basic_010
+  intent: edit_order
+  subtype: set_quantity
+  lang: hi
+  patterns:
+    - "{ORDER_REF} में {PRODUCT} की मात्रा {QTY} {UNIT} {EDIT_ACTION}"
+    - "{PRODUCT} के {QTY} {UNIT} {EDIT_ACTION}"
+    - "इस ऑर्डर में {PRODUCT} की क्वांटिटी {EDIT_ACTION}"
+    - "{PRODUCT} की मात्रा अब {QTY} {UNIT} {EDIT_ACTION}"
+
+- family: edit_order_basic_011
+  intent: edit_order
+  subtype: set_quantity
+  lang: en
+  patterns:
+    - "{EDIT_ACTION} {PRODUCT} quantity in {ORDER_REF} to {QTY} {UNIT}"
+    - "{EDIT_ACTION} the amount of {PRODUCT} to {QTY} {UNIT}"
+    - "{EDIT_ACTION} {ORDER_REF} with {QTY} {UNIT} of {PRODUCT}"
+    - "{EDIT_ACTION} the {PRODUCT} quantity to {QTY} {UNIT}"
+
+- family: edit_order_basic_012
+  intent: edit_order
+  subtype: set_quantity
+  lang: mixed
+  patterns:
+    - "{ORDER_REF} mein {PRODUCT} ki quantity {QTY} {UNIT} {EDIT_ACTION}"
+    - "{PRODUCT} ko {QTY} {UNIT} {EDIT_ACTION} in this order"
+    - "इस order में {PRODUCT} की quantity {EDIT_ACTION}"
+    - "{PRODUCT} ka count change karke {QTY} {UNIT} {EDIT_ACTION}"
+
+- family: edit_order_basic_013
+  intent: edit_order
+  subtype: reschedule
+  lang: hinglish
+  patterns:
+    - "{ORDER_REF} ki delivery {DATE_EXPR} {EDIT_ACTION}"
+    - "{ORDER_REF} ko {DATE_EXPR} ke liye {EDIT_ACTION}"
+    - "delivery date aage badha kar {DATE_EXPR} {EDIT_ACTION}"
+    - "{ORDER_REF} ki delivery {TIME_EXPR} {EDIT_ACTION}"
+
+- family: edit_order_basic_014
+  intent: edit_order
+  subtype: reschedule
+  lang: hi
+  patterns:
+    - "{ORDER_REF} की डिलीवरी {DATE_EXPR} {EDIT_ACTION}"
+    - "इस ऑर्डर को {DATE_EXPR} के लिए आगे {EDIT_ACTION}"
+    - "{ORDER_REF} का डिलीवरी समय {TIME_EXPR} {EDIT_ACTION}"
+    - "डिलीवरी की तारीख बदलकर {DATE_EXPR} {EDIT_ACTION}"
+
+- family: edit_order_basic_015
+  intent: edit_order
+  subtype: reschedule
+  lang: en
+  patterns:
+    - "{EDIT_ACTION} {ORDER_REF} for {DATE_EXPR}"
+    - "{EDIT_ACTION} the delivery of {ORDER_REF} to {DATE_EXPR}"
+    - "{EDIT_ACTION} the delivery time to {TIME_EXPR}"
+    - "{EDIT_ACTION} this order until {DATE_EXPR}"
+
+- family: edit_order_basic_016
+  intent: edit_order
+  subtype: reschedule
+  lang: mixed
+  patterns:
+    - "{ORDER_REF} ki delivery {DATE_EXPR} ko {EDIT_ACTION}"
+    - "इस order ka delivery time {TIME_EXPR} {EDIT_ACTION}"
+    - "please delivery {DATE_EXPR} ke liye {EDIT_ACTION}"
+    - "{ORDER_REF} को {DATE_EXPR} के लिए {EDIT_ACTION}"
+
+- family: edit_order_basic_017
+  intent: edit_order
+  subtype: cancel
+  lang: hinglish
+  patterns:
+    - "{ORDER_REF} {EDIT_ACTION}"
+    - "{ORDER_REF} ko poora {EDIT_ACTION}"
+    - "ye order ab nahi chahiye, {EDIT_ACTION}"
+    - "{ORDER_REF} ki booking {EDIT_ACTION}"
+
+- family: edit_order_basic_018
+  intent: edit_order
+  subtype: cancel
+  lang: hi
+  patterns:
+    - "{ORDER_REF} {EDIT_ACTION}"
+    - "इस पूरे ऑर्डर को {EDIT_ACTION}"
+    - "{ORDER_REF} अब नहीं चाहिए, इसे {EDIT_ACTION}"
+    - "इस ऑर्डर की बुकिंग {EDIT_ACTION}"
+
+- family: edit_order_basic_019
+  intent: edit_order
+  subtype: cancel
+  lang: en
+  patterns:
+    - "{EDIT_ACTION} {ORDER_REF}"
+    - "{EDIT_ACTION} the entire order"
+    - "I don't need {ORDER_REF} anymore, {EDIT_ACTION} it"
+    - "{EDIT_ACTION} this order completely"
+
+- family: edit_order_basic_020
+  intent: edit_order
+  subtype: cancel
+  lang: mixed
+  patterns:
+    - "{ORDER_REF} ko {EDIT_ACTION} please"
+    - "इस order को पूरी तरह {EDIT_ACTION}"
+    - "{EDIT_ACTION} the whole {ORDER_REF}"
+    - "ab ye order nahi chahiye, {EDIT_ACTION} it"
+
+- family: edit_order_basic_021
+  intent: edit_order
+  subtype: add_item
+  lang: hinglish
+  patterns:
+    - "{ORDER_REF} mein {PRODUCT} ke {QTY} {UNIT} {EDIT_ACTION}"
+    - "{PRODUCT} ka ek aur pack {EDIT_ACTION} is order mein"
+    - "is order ke saath {PRODUCT} bhi {EDIT_ACTION}"
+    - "{ORDER_REF} mein extra {PRODUCT} {EDIT_ACTION}"
+
+- family: edit_order_basic_022
+  intent: edit_order
+  subtype: add_item
+  lang: hi
+  patterns:
+    - "{ORDER_REF} में {PRODUCT} के {QTY} {UNIT} {EDIT_ACTION}"
+    - "इस ऑर्डर में {PRODUCT} का एक और पैक {EDIT_ACTION}"
+    - "{PRODUCT} को भी इस ऑर्डर में {EDIT_ACTION}"
+    - "ऑर्डर के साथ अतिरिक्त {PRODUCT} {EDIT_ACTION}"
+
+- family: edit_order_basic_023
+  intent: edit_order
+  subtype: remove_item
+  lang: en
+  patterns:
+    - "{EDIT_ACTION} {PRODUCT} from the item list in {ORDER_REF}"
+    - "{EDIT_ACTION} the extra {PRODUCT} from this order"
+    - "I no longer need {PRODUCT} in {ORDER_REF}, {EDIT_ACTION} it"
+    - "{EDIT_ACTION} {PRODUCT} from the current order"
+
+- family: edit_order_basic_024
+  intent: edit_order
+  subtype: remove_item
+  lang: mixed
+  patterns:
+    - "{ORDER_REF} se extra {PRODUCT} {EDIT_ACTION}"
+    - "इस order की list से {PRODUCT} {EDIT_ACTION}"
+    - "{PRODUCT} nahi chahiye, order se {EDIT_ACTION}"
+    - "please {ORDER_REF} mein se {PRODUCT} {EDIT_ACTION}"
+
+- family: edit_order_basic_025
+  intent: edit_order
+  subtype: set_quantity
+  lang: hinglish
+  patterns:
+    - "{ORDER_REF} mein {PRODUCT} ki quantity aadhi {EDIT_ACTION}"
+    - "{PRODUCT} ke {QTY} {UNIT} ki jagah {QTY} {UNIT} {EDIT_ACTION}"
+    - "{PRODUCT} ka order quantity double {EDIT_ACTION}"
+    - "{ORDER_REF} mein {PRODUCT} ka amount {QTY} {UNIT} {EDIT_ACTION}"
+
+- family: edit_order_basic_026
+  intent: edit_order
+  subtype: set_quantity
+  lang: hi
+  patterns:
+    - "{ORDER_REF} में {PRODUCT} की मात्रा आधी {EDIT_ACTION}"
+    - "{PRODUCT} के {QTY} {UNIT} की जगह {QTY} {UNIT} {EDIT_ACTION}"
+    - "{PRODUCT} की ऑर्डर मात्रा दोगुनी {EDIT_ACTION}"
+    - "{ORDER_REF} में {PRODUCT} की संख्या {QTY} {UNIT} {EDIT_ACTION}"
+
+- family: edit_order_basic_027
+  intent: edit_order
+  subtype: reschedule
+  lang: en
+  patterns:
+    - "{EDIT_ACTION} the delivery date of {ORDER_REF} to {DATE_EXPR}"
+    - "{EDIT_ACTION} this order for delivery by {TIME_EXPR}"
+    - "Move {ORDER_REF} from its current date to {DATE_EXPR}, {EDIT_ACTION}"
+    - "{EDIT_ACTION} the delivery slot to {TIME_EXPR}"
+
+- family: edit_order_basic_028
+  intent: edit_order
+  subtype: reschedule
+  lang: mixed
+  patterns:
+    - "{ORDER_REF} ki delivery ko {DATE_EXPR} par {EDIT_ACTION}"
+    - "delivery slot {TIME_EXPR} ke liye {EDIT_ACTION}"
+    - "{DATE_EXPR} ko deliver karna hai, order {EDIT_ACTION}"
+    - "इस order की delivery {TIME_EXPR} पर {EDIT_ACTION}"
+
+- family: edit_order_basic_029
+  intent: edit_order
+  subtype: cancel
+  lang: hinglish
+  patterns:
+    - "{ORDER_REF} ki delivery aur booking dono {EDIT_ACTION}"
+    - "{CUSTOMER} wala {ORDER_REF} ab {EDIT_ACTION}"
+    - "is order ko process mat karo, {EDIT_ACTION}"
+    - "{ORDER_REF} ki request wapas lekar {EDIT_ACTION}"
+
+- family: edit_order_basic_030
+  intent: edit_order
+  subtype: cancel
+  lang: hi
+  patterns:
+    - "{ORDER_REF} की डिलीवरी और बुकिंग दोनों {EDIT_ACTION}"
+    - "{CUSTOMER} वाला {ORDER_REF} अब {EDIT_ACTION}"
+    - "इस ऑर्डर को प्रोसेस मत करो, {EDIT_ACTION}"
+    - "{ORDER_REF} का अनुरोध वापस लेकर {EDIT_ACTION}"
+
+- family: check_stock_basic_001
+  intent: check_stock
+  lang: hi
+  patterns:
+    - "{PRODUCT} का अभी कितना माल बचा है?"
+    - "{PRODUCT} की मौजूदा उपलब्ध मात्रा बताइए"
+    - "दुकान में {PRODUCT} कितनी मात्रा में रखा है?"
+    - "{PRODUCT} का बचा हुआ स्टॉक कितना है?"
+
+- family: check_stock_basic_002
+  intent: check_stock
+  lang: hi
+  patterns:
+    - "{LOW_FLAG} वाले सामानों की सूची दिखाइए"
+    - "{LOW_FLAG} जिन चीज़ों का स्टॉक है, बताओ"
+    - "मुझे {LOW_FLAG} वाले आइटम दिखा दीजिए"
+    - "कौन-कौन से सामान {LOW_FLAG} हैं?"
+
+- family: check_stock_basic_003
+  intent: check_stock
+  lang: hi
+  patterns:
+    - "कितना बचा है {PRODUCT} का?"
+    - "{PRODUCT} के कितने पैकेट अभी बाकी हैं?"
+    - "अभी {PRODUCT} में कितनी मात्रा शेष है?"
+    - "{PRODUCT} का हिसाब बताओ, कितना बचा है?"
+
+- family: check_stock_basic_004
+  intent: check_stock
+  lang: hinglish
+  patterns:
+    - "{PRODUCT} ka current balance kitna chal raha hai?"
+    - "Abhi {PRODUCT} ke kitne units available pade hain?"
+    - "{PRODUCT} mein se kitna maal remaining hai?"
+    - "Ek baar {PRODUCT} ki available quantity bata do"
+
+- family: check_stock_basic_005
+  intent: check_stock
+  lang: hinglish
+  patterns:
+    - "{LOW_FLAG} stock wale products ki list bhejo"
+    - "Jo items {LOW_FLAG} hain unko dikha do"
+    - "{LOW_FLAG} category mein kaun kaun se products aa rahe hain?"
+    - "Saare {LOW_FLAG} wale maal ka naam batao"
+
+- family: check_stock_basic_006
+  intent: check_stock
+  lang: hinglish
+  patterns:
+    - "{PRODUCT} ka kitna bacha hua maal hai?"
+    - "Batao {PRODUCT} ke abhi kitne pieces reh gaye"
+    - "{PRODUCT} ki remaining stock quantity check karo"
+    - "Shelf mein {PRODUCT} kitna available hai?"
+
+- family: check_stock_basic_007
+  intent: check_stock
+  lang: en
+  patterns:
+    - "How much {PRODUCT} is currently left in inventory?"
+    - "Check the remaining quantity for {PRODUCT}"
+    - "What is the available stock balance of {PRODUCT}?"
+    - "Tell me how many units of {PRODUCT} are on hand"
+
+- family: check_stock_basic_008
+  intent: check_stock
+  lang: en
+  patterns:
+    - "Show me all products marked as {LOW_FLAG}"
+    - "Which inventory items are {LOW_FLAG} right now?"
+    - "List the products that have a {LOW_FLAG} status"
+    - "Can I see the items flagged as {LOW_FLAG}?"
+
+- family: check_stock_basic_009
+  intent: check_stock
+  lang: en
+  patterns:
+    - "How many units of {PRODUCT} remain?"
+    - "What quantity of {PRODUCT} do we have left?"
+    - "Give me the leftover stock count for {PRODUCT}"
+    - "How much of {PRODUCT} is still available to sell?"
+
+- family: check_stock_basic_010
+  intent: check_stock
+  lang: mixed
+  patterns:
+    - "{PRODUCT} ka available stock bata do please"
+    - "Can you check {PRODUCT} ka remaining maal?"
+    - "{PRODUCT} की quantity अभी कितनी available है?"
+    - "Tell me {PRODUCT} का कितना stock बाकी है"
+
+- family: check_stock_basic_011
+  intent: check_stock
+  lang: mixed
+  patterns:
+    - "{LOW_FLAG} items ki list दिखा दो"
+    - "Show karo सारे {LOW_FLAG} वाले products"
+    - "{LOW_FLAG} stock ke products कौन से हैं?"
+    - "Mujhe {LOW_FLAG} सामान की पूरी list chahiye"
+
+- family: check_stock_basic_012
+  intent: check_stock
+  lang: mixed
+  patterns:
+    - "Stock check kar do"
+    - "Show me the inventory summary"
+    - "दुकान का पूरा माल कितना है, बता दो"
+    - "What is the current stock स्थिति?"
+
+- family: list_orders_basic_001
+  intent: list_orders
+  lang: hi
+  patterns:
+    - "मेरे सभी ऑर्डर दिखाइए"
+    - "अब तक के सारे ऑर्डर की सूची निकालो"
+    - "दुकान में दर्ज हर ऑर्डर बताओ"
+    - "पूरी ऑर्डर लिस्ट खोल दीजिए"
+
+- family: list_orders_basic_002
+  intent: list_orders
+  lang: hi
+  patterns:
+    - "{STATUS_FILTER} वाले ऑर्डर दिखाओ"
+    - "{STATUS_FILTER} स्थिति के सभी ऑर्डर बताइए"
+    - "मुझे {STATUS_FILTER} ऑर्डर की सूची चाहिए"
+    - "कौन से ऑर्डर {STATUS_FILTER} हैं, दिखाइए"
+
+- family: list_orders_basic_003
+  intent: list_orders
+  lang: hi
+  patterns:
+    - "{CUSTOMER} के सारे ऑर्डर निकालो"
+    - "{CUSTOMER} ने अब तक कितने ऑर्डर दिए हैं?"
+    - "{CUSTOMER} के नाम पर दर्ज ऑर्डर दिखाइए"
+    - "{CUSTOMER} की पूरी ऑर्डर हिस्ट्री बताओ"
+
+- family: list_orders_basic_004
+  intent: list_orders
+  lang: hinglish
+  patterns:
+    - "Saare orders ek baar dikha do"
+    - "Ab tak ke total orders ki list kholo"
+    - "Mujhe poora order register dekhna hai"
+    - "Shop ke sabhi orders display karo"
+
+- family: list_orders_basic_005
+  intent: list_orders
+  lang: hinglish
+  patterns:
+    - "{STATUS_FILTER} orders dikhao"
+    - "{STATUS_FILTER} status wale orders ki list chahiye"
+    - "Sirf {STATUS_FILTER} orders filter karke batao"
+    - "{STATUS_FILTER} mein jitne orders hain sab nikaalo"
+
+- family: list_orders_basic_006
+  intent: list_orders
+  lang: hinglish
+  patterns:
+    - "{CUSTOMER} ke saare orders dikha do"
+    - "{CUSTOMER} ne jo orders place kiye hain woh batao"
+    - "{CUSTOMER} ka order record check karo"
+    - "{CUSTOMER} ke naam se kitne orders pade hain?"
+
+- family: list_orders_basic_007
+  intent: list_orders
+  lang: en
+  patterns:
+    - "Show me the orders for {DATE_EXPR}"
+    - "Pull up every order placed on {DATE_EXPR}"
+    - "I need the order history from {DATE_EXPR}"
+    - "List all orders scheduled for {DATE_EXPR}"
+
+- family: list_orders_basic_008
+  intent: list_orders
+  lang: en
+  patterns:
+    - "Show {STATUS_FILTER} orders for {CUSTOMER}"
+    - "List the {STATUS_FILTER} orders placed by {CUSTOMER}"
+    - "Find all orders for {CUSTOMER} with {STATUS_FILTER} status"
+    - "Filter {CUSTOMER}'s orders to {STATUS_FILTER} only"
+
+- family: list_orders_basic_009
+  intent: list_orders
+  lang: mixed
+  patterns:
+    - "{CUSTOMER} ke {STATUS_FILTER} orders की list दिखाओ"
+    - "Show karo {CUSTOMER} के सारे {STATUS_FILTER} orders"
+    - "{CUSTOMER} ke orders में सिर्फ {STATUS_FILTER} वाले निकालो"
+    - "{CUSTOMER} की {STATUS_FILTER} order history open karo"
+
+- family: list_orders_basic_010
+  intent: list_orders
+  lang: mixed
+  patterns:
+    - "{DATE_EXPR} ke orders दिखा दो"
+    - "Please {DATE_EXPR} वाले सारे orders निकालो"
+    - "मुझे {DATE_EXPR} की order list chahiye"
+    - "Orders for {DATE_EXPR} की पूरी जानकारी दिखाओ"
+
+- family: list_deliveries_basic_001
+  intent: list_deliveries
+  lang: hi
+  patterns:
+    - "{DATE_EXPR} की डिलीवरी दिखाइए"
+    - "{DATE_EXPR} को कौन-कौन सा सामान पहुँचाना है?"
+    - "{DATE_EXPR} के लिए तय सभी डिलीवरी बताइए"
+    - "{DATE_EXPR} की डिलीवरी सूची निकाल दीजिए"
+
+- family: list_deliveries_basic_002
+  intent: list_deliveries
+  lang: hi
+  patterns:
+    - "आज क्या-क्या डिलीवर होना है?"
+    - "आज किन ग्राहकों को सामान पहुँचाना है?"
+    - "आज की पूरी डिलीवरी योजना बताओ"
+    - "आज दुकान से कौन सा माल भेजना है?"
+
+- family: list_deliveries_basic_003
+  intent: list_deliveries
+  lang: hi
+  patterns:
+    - "{CUSTOMER} के यहाँ होने वाली डिलीवरी बताइए"
+    - "{CUSTOMER} को कौन सा सामान पहुँचाना बाकी है?"
+    - "{CUSTOMER} की डिलीवरी का विवरण दिखाओ"
+    - "{CUSTOMER} के लिए तय डिलीवरी की सूची निकालो"
+
+- family: list_deliveries_basic_004
+  intent: list_deliveries
+  lang: hinglish
+  patterns:
+    - "{DATE_EXPR} ki deliveries dikhao"
+    - "{DATE_EXPR} ko kaun kaun se parcels bhejne hain?"
+    - "{DATE_EXPR} ka delivery schedule check karo"
+    - "{DATE_EXPR} ke liye dispatch hone wala maal batao"
+
+- family: list_deliveries_basic_005
+  intent: list_deliveries
+  lang: hinglish
+  patterns:
+    - "Aaj kya kya deliver hona hai?"
+    - "Kal ke liye kaunsi deliveries lined up hain?"
+    - "Aane wali deliveries ka schedule dikha do"
+    - "Next deliveries kaun si hain, batao"
+
+- family: list_deliveries_basic_006
+  intent: list_deliveries
+  lang: hinglish
+  patterns:
+    - "{CUSTOMER} ke naam ki deliveries check karo"
+    - "{CUSTOMER} ko bhejne wala order kab deliver hoga?"
+    - "{CUSTOMER} ki saari delivery entries dikhao"
+    - "{CUSTOMER} ke liye pending delivery ka detail batao"
+
+- family: list_deliveries_basic_007
+  intent: list_deliveries
+  lang: en
+  patterns:
+    - "Show deliveries scheduled for {DATE_EXPR} during {TIME_EXPR}"
+    - "What needs to be delivered on {DATE_EXPR} in the {TIME_EXPR}?"
+    - "List the shipments planned for {DATE_EXPR} around {TIME_EXPR}"
+    - "Find deliveries due on {DATE_EXPR} at {TIME_EXPR}"
+
+- family: list_deliveries_basic_008
+  intent: list_deliveries
+  lang: en
+  patterns:
+    - "Show all upcoming deliveries"
+    - "Which customer deliveries are scheduled next?"
+    - "Give me the list of future dispatches"
+    - "What deliveries are still coming up?"
+
+- family: list_deliveries_basic_009
+  intent: list_deliveries
+  lang: mixed
+  patterns:
+    - "{CUSTOMER} ki deliveries का status दिखाओ"
+    - "Show me {CUSTOMER} के लिए scheduled deliveries"
+    - "{CUSTOMER} ko {DATE_EXPR} ki delivery कब देनी है?"
+    - "{CUSTOMER} की {STATUS_FILTER} deliveries निकालो"
+
+- family: list_deliveries_basic_010
+  intent: list_deliveries
+  lang: mixed
+  patterns:
+    - "{DATE_EXPR} ko {TIME_EXPR} वाली deliveries दिखाओ"
+    - "Show karo {DATE_EXPR} की {TIME_EXPR} deliveries"
+    - "{DATE_EXPR} के {TIME_EXPR} slot में क्या deliver करना है?"
+    - "List do {DATE_EXPR} ke {TIME_EXPR} dispatches ki"
+
+- family: undo_last_basic_001
+  intent: undo_last
+  lang: hi
+  patterns:
+    - "पिछला वाला काम वापस कर दो"
+    - "अभी जो किया था उसे पलट दो"
+    - "आखिरी बदलाव हटा दीजिए"
+    - "पिछली कार्रवाई पहले जैसी कर दो"
+    - "अंतिम काम को रद्द करके पुरानी स्थिति लाओ"
+
+- family: undo_last_basic_002
+  intent: undo_last
+  lang: hi
+  patterns:
+    - "अरे वो गलती हो गई, उसे वापस करो"
+    - "पिछला स्टेप उल्टा कर दो"
+    - "जो अभी बदला है उसे पहले जैसा कर दो"
+    - "आखिरी काम को अनडू कर दीजिए"
+    - "पिछली एंट्री वापस ले लो"
+
+- family: undo_last_basic_003
+  intent: undo_last
+  lang: hinglish
+  patterns:
+    - "Last wala undo kar do"
+    - "Pichla action wapas karo"
+    - "Abhi jo change kiya tha usko reverse kar do"
+    - "Arey galti ho gayi, undo karna"
+    - "Ek step peeche le jao"
+
+- family: undo_last_basic_004
+  intent: undo_last
+  lang: hinglish
+  patterns:
+    - "Jo last mein kiya woh hata do"
+    - "Pichhli entry ko restore kar do"
+    - "Mera last operation cancel kar do"
+    - "Wapas purani setting pe le aao"
+    - "Abhi wala update reverse karna hai"
+
+- family: undo_last_basic_005
+  intent: undo_last
+  lang: en
+  patterns:
+    - "Undo the last change"
+    - "Revert the most recent action"
+    - "Take back what I just did"
+    - "Restore the previous state"
+    - "Roll back my last operation"
+
+- family: undo_last_basic_006
+  intent: undo_last
+  lang: mixed
+  patterns:
+    - "Last action को undo कर दो"
+    - "Oops, गलती हो गई, reverse it"
+    - "Pichla change वापस कर दो please"
+    - "Restore the पुरानी वाली स्थिति"
+    - "Abhi ka update undo करना है"
+
+- family: other_basic_001
+  intent: other
+  lang: hi
+  patterns:
+    - "नमस्ते जी, कैसे हैं?"
+    - "सुप्रभात, सब बढ़िया?"
+    - "अरे भाई, क्या हालचाल हैं?"
+    - "आज आपका दिन कैसा जा रहा है?"
+
+- family: other_basic_002
+  intent: other
+  lang: hi
+  patterns:
+    - "आप कैसे हो?"
+    - "आज मौसम कैसा रहने वाला है?"
+    - "मुझे कोई मजेदार चुटकुला सुनाओ"
+    - "आज का क्रिकेट स्कोर क्या चल रहा है?"
+
+- family: other_basic_003
+  intent: other
+  lang: hi
+  patterns:
+    - "बहुत बहुत धन्यवाद"
+    - "ठीक है जी, समझ गया"
+    - "शुक्रिया, आपने मदद कर दी"
+    - "अच्छा ठीक है, फिर बात करते हैं"
+
+- family: other_basic_004
+  intent: other
+  lang: hi
+  patterns:
+    - "{PRODUCT} का रेट कल बहुत बढ़ गया था, घर पर सब ठीक हैं?"
+    - "{CUSTOMER} भाई बहुत अच्छे इंसान हैं"
+    - "मुझे {PRODUCT} बहुत पसंद है, बचपन से इस्तेमाल करता आया हूँ"
+    - "{CUSTOMER} से कल बाजार में मुलाकात हुई थी"
+
+- family: other_basic_005
+  intent: other
+  lang: hinglish
+  patterns:
+    - "Namaste bhai, kaise ho?"
+    - "Good morning, sab badhiya?"
+    - "Aur sunao, kya chal raha hai?"
+    - "Aaj dukaan par bheed kaisi hai?"
+
+- family: other_basic_006
+  intent: other
+  lang: hinglish
+  patterns:
+    - "Aaj ka weather kaisa rahega?"
+    - "India ka cricket score bata sakte ho?"
+    - "Abhi time kya hua hai?"
+    - "Ek funny joke sunao na"
+
+- family: other_basic_007
+  intent: other
+  lang: hinglish
+  patterns:
+    - "Theek hai, koi dikkat nahi"
+    - "Shukriya bhai, kaafi help hui"
+    - "Haan samajh gaya, thanks"
+    - "Chalo badhiya, phir milte hain"
+
+- family: other_basic_008
+  intent: other
+  lang: hinglish
+  patterns:
+    - "{PRODUCT} ka rate kal bahut badh gaya tha, ghar pe sab theek?"
+    - "{CUSTOMER} bhai bahut accha aadmi hai"
+    - "{PRODUCT} ki quality mujhe personally kaafi pasand hai"
+    - "{CUSTOMER} kal raste mein mil gaya tha"
+
+- family: other_basic_009
+  intent: other
+  lang: en
+  patterns:
+    - "Hello, how are you doing today?"
+    - "Good morning, hope everything is fine"
+    - "Hey there, how is your day going?"
+    - "Nice to talk to you again"
+
+- family: other_basic_010
+  intent: other
+  lang: en
+  patterns:
+    - "What's the weather forecast for today?"
+    - "Who won yesterday's cricket match?"
+    - "Can you tell me the current time?"
+    - "Tell me a joke, I need a laugh"
+
+- family: other_basic_011
+  intent: other
+  lang: en
+  patterns:
+    - "Thanks a lot for your help"
+    - "Alright, that makes sense"
+    - "Okay, got it"
+    - "No worries, talk to you later"
+
+- family: other_basic_012
+  intent: other
+  lang: en
+  patterns:
+    - "{PRODUCT} has become so expensive lately, isn't it?"
+    - "{CUSTOMER} is actually a very kind person"
+    - "I heard {PRODUCT} was cheaper last month"
+    - "{CUSTOMER} told me a funny story yesterday"
+
+- family: other_basic_013
+  intent: other
+  lang: mixed
+  patterns:
+    - "Namaste जी, how are you?"
+    - "Good morning, आज सब ठीक चल रहा है?"
+    - "Aaj ka weather कैसा लग रहा है?"
+    - "Thanks भाई, बहुत मदद हुई"
+
+- family: other_basic_014
+  intent: other
+  lang: mixed
+  patterns:
+    - "{PRODUCT} का taste मुझे काफी अच्छा लगता है"
+    - "{CUSTOMER} bhai is a really nice person"
+    - "Kal {PRODUCT} का rate सुनकर I was surprised"
+    - "{CUSTOMER} से आज रास्ते में मुलाकात हुई"
+
+- family: other_basic_015
+  intent: other
+  lang: mixed
+  patterns:
+    - "Umm वो... रहने दो, बाद में बताऊंगा"
+    - "अच्छा wait, I forgot what I was saying"
+    - "Arre नहीं नहीं, छोड़ो अभी"
+    - "वो एक मिनट... आवाज़ clear नहीं आ रही"
+    - "Hmm, actually... रहने दो भाई"
+
+- family: add_stock_basic_001
+  intent: add_stock
+  lang: hi
+  patterns:
+    - "इन्वेंट्री में {PRODUCT} के {QTY} {UNIT} जोड़ दो"
+    - "{PRODUCT} के {QTY} {UNIT} स्टॉक में चढ़ा दो"
+    - "स्टॉक में {QTY} {UNIT} {PRODUCT} बढ़ा देना"
+    - "{PRODUCT} के {QTY} {UNIT} माल में डाल दो"
+
+- family: add_stock_basic_002
+  intent: add_stock
+  lang: hi
+  patterns:
+    - "{PRODUCT} के {QTY} {UNIT} आ गए हैं, स्टॉक में जोड़ दो"
+    - "{PRODUCT} के {QTY} {UNIT} माल की एंट्री कर दो"
+    - "{QTY} {UNIT} {PRODUCT} रिसीव हुए हैं, स्टॉक अपडेट कर दो"
+    - "{PRODUCT} के {QTY} {UNIT} आ चुके हैं, चढ़ा दो"
+
+- family: add_stock_basic_003
+  intent: add_stock
+  lang: hi
+  patterns:
+    - "आज {PRODUCT} का माल आया है, स्टॉक में चढ़ा दो"
+    - "{PRODUCT} की नई खेप आ गई है, एंट्री कर दो"
+    - "{PRODUCT} का आया हुआ माल इन्वेंट्री में जोड़ दो"
+    - "जो {PRODUCT} आया है उसे स्टॉक में डाल दो"
+
+- family: add_stock_basic_004
+  intent: add_stock
+  lang: hi
+  patterns:
+    - "{PRODUCT} के {QTY} स्टॉक में जोड़ दो"
+    - "{PRODUCT} के {QTY} माल की एंट्री कर देना"
+    - "{QTY} {PRODUCT} आए हैं, स्टॉक अपडेट कर दो"
+    - "{PRODUCT} के {QTY} और चढ़ा दो"
+
+- family: add_stock_basic_005
+  intent: add_stock
+  lang: hi
+  patterns:
+    - "नया माल आ गया है, स्टॉक में जोड़ दो"
+    - "आज का आया हुआ माल इन्वेंट्री में चढ़ा दो"
+    - "गोदाम में जो माल उतरा है उसकी एंट्री कर दो"
+    - "डिलीवरी मिल गई है, स्टॉक अपडेट कर दो"
+
+- family: add_stock_basic_006
+  intent: add_stock
+  lang: hinglish
+  patterns:
+    - "Inventory mein {PRODUCT} ke {QTY} {UNIT} add kar do"
+    - "{PRODUCT} ke {QTY} {UNIT} stock mein chadha do"
+    - "Stock mein {QTY} {UNIT} {PRODUCT} badha do"
+    - "{PRODUCT} ke {QTY} {UNIT} ka stock entry kar do"
+
+- family: add_stock_basic_007
+  intent: add_stock
+  lang: hinglish
+  patterns:
+    - "{PRODUCT} ke {QTY} {UNIT} receive hue hain, stock update kar do"
+    - "{PRODUCT} ke {QTY} {UNIT} aa gaye, inventory mein daal do"
+    - "Aaj {PRODUCT} ke {QTY} {UNIT} deliver hue hain, add kar do"
+    - "{QTY} {UNIT} {PRODUCT} ka maal aaya hai, stock chadha do"
+
+- family: add_stock_basic_008
+  intent: add_stock
+  lang: hinglish
+  patterns:
+    - "{PRODUCT} ka naya maal aa gaya, inventory update kar do"
+    - "{PRODUCT} ki delivery unload ho gayi hai, stock mein add kar do"
+    - "Jo {PRODUCT} ka maal aaya hai uski entry kar do"
+    - "{PRODUCT} ka received stock inventory mein chadha do"
+
+- family: add_stock_basic_009
+  intent: add_stock
+  lang: hinglish
+  patterns:
+    - "{PRODUCT} ke {QTY} stock mein add kar do"
+    - "{QTY} {UNIT} {PRODUCT} receive hue, entry kar dena"
+    - "{PRODUCT} ke {QTY} aur inventory mein daal do"
+    - "{PRODUCT} ka {QTY} stock aaya hai, update kar do"
+
+- family: add_stock_basic_010
+  intent: add_stock
+  lang: hinglish
+  patterns:
+    - "Naya stock aa gaya hai, inventory mein chadha do"
+    - "Aaj jo maal unload hua hai uski entry kar do"
+    - "Received goods ko stock mein add kar do"
+    - "Delivery ka maal aa gaya, inventory update kar dena"
+
+- family: add_stock_basic_011
+  intent: add_stock
+  lang: en
+  patterns:
+    - "Add {QTY} {UNIT} of {PRODUCT} to inventory"
+    - "Increase the {PRODUCT} stock by {QTY} {UNIT}"
+    - "Enter {QTY} {UNIT} of {PRODUCT} into stock"
+    - "Put {QTY} {UNIT} of {PRODUCT} in the inventory"
+
+- family: add_stock_basic_012
+  intent: add_stock
+  lang: en
+  patterns:
+    - "We received {QTY} {UNIT} of {PRODUCT}, update the stock"
+    - "{PRODUCT} has arrived, add {QTY} {UNIT} to inventory"
+    - "The {PRODUCT} delivery was unloaded, record {QTY} {UNIT}"
+    - "Stock in {QTY} {UNIT} of {PRODUCT} that just arrived"
+
+- family: add_stock_basic_013
+  intent: add_stock
+  lang: en
+  patterns:
+    - "The new {PRODUCT} shipment has arrived, add it to inventory"
+    - "Record the received {PRODUCT} stock"
+    - "Add the unloaded goods to the inventory"
+    - "Update inventory with the newly delivered stock"
+
+- family: add_stock_basic_014
+  intent: add_stock
+  lang: en
+  patterns:
+    - "Add {QTY} of {PRODUCT} to the stock"
+    - "Record {QTY} {UNIT} in inventory"
+    - "Increase the {PRODUCT} inventory by {QTY}"
+    - "Enter the new {PRODUCT} quantity into stock"
+
+- family: add_stock_basic_015
+  intent: add_stock
+  lang: mixed
+  patterns:
+    - "{PRODUCT} ke {QTY} {UNIT} inventory mein add kar do"
+    - "Please {PRODUCT} ka {QTY} {UNIT} stock mein chadha do"
+    - "{QTY} {UNIT} of {PRODUCT} receive hue hain, stock update kar do"
+    - "Add the new {PRODUCT} maal to inventory"
+
+- family: add_stock_basic_016
+  intent: add_stock
+  lang: mixed
+  patterns:
+    - "{PRODUCT} ki delivery aa gayi, please stock mein add kar do"
+    - "The {PRODUCT} shipment unload ho gaya hai, inventory update karo"
+    - "{QTY} {UNIT} {PRODUCT} received, stock mein entry kar do"
+    - "Jo new maal aaya hai, please inventory mein chadha do"
+
+- family: add_stock_basic_017
+  intent: add_stock
+  lang: mixed
+  patterns:
+    - "Please {QTY} {UNIT} stock mein add kar do"
+    - "Naya stock received hai, inventory update kar do"
+    - "Add {PRODUCT} ka received maal to the inventory"
+    - "Aaj jo goods unload hue hain, stock mein daal do"
+
+- family: add_stock_basic_018
+  intent: add_stock
+  lang: mixed
+  patterns:
+    - "{PRODUCT} ke {QTY} stock mein add kar do please"
+    - "Please {PRODUCT} ka maal inventory mein chadha do"
+    - "{QTY} {UNIT} arrived hain, stock update kar do"
+    - "New delivery aa gayi hai, inventory mein entry kar dena"  
+
+- family: check_stock_basic_013
+  intent: check_stock
+  lang: hi
+  patterns:
+    - "{PRODUCT} कितना बचा है?"
+    - "{PRODUCT} का स्टॉक चेक करो"
+    - "क्या {PRODUCT} उपलब्ध है?"
+    - "{PRODUCT} के अभी कितने {UNIT} बचे हैं?"
+
+- family: check_stock_basic_014
+  intent: check_stock
+  lang: hi
+  patterns:
+    - "गोदाम में {PRODUCT} कितना बाकी है?"
+    - "{PRODUCT} का बचा हुआ स्टॉक बताओ"
+    - "क्या अभी {PRODUCT} मिल जाएगा?"
+    - "{PRODUCT} के कितने {UNIT} बाकी हैं?"
+
+- family: check_stock_basic_015
+  intent: check_stock
+  lang: hi
+  patterns:
+    - "{LOW_FLAG} क्या क्या है?"
+    - "कौन सा सामान कम बचा है?"
+    - "{PRODUCT} का स्टॉक कम तो नहीं हो गया?"
+    - "{PRODUCT} अभी कितनी मात्रा में मौजूद है?"
+
+- family: check_stock_basic_016
+  intent: check_stock
+  lang: hinglish
+  patterns:
+    - "{PRODUCT} kitna bacha hai?"
+    - "{PRODUCT} ka stock check karo"
+    - "Kya {PRODUCT} available hai?"
+    - "{PRODUCT} ke kitne {UNIT} abhi bache hain?"
+
+- family: check_stock_basic_017
+  intent: check_stock
+  lang: hinglish
+  patterns:
+    - "Godown mein {PRODUCT} ka kitna stock hai?"
+    - "{PRODUCT} ka remaining stock bata do"
+    - "{PRODUCT} abhi mil jayega kya?"
+    - "{PRODUCT} ke kitne {UNIT} available hain?"
+
+- family: check_stock_basic_018
+  intent: check_stock
+  lang: hinglish
+  patterns:
+    - "{LOW_FLAG} kya kya hai?"
+    - "Kaunsa product low stock mein hai?"
+    - "{PRODUCT} ka stock low ho gaya kya?"
+    - "{PRODUCT} ki available quantity check kar do"
+
+- family: check_stock_basic_019
+  intent: check_stock
+  lang: en
+  patterns:
+    - "How many {PRODUCT} are left?"
+    - "Check the stock for {PRODUCT}"
+    - "Is {PRODUCT} available right now?"
+    - "How much {PRODUCT} do we have remaining?"
+
+- family: check_stock_basic_020
+  intent: check_stock
+  lang: en
+  patterns:
+    - "Tell me the remaining quantity of {PRODUCT}"
+    - "Check how many {UNIT} of {PRODUCT} are in stock"
+    - "Do we still have {PRODUCT} available?"
+    - "Is the {PRODUCT} stock running low?"
+
+- family: check_stock_basic_021
+  intent: check_stock
+  lang: en
+  patterns:
+    - "What items are marked as {LOW_FLAG}?"
+    - "Which products are running low on stock?"
+    - "Check whether {PRODUCT} is running out"
+    - "How much {PRODUCT} is currently available?"
+
+- family: check_stock_basic_022
+  intent: check_stock
+  lang: mixed
+  patterns:
+    - "{PRODUCT} kitna remaining hai? Check kar do"
+    - "Please {PRODUCT} ka stock check karo"
+    - "Is {PRODUCT} available hai abhi?"
+    - "How many {UNIT} of {PRODUCT} bache hain?"
+
+- family: check_stock_basic_023
+  intent: check_stock
+  lang: mixed
+  patterns:
+    - "{PRODUCT} ka current stock kitna hai?"
+    - "Please batao {PRODUCT} available hai ya nahi"
+    - "{LOW_FLAG} items ka status check kar do"
+    - "How much {PRODUCT} abhi godown mein hai?"
+
+- family: check_stock_basic_024
+  intent: check_stock
+  lang: mixed
+  patterns:
+    - "Stock mein {PRODUCT} kitna left hai?"
+    - "Check karo if {PRODUCT} available hai"
+    - "Which items {LOW_FLAG} mein aa rahe hain?"
+    - "{PRODUCT} ke remaining {UNIT} bata do"
+
+- family: undo_last_basic_007
+  intent: undo_last
+  lang: hi
+  patterns:
+    - "आखिरी वाला काम वापस कर दो"
+    - "पिछला काम पहले जैसा कर दो"
+    - "एक कदम पीछे चले जाओ"
+    - "गलती हो गई, जो अभी किया उसे मिटा दो"
+    - "अभी वाला बदलाव वापस ले लो"
+
+- family: undo_last_basic_008
+  intent: undo_last
+  lang: hi
+  patterns:
+    - "जो अभी किया है उसे हटा दो"
+    - "पिछली एंट्री वापस कर दो"
+    - "अरे गलती हो गई, पिछला काम रद्द कर दो"
+    - "एक स्टेप पीछे जाओ"
+    - "अभी का बदलाव पहले जैसा कर दो"
+
+- family: undo_last_basic_009
+  intent: undo_last
+  lang: hi
+  patterns:
+    - "आखिरी बदलाव को वापस पलट दो"
+    - "पिछला एक्शन हटा देना"
+    - "जो अभी हुआ उसे वापस कर दो"
+    - "गलती से हो गया, अनडू कर दो"
+    - "अभी वाला काम कैंसल कर दो"
+
+- family: undo_last_basic_010
+  intent: undo_last
+  lang: hinglish
+  patterns:
+    - "Last wala undo kar do"
+    - "Pichla kaam wapas karo"
+    - "Ek step peeche jao"
+    - "Galti ho gayi, undo kar do"
+    - "Abhi jo kiya woh hata do"
+
+- family: undo_last_basic_011
+  intent: undo_last
+  lang: hinglish
+  patterns:
+    - "Jo abhi kiya tha usko revert kar do"
+    - "Pichla change wapas le lo"
+    - "Last action cancel kar do"
+    - "Ek step back chale jao"
+    - "Arey galti se ho gaya, undo karo"
+
+- family: undo_last_basic_012
+  intent: undo_last
+  lang: hinglish
+  patterns:
+    - "Abhi wala kaam reverse kar do"
+    - "Pichli entry hata do jo abhi hui"
+    - "Last change ko pehle jaisa kar do"
+    - "Cancel karo jo maine abhi kiya"
+    - "Wapas previous step pe jao"
+
+- family: undo_last_basic_013
+  intent: undo_last
+  lang: en
+  patterns:
+    - "Undo the last action"
+    - "Revert that"
+    - "Cancel what I just did"
+    - "Go one step back"
+    - "Undo the previous change"
+
+- family: undo_last_basic_014
+  intent: undo_last
+  lang: en
+  patterns:
+    - "Take back the last thing I did"
+    - "Reverse my most recent action"
+    - "I made a mistake, undo that"
+    - "Remove the change I just made"
+    - "Restore the previous state"
+
+- family: undo_last_basic_015
+  intent: undo_last
+  lang: mixed
+  patterns:
+    - "Last wala change undo kar do please"
+    - "Revert karo jo abhi maine kiya"
+    - "Galti ho gayi, take it back"
+    - "Ek step back jao, previous state chahiye"
+    - "Cancel what I just did, woh hata do"
+
+- family: undo_last_basic_016
+  intent: undo_last
+  lang: mixed
+  patterns:
+    - "Jo abhi kiya woh remove kar do"
+    - "Please last action ko wapas kar do"
+    - "Undo that, galti se ho gaya"
+    - "Previous step pe revert kar do"
+    - "Woh change hata do jo abhi kiya tha"

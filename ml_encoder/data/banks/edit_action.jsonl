@@ -1,0 +1,159 @@
+{"text":"add","lang":"en","subtype":"add_item"}
+{"text":"add item","lang":"en","subtype":"add_item"}
+{"text":"add another item","lang":"en","subtype":"add_item"}
+{"text":"include","lang":"en","subtype":"add_item"}
+{"text":"include this product","lang":"en","subtype":"add_item"}
+{"text":"put in","lang":"en","subtype":"add_item"}
+{"text":"append item","lang":"en","subtype":"add_item"}
+{"text":"add this too","lang":"en","subtype":"add_item"}
+{"text":"insert product","lang":"en","subtype":"add_item"}
+{"text":"add one more","lang":"en","subtype":"add_item"}
+{"text":"remove","lang":"en","subtype":"remove_item"}
+{"text":"remove item","lang":"en","subtype":"remove_item"}
+{"text":"delete item","lang":"en","subtype":"remove_item"}
+{"text":"take out","lang":"en","subtype":"remove_item"}
+{"text":"exclude product","lang":"en","subtype":"remove_item"}
+{"text":"drop this item","lang":"en","subtype":"remove_item"}
+{"text":"remove this product","lang":"en","subtype":"remove_item"}
+{"text":"cut item","lang":"en","subtype":"remove_item"}
+{"text":"erase item","lang":"en","subtype":"remove_item"}
+{"text":"remove that too","lang":"en","subtype":"remove_item"}
+{"text":"change quantity","lang":"en","subtype":"set_quantity"}
+{"text":"update quantity","lang":"en","subtype":"set_quantity"}
+{"text":"set quantity","lang":"en","subtype":"set_quantity"}
+{"text":"make it","lang":"en","subtype":"set_quantity"}
+{"text":"increase quantity","lang":"en","subtype":"set_quantity"}
+{"text":"decrease quantity","lang":"en","subtype":"set_quantity"}
+{"text":"change the count","lang":"en","subtype":"set_quantity"}
+{"text":"set it to","lang":"en","subtype":"set_quantity"}
+{"text":"quantity should be","lang":"en","subtype":"set_quantity"}
+{"text":"correct the quantity","lang":"en","subtype":"set_quantity"}
+{"text":"reschedule","lang":"en","subtype":"reschedule"}
+{"text":"change delivery date","lang":"en","subtype":"reschedule"}
+{"text":"move delivery","lang":"en","subtype":"reschedule"}
+{"text":"postpone delivery","lang":"en","subtype":"reschedule"}
+{"text":"bring delivery forward","lang":"en","subtype":"reschedule"}
+{"text":"change the time","lang":"en","subtype":"reschedule"}
+{"text":"shift the date","lang":"en","subtype":"reschedule"}
+{"text":"delay it","lang":"en","subtype":"reschedule"}
+{"text":"deliver earlier","lang":"en","subtype":"reschedule"}
+{"text":"set a new date","lang":"en","subtype":"reschedule"}
+{"text":"cancel","lang":"en","subtype":"cancel"}
+{"text":"cancel order","lang":"en","subtype":"cancel"}
+{"text":"call off order","lang":"en","subtype":"cancel"}
+{"text":"abort order","lang":"en","subtype":"cancel"}
+{"text":"void order","lang":"en","subtype":"cancel"}
+{"text":"stop this order","lang":"en","subtype":"cancel"}
+{"text":"cancel the whole thing","lang":"en","subtype":"cancel"}
+{"text":"discard order","lang":"en","subtype":"cancel"}
+{"text":"withdraw order","lang":"en","subtype":"cancel"}
+{"text":"don't process this order","lang":"en","subtype":"cancel"}
+{"text":"jod do","lang":"hinglish","subtype":"add_item"}
+{"text":"aur jod do","lang":"hinglish","subtype":"add_item"}
+{"text":"isme add karo","lang":"hinglish","subtype":"add_item"}
+{"text":"ye bhi daal do","lang":"hinglish","subtype":"add_item"}
+{"text":"ek aur item daal do","lang":"hinglish","subtype":"add_item"}
+{"text":"include kar do","lang":"hinglish","subtype":"add_item"}
+{"text":"shamil kar do","lang":"hinglish","subtype":"add_item"}
+{"text":"saath mein daal do","lang":"hinglish","subtype":"add_item"}
+{"text":"extra item jod do","lang":"hinglish","subtype":"add_item"}
+{"text":"product bhi add kar do","lang":"hinglish","subtype":"add_item"}
+{"text":"hata do","lang":"hinglish","subtype":"remove_item"}
+{"text":"nikal do","lang":"hinglish","subtype":"remove_item"}
+{"text":"delete kar do","lang":"hinglish","subtype":"remove_item"}
+{"text":"remove kar do","lang":"hinglish","subtype":"remove_item"}
+{"text":"ye item hata do","lang":"hinglish","subtype":"remove_item"}
+{"text":"isko nikal do","lang":"hinglish","subtype":"remove_item"}
+{"text":"item mat rakho","lang":"hinglish","subtype":"remove_item"}
+{"text":"product hatao","lang":"hinglish","subtype":"remove_item"}
+{"text":"ye wala nikaal do","lang":"hinglish","subtype":"remove_item"}
+{"text":"list se hata do","lang":"hinglish","subtype":"remove_item"}
+{"text":"quantity badal do","lang":"hinglish","subtype":"set_quantity"}
+{"text":"quantity change karo","lang":"hinglish","subtype":"set_quantity"}
+{"text":"quantity update karo","lang":"hinglish","subtype":"set_quantity"}
+{"text":"itna kar do","lang":"hinglish","subtype":"set_quantity"}
+{"text":"utna kar do","lang":"hinglish","subtype":"set_quantity"}
+{"text":"kam kar do","lang":"hinglish","subtype":"set_quantity"}
+{"text":"zyada kar do","lang":"hinglish","subtype":"set_quantity"}
+{"text":"quantity ghata do","lang":"hinglish","subtype":"set_quantity"}
+{"text":"quantity badha do","lang":"hinglish","subtype":"set_quantity"}
+{"text":"number change kar do","lang":"hinglish","subtype":"set_quantity"}
+{"text":"date badal do","lang":"hinglish","subtype":"reschedule"}
+{"text":"delivery aage kar do","lang":"hinglish","subtype":"reschedule"}
+{"text":"delivery peeche kar do","lang":"hinglish","subtype":"reschedule"}
+{"text":"time change kar do","lang":"hinglish","subtype":"reschedule"}
+{"text":"kal ke liye kar do","lang":"hinglish","subtype":"reschedule"}
+{"text":"parso shift kar do","lang":"hinglish","subtype":"reschedule"}
+{"text":"date aage badha do","lang":"hinglish","subtype":"reschedule"}
+{"text":"jaldi bhejo","lang":"hinglish","subtype":"reschedule"}
+{"text":"late kar do","lang":"hinglish","subtype":"reschedule"}
+{"text":"nayi date laga do","lang":"hinglish","subtype":"reschedule"}
+{"text":"cancel kar do","lang":"hinglish","subtype":"cancel"}
+{"text":"order cancel karo","lang":"hinglish","subtype":"cancel"}
+{"text":"order rok do","lang":"hinglish","subtype":"cancel"}
+{"text":"order band kar do","lang":"hinglish","subtype":"cancel"}
+{"text":"mat bhejo","lang":"hinglish","subtype":"cancel"}
+{"text":"ab nahi chahiye","lang":"hinglish","subtype":"cancel"}
+{"text":"order hata do","lang":"hinglish","subtype":"cancel"}
+{"text":"poora order cancel karo","lang":"hinglish","subtype":"cancel"}
+{"text":"isko cancel kar do","lang":"hinglish","subtype":"cancel"}
+{"text":"booking radd kar do","lang":"hinglish","subtype":"cancel"}
+{"text":"जोड़ दो","lang":"hi","subtype":"add_item"}
+{"text":"और जोड़ दो","lang":"hi","subtype":"add_item"}
+{"text":"इसमें डाल दो","lang":"hi","subtype":"add_item"}
+{"text":"ये भी डाल दो","lang":"hi","subtype":"add_item"}
+{"text":"एक और आइटम जोड़ दो","lang":"hi","subtype":"add_item"}
+{"text":"शामिल कर दो","lang":"hi","subtype":"add_item"}
+{"text":"साथ में डाल दो","lang":"hi","subtype":"add_item"}
+{"text":"एक चीज़ और जोड़ो","lang":"hi","subtype":"add_item"}
+{"text":"प्रोडक्ट भी डाल दो","lang":"hi","subtype":"add_item"}
+{"text":"इसको भी शामिल करो","lang":"hi","subtype":"add_item"}
+{"text":"हटा दो","lang":"hi","subtype":"remove_item"}
+{"text":"निकाल दो","lang":"hi","subtype":"remove_item"}
+{"text":"डिलीट कर दो","lang":"hi","subtype":"remove_item"}
+{"text":"ये आइटम हटा दो","lang":"hi","subtype":"remove_item"}
+{"text":"इसको निकाल दो","lang":"hi","subtype":"remove_item"}
+{"text":"आइटम मत रखो","lang":"hi","subtype":"remove_item"}
+{"text":"प्रोडक्ट हटा दो","lang":"hi","subtype":"remove_item"}
+{"text":"लिस्ट से हटा दो","lang":"hi","subtype":"remove_item"}
+{"text":"ये वाला निकाल दो","lang":"hi","subtype":"remove_item"}
+{"text":"इसकी मात्रा बदल दो","lang":"hi","subtype":"set_quantity"}
+{"text":"मात्रा बदल दो","lang":"hi","subtype":"set_quantity"}
+{"text":"क्वांटिटी बदल दो","lang":"hi","subtype":"set_quantity"}
+{"text":"इतना कर दो","lang":"hi","subtype":"set_quantity"}
+{"text":"कम कर दो","lang":"hi","subtype":"set_quantity"}
+{"text":"ज़्यादा कर दो","lang":"hi","subtype":"set_quantity"}
+{"text":"मात्रा घटा दो","lang":"hi","subtype":"set_quantity"}
+{"text":"मात्रा बढ़ा दो","lang":"hi","subtype":"set_quantity"}
+{"text":"संख्या बदल दो","lang":"hi","subtype":"set_quantity"}
+{"text":"क्वांटिटी अपडेट करो","lang":"hi","subtype":"set_quantity"}
+{"text":"तारीख बदल दो","lang":"hi","subtype":"reschedule"}
+{"text":"डिलीवरी आगे कर दो","lang":"hi","subtype":"reschedule"}
+{"text":"डिलीवरी पीछे कर दो","lang":"hi","subtype":"reschedule"}
+{"text":"समय बदल दो","lang":"hi","subtype":"reschedule"}
+{"text":"कल के लिए कर दो","lang":"hi","subtype":"reschedule"}
+{"text":"परसों शिफ्ट कर दो","lang":"hi","subtype":"reschedule"}
+{"text":"तारीख आगे बढ़ा दो","lang":"hi","subtype":"reschedule"}
+{"text":"जल्दी भेजो","lang":"hi","subtype":"reschedule"}
+{"text":"देर से कर दो","lang":"hi","subtype":"reschedule"}
+{"text":"नई तारीख लगा दो","lang":"hi","subtype":"reschedule"}
+{"text":"रद्द कर दो","lang":"hi","subtype":"cancel"}
+{"text":"ऑर्डर कैंसल करो","lang":"hi","subtype":"cancel"}
+{"text":"ऑर्डर रोक दो","lang":"hi","subtype":"cancel"}
+{"text":"ऑर्डर बंद कर दो","lang":"hi","subtype":"cancel"}
+{"text":"मत भेजो","lang":"hi","subtype":"cancel"}
+{"text":"अब नहीं चाहिए","lang":"hi","subtype":"cancel"}
+{"text":"ऑर्डर हटा दो","lang":"hi","subtype":"cancel"}
+{"text":"पूरा ऑर्डर रद्द करो","lang":"hi","subtype":"cancel"}
+{"text":"इसको कैंसल कर दो","lang":"hi","subtype":"cancel"}
+{"text":"बुकिंग रद्द कर दो","lang":"hi","subtype":"cancel"}
+{"text":"add kar do","lang":"mixed","subtype":"add_item"}
+{"text":"ये item add karo","lang":"mixed","subtype":"add_item"}
+{"text":"remove this item","lang":"mixed","subtype":"remove_item"}
+{"text":"इस product को हटाओ","lang":"mixed","subtype":"remove_item"}
+{"text":"quantity 5 kar do","lang":"mixed","subtype":"set_quantity"}
+{"text":"मात्रा 10 set करो","lang":"mixed","subtype":"set_quantity"}
+{"text":"delivery date change karo","lang":"mixed","subtype":"reschedule"}
+{"text":"कल के लिए reschedule कर दो","lang":"mixed","subtype":"reschedule"}
+{"text":"cancel this order","lang":"mixed","subtype":"cancel"}
+{"text":"पूरा order cancel कर दो","lang":"mixed","subtype":"cancel"}
