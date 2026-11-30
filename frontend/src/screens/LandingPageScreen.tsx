@@ -257,13 +257,8 @@ export function LandingPageScreen({ onGoToLogin, onGoToSignup, onEnterApp }: Lan
             <span className="landing-hero-title-highlight"> Ab Vyappar Made Easy.</span>
           </h1>
 
-          <p className="landing-hero-slogan">
-            Yeh h naye Bharat ki nishani, Bolke aage badhega India
-          </p>
-
           <p className="landing-hero-subtitle">
-            Weigh grains, pack spices, or count cash while speaking your customer orders in natural Hindi or Hinglish.
-            VaniVyappar creates wholesale bills, adjusts live stock, and sends WhatsApp thermal receipts in under 5 seconds.
+            Yeh h naye Bharat ki nishani, Bolke aage badhega India
           </p>
 
           <div className="landing-hero-cta-row">
