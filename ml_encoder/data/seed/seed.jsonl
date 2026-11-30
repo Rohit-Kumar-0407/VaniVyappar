@@ -1,0 +1,165 @@
+{"id":"seed-001","lang":"en","clauses":[{"intent":"add_stock","marked":"Add [[QTY:100]] [[UNIT:packets]] of [[PRODUCT:cooking oil]] to my inventory."},{"intent":"create_order","marked":"Create an order for [[CUSTOMER:Rahul Traders]] for [[QTY:30]] [[UNIT:packets]] and schedule delivery [[DATE_EXPR:tomorrow]] [[TIME_EXPR:before 11 AM]]."}]}
+{"id":"seed-002","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"Bhai [[PRODUCT:Fortune oil]] ke [[QTY:24]] [[UNIT:bottle]] naye aaye hain, stock mein chadha do."}]}
+{"id":"seed-003","lang":"hi","clauses":[{"intent":"add_stock","marked":"गोदाम से [[PRODUCT:आशीर्वाद आटा]] के [[QTY:15]] [[UNIT:कट्टे]] आए हैं, दर्ज कर लो।"}]}
+{"id":"seed-004","lang":"mixed","clauses":[{"intent":"add_stock","marked":"Please [[PRODUCT:Tata Salt]] ke [[QTY:40]] [[UNIT:packet]] inventory mein include kar do."}]}
+{"id":"seed-005","lang":"en","clauses":[{"intent":"add_stock","marked":"We received [[QTY:60]] [[UNIT:boxes]] of [[PRODUCT:Parle-G]] this afternoon; update the stock."}]}
+{"id":"seed-006","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:Surf Excel]] ke [[QTY:12]] [[UNIT:carton]] unload hue hain, inward mein daal dena."}]}
+{"id":"seed-007","lang":"hi","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:चना दाल]] के [[QTY:8]] [[UNIT:किलो]] और आए हैं, पुराने हिसाब में जोड़ दो।"}]}
+{"id":"seed-008","lang":"mixed","clauses":[{"intent":"add_stock","marked":"Stock mein [[PRODUCT:Amul Butter]] ke [[QTY:18]] [[UNIT:pack]] aur register karna hai."}]}
+{"id":"seed-009","lang":"en","clauses":[{"intent":"create_order","marked":"Prepare a purchase for [[CUSTOMER:Mehta Stores]] containing [[QTY:6]] [[UNIT:cases]] of [[PRODUCT:toor dal]]."}]}
+{"id":"seed-010","lang":"hinglish","clauses":[{"intent":"create_order","marked":"[[CUSTOMER:Gupta Kirana]] ke liye [[PRODUCT:detergent powder]] ke [[QTY:20]] [[UNIT:packet]] book kar do, delivery [[DATE_EXPR:parso]] rakhna."}]}
+{"id":"seed-011","lang":"hi","clauses":[{"intent":"create_order","marked":"[[CUSTOMER:शर्मा जनरल स्टोर]] को [[PRODUCT:चीनी]] के [[QTY:25]] [[UNIT:किलो]] भेजने का ऑर्डर बनाओ।"}]}
+{"id":"seed-012","lang":"mixed","clauses":[{"intent":"create_order","marked":"Make an order for [[CUSTOMER:Shree Ganesh Enterprises]] with [[QTY:10]] [[UNIT:tin]] of [[PRODUCT:refined oil]], delivery [[DATE_EXPR:Monday]] तक होनी चाहिए."}]}
+{"id":"seed-013","lang":"en","clauses":[{"intent":"create_order","marked":"Place an order for [[CUSTOMER:Patel Mart]]: [[QTY:4]] [[UNIT:bags]] of [[PRODUCT:basmati rice]], needed by [[DATE_EXPR:next Friday]]."}]}
+{"id":"seed-014","lang":"hinglish","clauses":[{"intent":"edit_order","marked":"[[CUSTOMER:Rahul bhai]] ke order mein [[QTY:10]] [[UNIT:packet]] [[PRODUCT:Good Day biscuits]] [[EDIT_ACTION/add_item:aur add kar do]]."}]}
+{"id":"seed-015","lang":"hi","clauses":[{"intent":"edit_order","marked":"[[ORDER_REF:ऑर्डर नंबर 42]] से [[PRODUCT:कोल्ड ड्रिंक]] की [[QTY:6]] [[UNIT:बोतल]] [[EDIT_ACTION/remove_item:हटा दीजिए]]।"}]}
+{"id":"seed-016","lang":"mixed","clauses":[{"intent":"edit_order","marked":"For [[CUSTOMER:Sharma ji]], [[ORDER_REF:order 18]] mein [[PRODUCT:moong dal]] ki quantity [[QTY:12]] [[UNIT:kg]] kar do — [[EDIT_ACTION/set_quantity:update karna]]."}]}
+{"id":"seed-017","lang":"en","clauses":[{"intent":"edit_order","marked":"Move [[ORDER_REF:order 73]] for [[CUSTOMER:Kiran Stores]] to [[DATE_EXPR:Saturday]] [[TIME_EXPR:after 3 PM]]; [[EDIT_ACTION/reschedule:change the delivery slot]]."}]}
+{"id":"seed-018","lang":"hinglish","clauses":[{"intent":"edit_order","marked":"[[CUSTOMER:Royal Mart]] wala [[ORDER_REF:order 29]] [[EDIT_ACTION/cancel:cancel kar do]], ab unko maal nahi chahiye."}]}
+{"id":"seed-019","lang":"hi","clauses":[{"intent":"check_stock","marked":"[[PRODUCT:बासमती चावल]] के डिब्बे गिनकर बताओ, अभी कितने मौजूद हैं?"}]}
+{"id":"seed-020","lang":"en","clauses":[{"intent":"check_stock","marked":"How many [[UNIT:litres]] of [[PRODUCT:groundnut oil]] are left on the shelves?"}]}
+{"id":"seed-021","lang":"hinglish","clauses":[{"intent":"check_stock","marked":"[[LOW_FLAG:Low stock]] wale products kaun se hain? Unki list nikaalna."}]}
+{"id":"seed-022","lang":"mixed","clauses":[{"intent":"check_stock","marked":"[[PRODUCT:Maggi noodles]] ka balance check karo, kitne [[UNIT:pack]] abhi bache hain?"}]}
+{"id":"seed-023","lang":"en","clauses":[{"intent":"list_orders","marked":"Could you pull up the orders placed by [[CUSTOMER:Verma Provision]]?"}]}
+{"id":"seed-024","lang":"hi","clauses":[{"intent":"list_orders","marked":"[[STATUS_FILTER:लंबित]] ऑर्डर की जानकारी निकालो, कौन से अभी पूरे नहीं हुए?"}]}
+{"id":"seed-025","lang":"hinglish","clauses":[{"intent":"list_deliveries","marked":"[[DATE_EXPR:kal subah]] ke dispatch mein kya kya jaana hai? [[TIME_EXPR:subah]] ka schedule bhi bata dena."}]}
+{"id":"seed-026","lang":"mixed","clauses":[{"intent":"undo_last","marked":"Arre, abhi jo entry hui woh galat thi, undo the last change please."}]}
+{"id":"seed-027","lang":"en","clauses":[{"intent":"undo_last","marked":"I entered that by mistake. Please roll back the previous operation."}]}
+{"id":"seed-028","lang":"hi","clauses":[{"intent":"other","marked":"नमस्कार! आज पुणे में बारिश होने वाली है क्या?"}]}
+{"id":"seed-029","lang":"hinglish","clauses":[{"intent":"other","marked":"Arre yaar, kal ka cricket match dekha? Last over toh kamaal tha."}]}
+{"id":"seed-030","lang":"mixed","clauses":[{"intent":"other","marked":"Umm... woh [[PRODUCT:Amul Gold]] ka taste mujhe kaafi pasand hai, anyway छोड़ो."}]}
+{"id":"seed-031","lang":"en","clauses":[{"intent":"add_stock","marked":"Put [[QTY:36]] [[UNIT:jars]] of [[PRODUCT:Kissan jam]] into today's incoming inventory."}]}
+{"id":"seed-032","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"Bhai [[PRODUCT:Vim dishwash bar]] ke [[QTY:50]] [[UNIT:piece]] receive hue, entry kar dena."},{"intent":"check_stock","marked":"Aur [[PRODUCT:Vim dishwash bar]] ka total balance bhi bata dena."}]}
+{"id":"seed-033","lang":"hi","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:मसूर दाल]] के [[QTY:32]] [[UNIT:पैकेट]] नई खेप में मिले हैं, इन्हें भी चढ़ा दो।"}]}
+{"id":"seed-034","lang":"mixed","clauses":[{"intent":"add_stock","marked":"We got [[QTY:14]] [[UNIT:cartons]] of [[PRODUCT:Thums Up]], stock mein entry kar do."}]}
+{"id":"seed-035","lang":"en","clauses":[{"intent":"add_stock","marked":"Record another [[QTY:75]] [[UNIT:pieces]] of [[PRODUCT:Lux soap]] from the supplier delivery."}]}
+{"id":"seed-036","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:India Gate rice]] ka naya lot aaya hai, quantity [[QTY:9]] [[UNIT:bag]] note kar lo."}]}
+{"id":"seed-037","lang":"hi","clauses":[{"intent":"add_stock","marked":"आज [[PRODUCT:टाटा नमक]] की [[QTY:28]] [[UNIT:थैलियाँ]] आई हैं, स्टॉक में शामिल कर दो।"}]}
+{"id":"seed-038","lang":"mixed","clauses":[{"intent":"add_stock","marked":"Add [[QTY:22]] [[UNIT:bottles]] of [[PRODUCT:Dettol handwash]] to stock, supplier ka maal abhi aaya hai."}]}
+{"id":"seed-039","lang":"en","clauses":[{"intent":"add_stock","marked":"The new shipment contains [[QTY:16]] [[UNIT:boxes]] of [[PRODUCT:Good Knight refill]]; add them to inventory."}]}
+{"id":"seed-040","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"Yeh [[PRODUCT:Ching's noodles]] ke [[QTY:45]] [[UNIT:packet]] aaye hain, inward update kar dena."}]}
+{"id":"seed-041","lang":"en","clauses":[{"intent":"create_order","marked":"Arrange [[QTY:18]] [[UNIT:crates]] of [[PRODUCT:orange soda]] for [[CUSTOMER:Kapoor Wholesale]], with delivery on [[DATE_EXPR:December 2]]."}]}
+{"id":"seed-042","lang":"hinglish","clauses":[{"intent":"create_order","marked":"[[CUSTOMER:Joshi Stores]] ke naam se [[QTY:7]] [[UNIT:box]] [[PRODUCT:toothpaste]] ka order laga do."}]}
+{"id":"seed-043","lang":"hi","clauses":[{"intent":"create_order","marked":"[[CUSTOMER:मोहन किराना]] के लिए [[PRODUCT:चना]] के [[QTY:20]] [[UNIT:किलो]] का माल बुक कर दीजिए।"}]}
+{"id":"seed-044","lang":"mixed","clauses":[{"intent":"create_order","marked":"Create a fresh order for [[CUSTOMER:Anand Mart]]: [[QTY:12]] [[UNIT:packets]] of [[PRODUCT:tea leaves]], delivery [[DATE_EXPR:Sunday]] ko karni hai."},{"intent":"list_orders","marked":"Also show their earlier orders."}]}
+{"id":"seed-045","lang":"en","clauses":[{"intent":"create_order","marked":"Please arrange an order for [[CUSTOMER:Blue Star Provision]] and send the goods [[DATE_EXPR:tomorrow]] [[TIME_EXPR:by evening]]."}]}
+{"id":"seed-046","lang":"hinglish","clauses":[{"intent":"edit_order","marked":"[[ORDER_REF:order 56]] mein [[PRODUCT:basmati rice]] ke [[QTY:5]] [[UNIT:kg]] aur daal do, [[EDIT_ACTION/add_item:add karna hai]]."}]}
+{"id":"seed-047","lang":"hi","clauses":[{"intent":"edit_order","marked":"[[ORDER_REF:ऑर्डर 31]] में से [[PRODUCT:बिस्कुट]] के [[QTY:3]] [[UNIT:डिब्बे]] [[EDIT_ACTION/remove_item:निकाल दीजिए]]।"}]}
+{"id":"seed-048","lang":"mixed","clauses":[{"intent":"edit_order","marked":"For [[CUSTOMER:Gupta Kirana]], [[ORDER_REF:order 62]] ki [[PRODUCT:sugar]] quantity [[QTY:25]] [[UNIT:kg]] set kar do, [[EDIT_ACTION/set_quantity:update it]]."}]}
+{"id":"seed-049","lang":"en","clauses":[{"intent":"edit_order","marked":"Could you [[EDIT_ACTION/reschedule:move the delivery date]] for [[ORDER_REF:order 84]] to [[DATE_EXPR:next Wednesday]] [[TIME_EXPR:around noon]]?"}]}
+{"id":"seed-050","lang":"hinglish","clauses":[{"intent":"edit_order","marked":"[[CUSTOMER:Mehta bhai]] ka [[ORDER_REF:order 91]] ab nahi chahiye, [[EDIT_ACTION/cancel:cancel kar do]]."}]}
+{"id":"seed-051","lang":"en","clauses":[{"intent":"check_stock","marked":"Is there any [[PRODUCT:whole wheat flour]] remaining in the shop?"}]}
+{"id":"seed-052","lang":"hinglish","clauses":[{"intent":"check_stock","marked":"Batao zara, [[PRODUCT:moong dal]] ke kitne [[UNIT:kg]] pade hain?"}]}
+{"id":"seed-053","lang":"hi","clauses":[{"intent":"check_stock","marked":"[[LOW_FLAG:कम स्टॉक]] वाले सामानों के नाम बता देना।"}]}
+{"id":"seed-054","lang":"mixed","clauses":[{"intent":"check_stock","marked":"[[PRODUCT:Colgate toothpaste]] ka balance कितना बचा है?"}]}
+{"id":"seed-055","lang":"en","clauses":[{"intent":"list_orders","marked":"Show me every order associated with [[CUSTOMER:Desai Brothers]]."}]}
+{"id":"seed-056","lang":"hinglish","clauses":[{"intent":"list_orders","marked":"[[STATUS_FILTER:pending]] orders ki list nikaal, aur [[CUSTOMER:Patil Mart]] ke orders alag se dikha."}]}
+{"id":"seed-057","lang":"hi","clauses":[{"intent":"list_deliveries","marked":"[[DATE_EXPR:कल]] की डिलीवरी में [[CUSTOMER:वर्मा स्टोर्स]] का सामान भी शामिल है क्या?"}]}
+{"id":"seed-058","lang":"mixed","clauses":[{"intent":"undo_last","marked":"Oops, woh galat update tha — pichhla step वापस कर दो."}]}
+{"id":"seed-059","lang":"en","clauses":[{"intent":"other","marked":"Do you know the score in the India match right now?"}]}
+{"id":"seed-060","lang":"hinglish","clauses":[{"intent":"other","marked":"Umm, ek minute... awaaz cut ho rahi hai, hello? Hello... rehne do."}]}
+{"id":"seed-061","lang":"en","clauses":[{"intent":"add_stock","marked":"Log [[QTY:48]] [[UNIT:packets]] of [[PRODUCT:Rooh Afza]] as newly received stock."}]}
+{"id":"seed-062","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:Britannia bread]] ke [[QTY:20]] [[UNIT:loaf]] subah aaye the, stock mein chadha dena."}]}
+{"id":"seed-063","lang":"hi","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:हल्दी पाउडर]] के [[QTY:11]] [[UNIT:पैकेट]] सप्लायर ने भेजे हैं, इनकी एंट्री कर दो।"}]}
+{"id":"seed-064","lang":"mixed","clauses":[{"intent":"add_stock","marked":"Please inventory mein [[PRODUCT:Real fruit juice]] ke [[QTY:30]] [[UNIT:carton]] add kar do."}]}
+{"id":"seed-065","lang":"en","clauses":[{"intent":"add_stock","marked":"We received [[QTY:25]] [[UNIT:rolls]] of [[PRODUCT:aluminium foil]]; include the delivery in stock."}]}
+{"id":"seed-066","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"Naye [[PRODUCT:Everest garam masala]] ke [[QTY:16]] [[UNIT:packet]] aaye hain, count update kar."}]}
+{"id":"seed-067","lang":"hi","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:मूंगफली तेल]] की [[QTY:13]] [[UNIT:बोतलें]] और मिली हैं, उन्हें भी जोड़ लेना।"}]}
+{"id":"seed-068","lang":"mixed","clauses":[{"intent":"add_stock","marked":"Add [[QTY:9]] [[UNIT:bags]] of [[PRODUCT:Rajdhani poha]] to inventory, delivery abhi receive hui hai."}]}
+{"id":"seed-069","lang":"en","clauses":[{"intent":"add_stock","marked":"Please record [[QTY:42]] [[UNIT:units]] of [[PRODUCT:LED bulbs]] from the latest supplier drop."}]}
+{"id":"seed-070","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:Clinic Plus shampoo]] ke [[QTY:27]] [[UNIT:sachet]] ka packet aaya hai, stock badha do."}]}
+{"id":"seed-071","lang":"hi","clauses":[{"intent":"create_order","marked":"[[CUSTOMER:गुप्ता ट्रेडर्स]] को [[QTY:14]] [[UNIT:डिब्बे]] [[PRODUCT:चाय पत्ती]] भेजने के लिए ऑर्डर तैयार करो।"}]}
+{"id":"seed-072","lang":"hinglish","clauses":[{"intent":"create_order","marked":"[[CUSTOMER:Shree Balaji Stores]] ke liye [[PRODUCT:floor cleaner]] ke [[QTY:8]] [[UNIT:bottle]] book karna hai."}]}
+{"id":"seed-073","lang":"en","clauses":[{"intent":"create_order","marked":"Set up a new order for [[CUSTOMER:Om Sai Traders]] with [[QTY:15]] [[UNIT:bags]] of [[PRODUCT:maida]]."}]}
+{"id":"seed-074","lang":"mixed","clauses":[{"intent":"create_order","marked":"Prepare [[CUSTOMER:Kunal Provision]] ka order for [[QTY:5]] [[UNIT:cases]] of [[PRODUCT:toilet cleaner]], delivery [[DATE_EXPR:Friday]] ko chahiye."}]}
+{"id":"seed-075","lang":"hinglish","clauses":[{"intent":"create_order","marked":"Umm, [[CUSTOMER:Khandelwal Mart]] ke liye [[PRODUCT:coffee powder]] ka order laga do, quantity abhi yaad nahi aa rahi."}]}
+{"id":"seed-076","lang":"en","clauses":[{"intent":"edit_order","marked":"In [[ORDER_REF:order 104]], include [[QTY:4]] [[UNIT:packets]] of [[PRODUCT:corn flakes]]; [[EDIT_ACTION/add_item:add those to the order]]."}]}
+{"id":"seed-077","lang":"hi","clauses":[{"intent":"edit_order","marked":"[[ORDER_REF:ऑर्डर 67]] से [[PRODUCT:साबुन]] के [[QTY:2]] [[UNIT:पैक]] [[EDIT_ACTION/remove_item:हटा देना]]।"}]}
+{"id":"seed-078","lang":"hinglish","clauses":[{"intent":"edit_order","marked":"[[CUSTOMER:Rahul Stores]] ke [[ORDER_REF:order 112]] mein [[PRODUCT:basmati rice]] ko [[QTY:30]] [[UNIT:kg]] karna hai, [[EDIT_ACTION/set_quantity:quantity set kar do]]."}]}
+{"id":"seed-079","lang":"mixed","clauses":[{"intent":"edit_order","marked":"[[ORDER_REF:order 38]] ki delivery [[DATE_EXPR:Monday]] [[TIME_EXPR:after lunch]] kar do, [[EDIT_ACTION/reschedule:reschedule it]] please."}]}
+{"id":"seed-080","lang":"en","clauses":[{"intent":"edit_order","marked":"The buyer changed their mind about [[ORDER_REF:order 121]]; [[EDIT_ACTION/cancel:cancel the order]] for [[CUSTOMER:Lakeview Stores]]."}]}
+{"id":"seed-081","lang":"hinglish","clauses":[{"intent":"check_stock","marked":"[[PRODUCT:Parle Monaco]] ke abhi kitne [[UNIT:packet]] shelf par hain?"}]}
+{"id":"seed-082","lang":"en","clauses":[{"intent":"check_stock","marked":"Can you tell me the remaining quantity of [[PRODUCT:basmati rice]]?"}]}
+{"id":"seed-083","lang":"hi","clauses":[{"intent":"check_stock","marked":"[[LOW_FLAG:कम स्टॉक]] में आने वाले सभी सामानों की सूची चाहिए।"}]}
+{"id":"seed-084","lang":"mixed","clauses":[{"intent":"check_stock","marked":"[[PRODUCT:Godrej soap]] ka stock कितना बचा हुआ है?"}]}
+{"id":"seed-085","lang":"en","clauses":[{"intent":"list_orders","marked":"Find all orders from [[CUSTOMER:Sharma and Sons]] dated [[DATE_EXPR:last Thursday]]."}]}
+{"id":"seed-086","lang":"hinglish","clauses":[{"intent":"list_orders","marked":"[[STATUS_FILTER:completed]] orders dikha do, especially [[CUSTOMER:Joshi General Store]] wale."}]}
+{"id":"seed-087","lang":"hi","clauses":[{"intent":"list_deliveries","marked":"[[DATE_EXPR:परसों]] की खेपों में [[TIME_EXPR:दोपहर के बाद]] कौन-कौन सी डिलीवरी रखी गई है?"}]}
+{"id":"seed-088","lang":"mixed","clauses":[{"intent":"undo_last","marked":"Arre, wrong entry ho gayi; last action undo करके previous state लौटा दो."}]}
+{"id":"seed-089","lang":"en","clauses":[{"intent":"other","marked":"Good morning! Has it started raining in the city yet?"}]}
+{"id":"seed-090","lang":"hinglish","clauses":[{"intent":"other","marked":"Haha, ek joke sunao na. Aaj kaafi boring din hai."}]}
+{"id":"seed-091","lang":"en","clauses":[{"intent":"add_stock","marked":"Add [[QTY:32]] [[UNIT:packets]] of [[PRODUCT:Britannia Marie Gold]] to the stock ledger; the supplier dropped them off."}]}
+{"id":"seed-092","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:Dabur honey]] ke [[QTY:19]] [[UNIT:jar]] aaye hain, receiving mein count kar lena."}]}
+{"id":"seed-093","lang":"hi","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:रिफाइंड तेल]] की [[QTY:21]] [[UNIT:बोतलें]] गोदाम में पहुँची हैं, हिसाब में दर्ज कर दो।"}]}
+{"id":"seed-094","lang":"mixed","clauses":[{"intent":"add_stock","marked":"Inventory mein [[PRODUCT:Detergent cake]] ke [[QTY:34]] [[UNIT:pieces]] चढ़ा देना, shipment मिल गई है."}]}
+{"id":"seed-095","lang":"en","clauses":[{"intent":"add_stock","marked":"We unpacked [[QTY:8]] [[UNIT:crates]] of [[PRODUCT:Appy Fizz]]; please include the full delivery."}]}
+{"id":"seed-096","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:Chana dal]] ke [[QTY:17]] [[UNIT:kg]] aur receive hue, stock total mein jod do."}]}
+{"id":"seed-097","lang":"hi","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:नहाने का साबुन]] के [[QTY:26]] [[UNIT:टुकड़े]] नए आए हैं, एंट्री कर देना।"}]}
+{"id":"seed-098","lang":"mixed","clauses":[{"intent":"add_stock","marked":"Please add [[QTY:40]] [[UNIT:sachets]] of [[PRODUCT:Head & Shoulders shampoo]]; naya carton खुल गया है."}]}
+{"id":"seed-099","lang":"en","clauses":[{"intent":"add_stock","marked":"The shop received [[QTY:13]] [[UNIT:bags]] of [[PRODUCT:Rajma]] this morning, so record the intake."}]}
+{"id":"seed-100","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:Closeup toothpaste]] ke [[QTY:23]] [[UNIT:tube]] supplier se aaye hain, inward mein likh do."}]}
+{"id":"seed-101","lang":"hi","clauses":[{"intent":"create_order","marked":"[[CUSTOMER:श्री बालाजी किराना]] के लिए [[PRODUCT:नमकीन]] के [[QTY:9]] [[UNIT:डिब्बे]] मँगवाने का ऑर्डर बनाओ।"}]}
+{"id":"seed-102","lang":"hinglish","clauses":[{"intent":"create_order","marked":"[[CUSTOMER:Ganesh Stores]] ko [[PRODUCT:shampoo]] ke [[QTY:15]] [[UNIT:bottle]] chahiye, order register kar do."}]}
+{"id":"seed-103","lang":"en","clauses":[{"intent":"create_order","marked":"Open a new order for [[CUSTOMER:Sunrise General Store]] with [[QTY:24]] [[UNIT:packets]] of [[PRODUCT:instant noodles]]."}]}
+{"id":"seed-104","lang":"mixed","clauses":[{"intent":"create_order","marked":"Make an order for [[CUSTOMER:Kavita Traders]] for [[PRODUCT:mustard oil]] ke [[QTY:10]] [[UNIT:litres]], delivery [[DATE_EXPR:next Tuesday]] ko chahiye."}]}
+{"id":"seed-105","lang":"hinglish","clauses":[{"intent":"create_order","marked":"[[CUSTOMER:Sharma Provision]] ka order bana do, items toh yaad hain par quantity baad mein bataunga."}]}
+{"id":"seed-106","lang":"en","clauses":[{"intent":"edit_order","marked":"For [[ORDER_REF:order 145]], [[PRODUCT:tea powder]] should be included in the shipment; [[EDIT_ACTION/add_item:add it as an extra item]]."}]}
+{"id":"seed-107","lang":"hi","clauses":[{"intent":"edit_order","marked":"[[ORDER_REF:ऑर्डर 76]] में से [[PRODUCT:कोल्ड ड्रिंक]] की [[QTY:4]] [[UNIT:बोतलें]] [[EDIT_ACTION/remove_item:हटा दो]]।"}]}
+{"id":"seed-108","lang":"hinglish","clauses":[{"intent":"edit_order","marked":"[[CUSTOMER:Patil Wholesale]] ke [[ORDER_REF:order 153]] mein [[PRODUCT:atta]] ki quantity [[QTY:40]] [[UNIT:kg]] kar dena, [[EDIT_ACTION/set_quantity:amount update karo]]."}]}
+{"id":"seed-109","lang":"mixed","clauses":[{"intent":"edit_order","marked":"[[ORDER_REF:order 88]] ka delivery slot [[DATE_EXPR:Friday]] [[TIME_EXPR:evening]] shift karna hai, [[EDIT_ACTION/reschedule:reschedule the delivery]]."}]}
+{"id":"seed-110","lang":"en","clauses":[{"intent":"edit_order","marked":"The customer no longer wants [[ORDER_REF:order 166]]; [[EDIT_ACTION/cancel:cancel it]] for [[CUSTOMER:Metro Mini Mart]]."}]}
+{"id":"seed-111","lang":"hinglish","clauses":[{"intent":"check_stock","marked":"[[PRODUCT:Kurkure masala munch]] ke kitne packet abhi counter ke peeche rakhe hain?"}]}
+{"id":"seed-112","lang":"en","clauses":[{"intent":"check_stock","marked":"How many [[UNIT:kilograms]] of [[PRODUCT:chickpeas]] are available at the moment?"}]}
+{"id":"seed-113","lang":"hi","clauses":[{"intent":"check_stock","marked":"[[LOW_FLAG:कम पड़ रहा]] वाला सामान कौन सा है? नामों की सूची बना दो।"}]}
+{"id":"seed-114","lang":"mixed","clauses":[{"intent":"check_stock","marked":"[[PRODUCT:Surf Excel]] ka remaining stock कितना है, quick check karo."}]}
+{"id":"seed-115","lang":"en","clauses":[{"intent":"list_orders","marked":"Bring up the complete order record for [[CUSTOMER:City Corner Stores]]."}]}
+{"id":"seed-116","lang":"hinglish","clauses":[{"intent":"list_orders","marked":"[[STATUS_FILTER:delivered]] wale orders filter karo aur [[CUSTOMER:Om Sai Traders]] ka record bhi dikhao."}]}
+{"id":"seed-117","lang":"hi","clauses":[{"intent":"list_deliveries","marked":"[[DATE_EXPR:आने वाले रविवार]] को [[TIME_EXPR:शाम के समय]] किन दुकानों पर सामान पहुँचाना है?"}]}
+{"id":"seed-118","lang":"mixed","clauses":[{"intent":"undo_last","marked":"Wait, jo abhi hua woh sahi nahi tha; revert my last action कर दो."}]}
+{"id":"seed-119","lang":"en","clauses":[{"intent":"other","marked":"Could you tell me a quick joke about shopkeepers?"}]}
+{"id":"seed-120","lang":"hinglish","clauses":[{"intent":"other","marked":"Arre hello, sun rahe ho? Umm... main kya bol raha tha, chhodo."}]}
+{"id":"seed-121","lang":"en","clauses":[{"intent":"add_stock","marked":"Enter [[QTY:55]] [[UNIT:pieces]] of [[PRODUCT:Fevicol MR]] as received goods."}]}
+{"id":"seed-122","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:Godrej dishwash liquid]] ke [[QTY:12]] [[UNIT:bottle]] supplier ne bheje hain, stock mein note kar."}]}
+{"id":"seed-123","lang":"hi","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:साबूदाना]] के [[QTY:18]] [[UNIT:पैकेट]] आए हैं, नई खेप का हिसाब जोड़ दो।"}]}
+{"id":"seed-124","lang":"mixed","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:Paper Boat aam panna]] ke [[QTY:26]] [[UNIT:pack]] received hue, inventory में चढ़ा दो."}]}
+{"id":"seed-125","lang":"en","clauses":[{"intent":"add_stock","marked":"The distributor delivered [[QTY:7]] [[UNIT:boxes]] of [[PRODUCT:agarbatti]]; update the incoming quantity."}]}
+{"id":"seed-126","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:Good Knight mosquito refill]] ke [[QTY:31]] [[UNIT:piece]] aa gaye, inward register mein daal dena."}]}
+{"id":"seed-127","lang":"hi","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:काबुली चना]] के [[QTY:6]] [[UNIT:बोरे]] गोदाम में उतरे हैं, स्टॉक बढ़ा दो।"}]}
+{"id":"seed-128","lang":"mixed","clauses":[{"intent":"add_stock","marked":"Add [[QTY:44]] [[UNIT:packets]] of [[PRODUCT:Parle Monaco]] to stock, delivery अभी आई है."}]}
+{"id":"seed-129","lang":"en","clauses":[{"intent":"add_stock","marked":"Please add [[QTY:29]] [[UNIT:tins]] of [[PRODUCT:Amul ghee]] to the available inventory."}]}
+{"id":"seed-130","lang":"hinglish","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:Vicks vaporub]] ke [[QTY:15]] [[UNIT:jar]] unpack kiye hain, count mein include kar do."}]}
+{"id":"seed-131","lang":"en","clauses":[{"intent":"create_order","marked":"Arrange [[QTY:3]] [[UNIT:cases]] of [[PRODUCT:energy drinks]] for [[CUSTOMER:Green Leaf Stores]], to arrive by [[DATE_EXPR:Thursday]]."}]}
+{"id":"seed-132","lang":"hinglish","clauses":[{"intent":"create_order","marked":"[[CUSTOMER:Shree Krishna Mart]] ke liye [[PRODUCT:basmati chawal]] ke [[QTY:12]] [[UNIT:kg]] ka order laga dena."}]}
+{"id":"seed-133","lang":"hi","clauses":[{"intent":"create_order","marked":"[[CUSTOMER:महालक्ष्मी स्टोर्स]] को [[PRODUCT:डिटर्जेंट पाउडर]] के [[QTY:16]] [[UNIT:पैकेट]] भेजने का ऑर्डर दर्ज करो।"}]}
+{"id":"seed-134","lang":"mixed","clauses":[{"intent":"create_order","marked":"Create an order for [[CUSTOMER:New Bharat Traders]] with [[QTY:8]] [[UNIT:cartons]] of [[PRODUCT:buttermilk]], delivery [[DATE_EXPR:kal]] [[TIME_EXPR:afternoon]] rakhna."}]}
+{"id":"seed-135","lang":"hinglish","clauses":[{"intent":"create_order","marked":"[[CUSTOMER:Deshmukh Stores]] ke liye kuch maal chahiye, abhi product ka naam confirm nahi hai."}]}
+{"id":"seed-136","lang":"en","clauses":[{"intent":"edit_order","marked":"Put [[PRODUCT:instant coffee]] into [[ORDER_REF:order 174]] for [[CUSTOMER:Hilltop Mart]]; [[EDIT_ACTION/add_item:add another item]]."}]}
+{"id":"seed-137","lang":"hi","clauses":[{"intent":"edit_order","marked":"[[ORDER_REF:ऑर्डर 93]] से [[PRODUCT:नूडल्स]] के [[QTY:5]] [[UNIT:पैकेट]] [[EDIT_ACTION/remove_item:निकाल दीजिए]]।"}]}
+{"id":"seed-138","lang":"hinglish","clauses":[{"intent":"edit_order","marked":"[[ORDER_REF:order 181]] mein [[PRODUCT:toor dal]] ko [[QTY:18]] [[UNIT:kg]] kar do, [[EDIT_ACTION/set_quantity:quantity badalni hai]]."}]}
+{"id":"seed-139","lang":"mixed","clauses":[{"intent":"edit_order","marked":"[[CUSTOMER:Kunal Stores]] ka [[ORDER_REF:order 97]] [[DATE_EXPR:tomorrow]] [[TIME_EXPR:around 10 AM]] shift karna hai, [[EDIT_ACTION/reschedule:change its delivery time]]."}]}
+{"id":"seed-140","lang":"en","clauses":[{"intent":"edit_order","marked":"Please [[EDIT_ACTION/cancel:cancel]] [[ORDER_REF:order 193]] for [[CUSTOMER:Shree Ganesh Enterprises]]; they have withdrawn the request."}]}
+{"id":"seed-141","lang":"hinglish","clauses":[{"intent":"check_stock","marked":"[[PRODUCT:Fortune sunflower oil]] ki kitni bottles abhi godown mein rakhi hain?"}]}
+{"id":"seed-142","lang":"en","clauses":[{"intent":"check_stock","marked":"Check how much [[PRODUCT:semolina]] is still available for sale."}]}
+{"id":"seed-143","lang":"hi","clauses":[{"intent":"check_stock","marked":"[[LOW_FLAG:बहुत कम स्टॉक]] वाले उत्पादों की पहचान करके दिखाओ।"}]}
+{"id":"seed-144","lang":"mixed","clauses":[{"intent":"check_stock","marked":"[[PRODUCT:Dettol soap]] ka kitna maal बाकी है, batao."}]}
+{"id":"seed-145","lang":"en","clauses":[{"intent":"list_orders","marked":"Show the orders recorded for [[CUSTOMER:National Daily Needs]] on [[DATE_EXPR:the first of this month]]."}]}
+{"id":"seed-146","lang":"hinglish","clauses":[{"intent":"list_orders","marked":"[[STATUS_FILTER:cancelled]] orders ki details nikalo, [[CUSTOMER:Shivam General Store]] wale bhi check karna."}]}
+{"id":"seed-147","lang":"hi","clauses":[{"intent":"list_deliveries","marked":"[[DATE_EXPR:अगले सोमवार]] की डिलीवरी में कौन सा सामान भेजना तय है?"}]}
+{"id":"seed-148","lang":"mixed","clauses":[{"intent":"undo_last","marked":"Nahi, that was a mistake, reverse the previous update कर दो."}]}
+{"id":"seed-149","lang":"en","clauses":[{"intent":"other","marked":"What's the time in London right now?"}]}
+{"id":"seed-150","lang":"hinglish","clauses":[{"intent":"other","marked":"Shukriya yaar, aaj toh tumne kaam easy kar diya."}]}
+{"id":"seed-151","lang":"hinglish","clauses":[{"intent":"edit_order","marked":"[[CUSTOMER:Rahul bhai]] ke order mein [[QTY:10]] [[UNIT:packet]] aur [[EDIT_ACTION/add_item:add kar do]]."}]}
+{"id":"seed-152","lang":"en","clauses":[{"intent":"add_stock","marked":"The afternoon delivery included [[QTY:38]] [[UNIT:packets]] of [[PRODUCT:Britannia cheese slices]]; record them in inventory."}]}
+{"id":"seed-153","lang":"hi","clauses":[{"intent":"add_stock","marked":"[[PRODUCT:बेसन]] के [[QTY:14]] [[UNIT:पैकेट]] आज आए हैं, नई आवक में जोड़ देना।"}]}
+{"id":"seed-154","lang":"mixed","clauses":[{"intent":"create_order","marked":"[[CUSTOMER:Shree Ram Stores]] ke liye [[PRODUCT:floor cleaner]] ke [[QTY:6]] [[UNIT:can]] ka order create karo, delivery [[DATE_EXPR:Saturday]] ko chahiye."}]}
+{"id":"seed-155","lang":"hinglish","clauses":[{"intent":"edit_order","marked":"[[ORDER_REF:order 204]] se [[PRODUCT:Marie biscuits]] ke [[QTY:2]] [[UNIT:box]] [[EDIT_ACTION/remove_item:remove kar do]], customer ne mana kiya hai."}]}
+{"id":"seed-156","lang":"en","clauses":[{"intent":"edit_order","marked":"Set [[PRODUCT:corn flour]] in [[ORDER_REF:order 211]] to [[QTY:8]] [[UNIT:kilograms]]; [[EDIT_ACTION/set_quantity:adjust the quantity]]."}]}
+{"id":"seed-157","lang":"hi","clauses":[{"intent":"edit_order","marked":"[[ORDER_REF:ऑर्डर 118]] की डिलीवरी [[DATE_EXPR:अगले शुक्रवार]] [[TIME_EXPR:सुबह दस बजे]] रख दो, [[EDIT_ACTION/reschedule:समय बदल दीजिए]]।"}]}
+{"id":"seed-158","lang":"mixed","clauses":[{"intent":"edit_order","marked":"[[CUSTOMER:Vijay Traders]] ka [[ORDER_REF:order 219]] ab required nahi hai, [[EDIT_ACTION/cancel:please cancel it]]."}]}
+{"id":"seed-159","lang":"hinglish","clauses":[{"intent":"check_stock","marked":"[[PRODUCT:Everest chaat masala]] ke kitne pouch abhi available hain?"}]}
+{"id":"seed-160","lang":"en","clauses":[{"intent":"check_stock","marked":"Show me products tagged as [[LOW_FLAG:running low]] before I place the next supplier order."}]}
+{"id":"seed-161","lang":"hi","clauses":[{"intent":"list_deliveries","marked":"[[CUSTOMER:मोहन ट्रेडर्स]] के लिए तय डिलीवरी कब निकलनी है?"}]}
+{"id":"seed-162","lang":"hinglish","clauses":[{"intent":"undo_last","marked":"Arre yeh galat save ho gaya, last wala action wapas le lo."}]}
+{"id":"seed-163","lang":"en","clauses":[{"intent":"undo_last","marked":"I didn't mean to make that update. Please undo what just happened."}]}
+{"id":"seed-164","lang":"hinglish","clauses":[{"intent":"other","marked":"Waise [[CUSTOMER:Patil bhai]] kaafi funny insaan hain, unki baatein sunke hasi aa jaati hai."}]}
+{"id":"seed-165","lang":"mixed","clauses":[{"intent":"other","marked":"Umm... hello, आवाज़ आ रही है? Actually छोड़ो, बाद में बात करेंगे."}]}

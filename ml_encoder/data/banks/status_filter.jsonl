@@ -1,0 +1,62 @@
+{"text":"pending","lang":"en"}
+{"text":"completed","lang":"en"}
+{"text":"delivered","lang":"en"}
+{"text":"cancelled","lang":"en"}
+{"text":"active","lang":"en"}
+{"text":"open","lang":"en"}
+{"text":"closed","lang":"en"}
+{"text":"unpaid","lang":"en"}
+{"text":"paid","lang":"en"}
+{"text":"overdue","lang":"en"}
+{"text":"delayed","lang":"en"}
+{"text":"in progress","lang":"en"}
+{"text":"not delivered","lang":"en"}
+{"text":"partially delivered","lang":"en"}
+{"text":"ready for delivery","lang":"en"}
+{"text":"awaiting confirmation","lang":"en"}
+{"text":"pending payment","lang":"en"}
+{"text":"payment received","lang":"en"}
+{"text":"aane wala","lang":"hinglish"}
+{"text":"pending wala","lang":"hinglish"}
+{"text":"ho gaya","lang":"hinglish"}
+{"text":"deliver ho gaya","lang":"hinglish"}
+{"text":"bhejna baaki hai","lang":"hinglish"}
+{"text":"abhi baaki hai","lang":"hinglish"}
+{"text":"cancel hua","lang":"hinglish"}
+{"text":"cancel wala","lang":"hinglish"}
+{"text":"paid wala","lang":"hinglish"}
+{"text":"payment baaki","lang":"hinglish"}
+{"text":"late wala","lang":"hinglish"}
+{"text":"ruka hua","lang":"hinglish"}
+{"text":"चल रहा है","lang":"hi"}
+{"text":"लंबित","lang":"hi"}
+{"text":"पूरा हुआ","lang":"hi"}
+{"text":"डिलीवर हो गया","lang":"hi"}
+{"text":"भेजना बाकी है","lang":"hi"}
+{"text":"अभी बाकी है","lang":"hi"}
+{"text":"रद्द हुआ","lang":"hi"}
+{"text":"रद्द किया गया","lang":"hi"}
+{"text":"भुगतान हो गया","lang":"hi"}
+{"text":"भुगतान बाकी","lang":"hi"}
+{"text":"देरी से","lang":"hi"}
+{"text":"रुका हुआ","lang":"hi"}
+{"text":"आने वाला","lang":"hi"}
+{"text":"तैयार है","lang":"hi"}
+{"text":"पुष्टि बाकी है","lang":"hi"}
+{"text":"not paid","lang":"en"}
+{"text":"not confirmed","lang":"en"}
+{"text":"incomplete","lang":"en"}
+{"text":"partially paid","lang":"en"}
+{"text":"आज के pending","lang":"mixed"}
+{"text":"कल के orders completed","lang":"mixed"}
+{"text":"सारे pending orders","lang":"mixed"}
+{"text":"sirf delivered","lang":"mixed"}
+{"text":"जो अभी बाकी हैं","lang":"hi"}
+{"text":"jo abhi baaki hain","lang":"hinglish"}
+{"text":"payment received wale","lang":"mixed"}
+{"text":"late delivery wale","lang":"mixed"}
+{"text":"सिर्फ रद्द हुए","lang":"hi"}
+{"text":"sirf cancel hue","lang":"hinglish"}
+{"text":"ready for dispatch","lang":"en"}
+{"text":"dispatch ho gaya","lang":"hinglish"}
+{"text":"डिस्पैच हो गया","lang":"hi"}

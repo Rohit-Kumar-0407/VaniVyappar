@@ -1,0 +1,410 @@
+{"text":"1","lang":"en"}
+{"text":"2","lang":"en"}
+{"text":"3","lang":"en"}
+{"text":"4","lang":"en"}
+{"text":"5","lang":"en"}
+{"text":"6","lang":"en"}
+{"text":"7","lang":"en"}
+{"text":"8","lang":"en"}
+{"text":"9","lang":"en"}
+{"text":"10","lang":"en"}
+{"text":"11","lang":"en"}
+{"text":"12","lang":"en"}
+{"text":"15","lang":"en"}
+{"text":"20","lang":"en"}
+{"text":"25","lang":"en"}
+{"text":"30","lang":"en"}
+{"text":"40","lang":"en"}
+{"text":"50","lang":"en"}
+{"text":"75","lang":"en"}
+{"text":"100","lang":"en"}
+{"text":"200","lang":"en"}
+{"text":"500","lang":"en"}
+{"text":"1000","lang":"en"}
+{"text":"2500","lang":"en"}
+{"text":"2.5","lang":"en"}
+{"text":"1.5","lang":"en"}
+{"text":"0.5","lang":"en"}
+{"text":"1/2","lang":"en"}
+{"text":"1/4","lang":"en"}
+{"text":"3/4","lang":"en"}
+{"text":"one","lang":"en"}
+{"text":"two","lang":"en"}
+{"text":"three","lang":"en"}
+{"text":"four","lang":"en"}
+{"text":"five","lang":"en"}
+{"text":"six","lang":"en"}
+{"text":"seven","lang":"en"}
+{"text":"eight","lang":"en"}
+{"text":"nine","lang":"en"}
+{"text":"ten","lang":"en"}
+{"text":"eleven","lang":"en"}
+{"text":"twelve","lang":"en"}
+{"text":"fifteen","lang":"en"}
+{"text":"twenty","lang":"en"}
+{"text":"twenty five","lang":"en"}
+{"text":"thirty","lang":"en"}
+{"text":"forty","lang":"en"}
+{"text":"fifty","lang":"en"}
+{"text":"seventy five","lang":"en"}
+{"text":"one hundred","lang":"en"}
+{"text":"two hundred","lang":"en"}
+{"text":"five hundred","lang":"en"}
+{"text":"one thousand","lang":"en"}
+{"text":"two thousand five hundred","lang":"en"}
+{"text":"two and a half","lang":"en"}
+{"text":"one and a half","lang":"en"}
+{"text":"half","lang":"en"}
+{"text":"quarter","lang":"en"}
+{"text":"three quarters","lang":"en"}
+{"text":"एक","lang":"hi"}
+{"text":"दो","lang":"hi"}
+{"text":"तीन","lang":"hi"}
+{"text":"चार","lang":"hi"}
+{"text":"पाँच","lang":"hi"}
+{"text":"छह","lang":"hi"}
+{"text":"सात","lang":"hi"}
+{"text":"आठ","lang":"hi"}
+{"text":"नौ","lang":"hi"}
+{"text":"दस","lang":"hi"}
+{"text":"ग्यारह","lang":"hi"}
+{"text":"बारह","lang":"hi"}
+{"text":"पंद्रह","lang":"hi"}
+{"text":"बीस","lang":"hi"}
+{"text":"पच्चीस","lang":"hi"}
+{"text":"तीस","lang":"hi"}
+{"text":"चालीस","lang":"hi"}
+{"text":"पचास","lang":"hi"}
+{"text":"पचहत्तर","lang":"hi"}
+{"text":"सौ","lang":"hi"}
+{"text":"डेढ़","lang":"hi"}
+{"text":"ढाई","lang":"hi"}
+{"text":"सवा","lang":"hi"}
+{"text":"पौने","lang":"hi"}
+{"text":"डेढ़ सौ","lang":"hi"}
+{"text":"ढाई सौ","lang":"hi"}
+{"text":"हज़ार","lang":"hi"}
+{"text":"लाख","lang":"hi"}
+{"text":"आधा","lang":"hi"}
+{"text":"चौथाई","lang":"hi"}
+{"text":"साढ़े तीन","lang":"hi"}
+{"text":"साढ़े चार","lang":"hi"}
+{"text":"साढ़े पाँच","lang":"hi"}
+{"text":"साढ़े दस","lang":"hi"}
+{"text":"एक हज़ार","lang":"hi"}
+{"text":"दो हज़ार","lang":"hi"}
+{"text":"पाँच हज़ार","lang":"hi"}
+{"text":"दो हज़ार पाँच सौ","lang":"hi"}
+{"text":"एक दर्जन","lang":"hi"}
+{"text":"आधा दर्जन","lang":"hi"}
+{"text":"तीन दर्जन","lang":"hi"}
+{"text":"पचास किलो","lang":"hi"}
+{"text":"पाँच सौ ग्राम","lang":"hi"}
+{"text":"1","lang":"hi"}
+{"text":"2","lang":"hi"}
+{"text":"3","lang":"hi"}
+{"text":"4","lang":"hi"}
+{"text":"5","lang":"hi"}
+{"text":"६","lang":"hi"}
+{"text":"७","lang":"hi"}
+{"text":"८","lang":"hi"}
+{"text":"९","lang":"hi"}
+{"text":"१०","lang":"hi"}
+{"text":"११","lang":"hi"}
+{"text":"१२","lang":"hi"}
+{"text":"१५","lang":"hi"}
+{"text":"२०","lang":"hi"}
+{"text":"२५","lang":"hi"}
+{"text":"३०","lang":"hi"}
+{"text":"४०","lang":"hi"}
+{"text":"५०","lang":"hi"}
+{"text":"७५","lang":"hi"}
+{"text":"१००","lang":"hi"}
+{"text":"२००","lang":"hi"}
+{"text":"५००","lang":"hi"}
+{"text":"१०००","lang":"hi"}
+{"text":"२५००","lang":"hi"}
+{"text":"ek","lang":"hinglish"}
+{"text":"do","lang":"hinglish"}
+{"text":"teen","lang":"hinglish"}
+{"text":"char","lang":"hinglish"}
+{"text":"paanch","lang":"hinglish"}
+{"text":"chhe","lang":"hinglish"}
+{"text":"saat","lang":"hinglish"}
+{"text":"aath","lang":"hinglish"}
+{"text":"nau","lang":"hinglish"}
+{"text":"das","lang":"hinglish"}
+{"text":"gyarah","lang":"hinglish"}
+{"text":"barah","lang":"hinglish"}
+{"text":"pandrah","lang":"hinglish"}
+{"text":"bees","lang":"hinglish"}
+{"text":"pachis","lang":"hinglish"}
+{"text":"tees","lang":"hinglish"}
+{"text":"chalis","lang":"hinglish"}
+{"text":"pachaas","lang":"hinglish"}
+{"text":"pachhattar","lang":"hinglish"}
+{"text":"sau","lang":"hinglish"}
+{"text":"dedh","lang":"hinglish"}
+{"text":"dhai","lang":"hinglish"}
+{"text":"sava","lang":"hinglish"}
+{"text":"paune","lang":"hinglish"}
+{"text":"dedh sau","lang":"hinglish"}
+{"text":"dhai sau","lang":"hinglish"}
+{"text":"hazaar","lang":"hinglish"}
+{"text":"lakh","lang":"hinglish"}
+{"text":"aadha","lang":"hinglish"}
+{"text":"chauthai","lang":"hinglish"}
+{"text":"saadhe teen","lang":"hinglish"}
+{"text":"saadhe chaar","lang":"hinglish"}
+{"text":"saadhe paanch","lang":"hinglish"}
+{"text":"saadhe das","lang":"hinglish"}
+{"text":"ek hazaar","lang":"hinglish"}
+{"text":"do hazaar","lang":"hinglish"}
+{"text":"paanch hazaar","lang":"hinglish"}
+{"text":"do hazaar paanch sau","lang":"hinglish"}
+{"text":"ek dozen","lang":"hinglish"}
+{"text":"aadha dozen","lang":"hinglish"}
+{"text":"teen dozen","lang":"hinglish"}
+{"text":"pachaas kilo","lang":"hinglish"}
+{"text":"paanch sau gram","lang":"hinglish"}
+{"text":"sawa kilo","lang":"hinglish"}
+{"text":"paune do kilo","lang":"hinglish"}
+{"text":"dhai kilo","lang":"hinglish"}
+{"text":"dedh kilo","lang":"hinglish"}
+{"text":"one hundred fifty","lang":"mixed"}
+{"text":"do hundred","lang":"mixed"}
+{"text":"teen hundred","lang":"mixed"}
+{"text":"five sau","lang":"mixed"}
+{"text":"do thousand","lang":"mixed"}
+{"text":"three hazaar","lang":"mixed"}
+{"text":"one lakh","lang":"mixed"}
+{"text":"dedh thousand","lang":"mixed"}
+{"text":"dhai thousand","lang":"mixed"}
+{"text":"two hazaar paanch sau","lang":"mixed"}
+{"text":"2 kilo","lang":"mixed"}
+{"text":"5 packet","lang":"mixed"}
+{"text":"10 pieces","lang":"mixed"}
+{"text":"aadha kg","lang":"mixed"}
+{"text":"dhai litre","lang":"mixed"}
+{"text":"1.5 kilo","lang":"mixed"}
+{"text":"2.5 kg","lang":"mixed"}
+{"text":"three and a half kilo","lang":"mixed"}
+{"text":"ek and a half dozen","lang":"mixed"}
+{"text":"50 gram","lang":"mixed"}
+{"text":"पाँच kg","lang":"mixed"}
+{"text":"दो packet","lang":"mixed"}
+{"text":"१० किलो","lang":"mixed"}
+{"text":"ढाई litre","lang":"mixed"}
+{"text":"डेढ़ dozen","lang":"mixed"}
+{"text":"sava kilo","lang":"hinglish"}
+{"text":"paune teen","lang":"hinglish"}
+{"text":"paune chaar","lang":"hinglish"}
+{"text":"sawa do","lang":"hinglish"}
+{"text":"ek sau pachaas","lang":"hinglish"}
+{"text":"do sau pachaas","lang":"hinglish"}
+{"text":"teen sau","lang":"hinglish"}
+{"text":"chaar sau","lang":"hinglish"}
+{"text":"paanch sau","lang":"hinglish"}
+{"text":"nau sau","lang":"hinglish"}
+{"text":"barah sau","lang":"hinglish"}
+{"text":"pandrah sau","lang":"hinglish"}
+{"text":"bees sau","lang":"hinglish"}
+{"text":"pachaas hazaar","lang":"hinglish"}
+{"text":"ek lakh pachaas hazaar","lang":"hinglish"}
+{"text":"छह सौ","lang":"hi"}
+{"text":"सात सौ","lang":"hi"}
+{"text":"आठ सौ","lang":"hi"}
+{"text":"नौ सौ","lang":"hi"}
+{"text":"एक सौ पचास","lang":"hi"}
+{"text":"दो सौ पचास","lang":"hi"}
+{"text":"तीन सौ पचास","lang":"hi"}
+{"text":"चार सौ पचास","lang":"hi"}
+{"text":"पाँच सौ पचास","lang":"hi"}
+{"text":"बारह सौ","lang":"hi"}
+{"text":"पंद्रह सौ","lang":"hi"}
+{"text":"दो हज़ार","lang":"hi"}
+{"text":"तीन हज़ार","lang":"hi"}
+{"text":"चार हज़ार","lang":"hi"}
+{"text":"पाँच हज़ार","lang":"hi"}
+{"text":"दस हज़ार","lang":"hi"}
+{"text":"पच्चीस हज़ार","lang":"hi"}
+{"text":"पचास हज़ार","lang":"hi"}
+{"text":"एक लाख पचास हज़ार","lang":"hi"}
+{"text":"ढाई किलो","lang":"hi"}
+{"text":"डेढ़ किलो","lang":"hi"}
+{"text":"सवा किलो","lang":"hi"}
+{"text":"पौने दो किलो","lang":"hi"}
+{"text":"आधा किलो","lang":"hi"}
+{"text":"एक चौथाई किलो","lang":"hi"}
+{"text":"डेढ़ लीटर","lang":"hi"}
+{"text":"ढाई लीटर","lang":"hi"}
+{"text":"सवा लीटर","lang":"hi"}
+{"text":"पौने दो लीटर","lang":"hi"}
+{"text":"डेढ़ दर्जन","lang":"hi"}
+{"text":"ढाई दर्जन","lang":"hi"}
+{"text":"दो दर्जन","lang":"hi"}
+{"text":"तीन दर्जन","lang":"hi"}
+{"text":"चार दर्जन","lang":"hi"}
+{"text":"पाँच दर्जन","lang":"hi"}
+{"text":"एक पैकेट","lang":"hi"}
+{"text":"दो पैकेट","lang":"hi"}
+{"text":"तीन पैकेट","lang":"hi"}
+{"text":"चार पेटी","lang":"hi"}
+{"text":"पाँच बोरी","lang":"hi"}
+{"text":"छह डिब्बे","lang":"hi"}
+{"text":"सात बोतल","lang":"hi"}
+{"text":"आठ पीस","lang":"hi"}
+{"text":"नौ नग","lang":"hi"}
+{"text":"दस पाउच","lang":"hi"}
+{"text":"एक सौ","lang":"hi"}
+{"text":"दो सौ","lang":"hi"}
+{"text":"तीन सौ","lang":"hi"}
+{"text":"चार सौ","lang":"hi"}
+{"text":"पाँच सौ","lang":"hi"}
+{"text":"छह सौ ग्राम","lang":"hi"}
+{"text":"सात सौ ग्राम","lang":"hi"}
+{"text":"आठ सौ ग्राम","lang":"hi"}
+{"text":"नौ सौ ग्राम","lang":"hi"}
+{"text":"एक किलो","lang":"hi"}
+{"text":"दो किलो","lang":"hi"}
+{"text":"तीन किलो","lang":"hi"}
+{"text":"चार किलो","lang":"hi"}
+{"text":"पाँच किलो","lang":"hi"}
+{"text":"दस किलो","lang":"hi"}
+{"text":"बीस किलो","lang":"hi"}
+{"text":"पचास किलो","lang":"hi"}
+{"text":"सौ किलो","lang":"hi"}
+{"text":"डेढ़ सौ ग्राम","lang":"hi"}
+{"text":"ढाई सौ ग्राम","lang":"hi"}
+{"text":"पौने किलो","lang":"hi"}
+{"text":"सवा दो किलो","lang":"hi"}
+{"text":"साढ़े दो किलो","lang":"hi"}
+{"text":"साढ़े तीन किलो","lang":"hi"}
+{"text":"sau pachaas","lang":"hinglish"}
+{"text":"do sau pachaas","lang":"hinglish"}
+{"text":"teen sau pachaas","lang":"hinglish"}
+{"text":"chaar sau pachaas","lang":"hinglish"}
+{"text":"paanch sau pachaas","lang":"hinglish"}
+{"text":"chhe sau","lang":"hinglish"}
+{"text":"saat sau","lang":"hinglish"}
+{"text":"aath sau","lang":"hinglish"}
+{"text":"nau sau","lang":"hinglish"}
+{"text":"barah sau","lang":"hinglish"}
+{"text":"pandrah sau","lang":"hinglish"}
+{"text":"do hazaar","lang":"hinglish"}
+{"text":"teen hazaar","lang":"hinglish"}
+{"text":"chaar hazaar","lang":"hinglish"}
+{"text":"paanch hazaar","lang":"hinglish"}
+{"text":"das hazaar","lang":"hinglish"}
+{"text":"pachis hazaar","lang":"hinglish"}
+{"text":"pachaas hazaar","lang":"hinglish"}
+{"text":"ek lakh pachaas hazaar","lang":"hinglish"}
+{"text":"dedh kilo","lang":"hinglish"}
+{"text":"dhai kilo","lang":"hinglish"}
+{"text":"sawa kilo","lang":"hinglish"}
+{"text":"paune do kilo","lang":"hinglish"}
+{"text":"aadha kilo","lang":"hinglish"}
+{"text":"ek chauthai kilo","lang":"hinglish"}
+{"text":"dedh litre","lang":"hinglish"}
+{"text":"dhai litre","lang":"hinglish"}
+{"text":"sawa litre","lang":"hinglish"}
+{"text":"paune do litre","lang":"hinglish"}
+{"text":"dedh dozen","lang":"hinglish"}
+{"text":"dhai dozen","lang":"hinglish"}
+{"text":"do dozen","lang":"hinglish"}
+{"text":"teen dozen","lang":"hinglish"}
+{"text":"chaar dozen","lang":"hinglish"}
+{"text":"paanch dozen","lang":"hinglish"}
+{"text":"ek packet","lang":"hinglish"}
+{"text":"do packet","lang":"hinglish"}
+{"text":"teen packet","lang":"hinglish"}
+{"text":"chaar peti","lang":"hinglish"}
+{"text":"paanch bori","lang":"hinglish"}
+{"text":"chhe dabbe","lang":"hinglish"}
+{"text":"saat bottle","lang":"hinglish"}
+{"text":"aath piece","lang":"hinglish"}
+{"text":"nau nag","lang":"hinglish"}
+{"text":"das pouch","lang":"hinglish"}
+{"text":"ek kilo aadha","lang":"hinglish"}
+{"text":"do kilo paune","lang":"hinglish"}
+{"text":"sawa do kilo","lang":"hinglish"}
+{"text":"saadhe do kilo","lang":"hinglish"}
+{"text":"saadhe teen kilo","lang":"hinglish"}
+{"text":"one fifty","lang":"en"}
+{"text":"two fifty","lang":"en"}
+{"text":"three fifty","lang":"en"}
+{"text":"four fifty","lang":"en"}
+{"text":"five fifty","lang":"en"}
+{"text":"six hundred","lang":"en"}
+{"text":"seven hundred","lang":"en"}
+{"text":"eight hundred","lang":"en"}
+{"text":"nine hundred","lang":"en"}
+{"text":"twelve hundred","lang":"en"}
+{"text":"fifteen hundred","lang":"en"}
+{"text":"two thousand","lang":"en"}
+{"text":"three thousand","lang":"en"}
+{"text":"four thousand","lang":"en"}
+{"text":"five thousand","lang":"en"}
+{"text":"ten thousand","lang":"en"}
+{"text":"twenty five thousand","lang":"en"}
+{"text":"fifty thousand","lang":"en"}
+{"text":"one lakh fifty thousand","lang":"en"}
+{"text":"one and a half kilo","lang":"en"}
+{"text":"two and a half kilo","lang":"en"}
+{"text":"one and a quarter kilo","lang":"en"}
+{"text":"three quarter kilo","lang":"en"}
+{"text":"one and a half litre","lang":"en"}
+{"text":"two and a half litre","lang":"en"}
+{"text":"one dozen","lang":"en"}
+{"text":"half a dozen","lang":"en"}
+{"text":"two dozen","lang":"en"}
+{"text":"three dozen","lang":"en"}
+{"text":"four dozen","lang":"en"}
+{"text":"five dozen","lang":"en"}
+{"text":"one packet","lang":"en"}
+{"text":"two packets","lang":"en"}
+{"text":"three packets","lang":"en"}
+{"text":"four cartons","lang":"en"}
+{"text":"five sacks","lang":"en"}
+{"text":"six boxes","lang":"en"}
+{"text":"seven bottles","lang":"en"}
+{"text":"eight pieces","lang":"en"}
+{"text":"nine units","lang":"en"}
+{"text":"ten pouches","lang":"en"}
+{"text":"1.25","lang":"en"}
+{"text":"1.75","lang":"en"}
+{"text":"2.25","lang":"en"}
+{"text":"3.5","lang":"en"}
+{"text":"4.5","lang":"en"}
+{"text":"7.5","lang":"en"}
+{"text":"12.5","lang":"en"}
+{"text":"25.5","lang":"en"}
+{"text":"0.25","lang":"en"}
+{"text":"0.75","lang":"en"}
+{"text":"एक and a half","lang":"mixed"}
+{"text":"ढाई किलो","lang":"hi"}
+{"text":"2.5 किलो","lang":"mixed"}
+{"text":"1.5 लीटर","lang":"mixed"}
+{"text":"पचास packets","lang":"mixed"}
+{"text":"दो hundred","lang":"mixed"}
+{"text":"five hundred ग्राम","lang":"mixed"}
+{"text":"एक dozen","lang":"mixed"}
+{"text":"aadha dozen","lang":"hinglish"}
+{"text":"three पेटी","lang":"mixed"}
+{"text":"चार boxes","lang":"mixed"}
+{"text":"दस pieces","lang":"mixed"}
+{"text":"twenty किलो","lang":"mixed"}
+{"text":"पौने दो kg","lang":"mixed"}
+{"text":"सवा तीन litre","lang":"mixed"}
+{"text":"dedh सौ","lang":"mixed"}
+{"text":"dhai hundred","lang":"mixed"}
+{"text":"एक लाख","lang":"hi"}
+{"text":"do lakh","lang":"hinglish"}
+{"text":"three lakh","lang":"en"}
+{"text":"चार हज़ार पाँच सौ","lang":"hi"}
+{"text":"chaar hazaar paanch sau","lang":"hinglish"}
+{"text":"four hazaar five hundred","lang":"mixed"}
+{"text":"2 dozen","lang":"mixed"}
+{"text":"3.5 kg","lang":"mixed"}
+{"text":"1/2 kilo","lang":"mixed"}
+{"text":"3/4 litre","lang":"mixed"}
