@@ -307,7 +307,7 @@ export function HomeScreen({ onOpenVoice, onOpenBilling }: HomeScreenProps) {
         ) : (
           <ul className="list" style={{ marginTop: '12px', width: '100%' }}>
             {drafts.map((draft) => (
-              <li key={draft.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: '#f8faf9', border: '1px solid #e2ece6', borderRadius: '12px', marginBottom: '8px' }}>
+              <li key={draft.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: '#ffffff', border: '1px solid #d5e3dc', boxShadow: '0 2px 6px rgba(0,0,0,0.06)', borderRadius: '12px', marginBottom: '8px' }}>
                 <div>
                   <strong style={{ display: 'block', color: '#17251f', fontSize: '0.98rem' }}>{draft.summary ?? 'Untitled draft'}</strong>
                   <span className="muted" style={{ fontSize: '0.8rem' }}>Version v{draft.version}</span>
