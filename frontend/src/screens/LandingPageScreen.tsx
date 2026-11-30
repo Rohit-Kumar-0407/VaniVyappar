@@ -178,13 +178,16 @@ export function LandingPageScreen({ onGoToLogin, onGoToSignup, onEnterApp }: Lan
           ======================================================== */}
       <header className="landing-nav-header">
         <div className="landing-nav-container">
-          {/* Brand Banner: Exact image provided */}
+          {/* Brand Banner: Exact image provided + Tagline */}
           <div className="landing-header-brand-wrap">
             <img
               src={brandBannerImg}
               alt="VaniVyappar"
               className="landing-header-brand-banner"
             />
+            <div className="landing-header-tagline-wrap">
+              <span className="landing-header-tagline">VOICE FIRST OPERATIONS</span>
+            </div>
           </div>
 
           {/* Right Side: Login & Sign up buttons only */}

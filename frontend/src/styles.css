@@ -3118,9 +3118,9 @@ thead tr th:last-child {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #f0f8f1;
-  border-bottom: 1px solid #d2e7d5;
-  box-shadow: 0 2px 12px rgba(15, 81, 61, 0.08);
+  background: var(--theme-dark-green, #176b52);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(15, 81, 61, 0.22);
   padding: 10px 0;
 }
 
@@ -4839,13 +4839,13 @@ thead tr th:last-child {
    LANDING NAVBAR: BANNER ON LEFT + LOGIN/SIGNUP ON RIGHT ONLY
    ======================================================== */
 .landing-nav-header {
-  background: #f0f8f1;
-  border-bottom: 1px solid #d2e7d5;
+  background: var(--theme-dark-green, #176b52);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   padding: 10px 24px;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 12px rgba(15, 81, 61, 0.08);
+  box-shadow: 0 4px 16px rgba(15, 81, 61, 0.22);
 }
 
 .landing-nav-container {
@@ -4859,7 +4859,35 @@ thead tr th:last-child {
   width: 100%;
 }
 
+.landing-header-tagline-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.landing-header-tagline {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a3d9bc;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 5px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .landing-header-tagline-wrap {
+    display: none;
+  }
+}
+
 .landing-header-brand-wrap {
+  gap: 16px !important;
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -4904,20 +4932,18 @@ thead tr th:last-child {
 
 .landing-auth-pill-btn--login,
 .landing-auth-pill-btn--signup {
-  background: rgba(255, 255, 255, 0.85) !important;
-  color: #0f513d !important;
-  border: 1.5px solid #176b52 !important;
-  box-shadow: 0 1px 4px rgba(15, 81, 61, 0.08) !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: none !important;
   font-weight: 700 !important;
 }
 
 .landing-auth-pill-btn--login:hover,
 .landing-auth-pill-btn--signup:hover {
-  background: #ffffff !important;
-  color: #083326 !important;
-  border-color: #083326 !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: #ffffff !important;
   transform: translateY(-1px);
-  box-shadow: 0 3px 8px rgba(15, 81, 61, 0.16) !important;
 }
 
 @media (max-width: 540px) {
