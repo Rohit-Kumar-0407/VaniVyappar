@@ -1,9 +1,11 @@
 :root {
   --mic: #dc3838;
-  --green: #176b52;
-  --green-dark: #0f513d;
-  --panel-green-bg: #0f513d;
-  --panel-green-border: #0b3d2e;
+  --theme-dark-green: #229d79;
+  --theme-dark-green-hover: #1b8a6a;
+  --green: #229d79;
+  --green-dark: #176b52;
+  --panel-green-bg: #176b52;
+  --panel-green-border: #0f513d;
   --ink: #17251f;
   --muted: #61726a;
   --bg: #f3f6f3;
@@ -3116,9 +3118,9 @@ thead tr th:last-child {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #0f513d;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 16px rgba(15, 81, 61, 0.2);
+  background: #229d79;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 16px rgba(23, 107, 82, 0.2);
   padding: 10px 0;
 }
 
@@ -3247,7 +3249,7 @@ thead tr th:last-child {
 
 /* --- Hero Section --- */
 .landing-hero-section {
-  background: radial-gradient(110% 120% at 50% 0%, #176b52 0%, #0f513d 50%, #092c21 100%);
+  background: radial-gradient(110% 120% at 50% 0%, #229d79 0%, #176b52 50%, #0f513d 100%);
   color: #ffffff;
   padding: 60px 24px 75px;
   text-align: center;
@@ -4356,7 +4358,7 @@ thead tr th:last-child {
    APP HEADER: BIG BANNER & STACKED SETTINGS UNDER PROFILE
    ======================================================== */
 .app-header {
-  background: var(--theme-dark-green, #176b52);
+  background: var(--theme-dark-green, #229d79);
   padding: 12px 20px 14px;
   display: flex;
   flex-direction: column;
@@ -4833,7 +4835,7 @@ thead tr th:last-child {
    LANDING NAVBAR: BANNER ON LEFT + LOGIN/SIGNUP ON RIGHT ONLY
    ======================================================== */
 .landing-nav-header {
-  background: var(--theme-dark-green, #176b52);
+  background: var(--theme-dark-green, #229d79);
   padding: 10px 24px;
   position: sticky;
   top: 0;
