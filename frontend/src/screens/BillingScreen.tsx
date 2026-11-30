@@ -5,6 +5,7 @@ import type { CommitOut } from '../types/api';
 import { errorMessage } from '../utils/errors';
 import { CommitSummary, SAMPLE_INVOICE, SAMPLE_INVOICE_2 } from '../components/CommitSummary';
 import { DEMO_COMMITS } from './ActivityScreen';
+import fakeUpiQr from '../assets/fake-upi-qr.png';
 
 interface BillingScreenProps {
   onOpenVoice: () => void;
@@ -17,6 +18,7 @@ export function BillingScreen({ onOpenVoice, onOpenDeliveries }: BillingScreenPr
   const [undoing, setUndoing] = useState<string | null>(null);
   const [showCommits, setShowCommits] = useState(false);
   const [activeReceiptTab, setActiveReceiptTab] = useState<'both' | 'sunita' | 'rajesh'>('both');
+  const [showQrModal, setShowQrModal] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -103,15 +105,35 @@ export function BillingScreen({ onOpenVoice, onOpenDeliveries }: BillingScreenPr
           <div className="activity-metric-sub activity-metric-sub--orders">1 bill pending collection</div>
         </div>
 
-        <div className="activity-metric-card">
+        <div className="activity-metric-card activity-metric-card--upi">
           <div className="activity-metric-top">
             <span className="activity-metric-title">Online / UPI Paid</span>
-            <div className="activity-metric-icon activity-metric-icon--deliveries" aria-hidden="true">
-              ⚡
-            </div>
+            <button
+              type="button"
+              className="activity-metric-qr-wrapper"
+              onClick={() => setShowQrModal(true)}
+              title="Click to view Store UPI QR code"
+              aria-label="View UPI QR Code"
+            >
+              <img
+                src={fakeUpiQr}
+                alt="Store UPI QR Code"
+                className="activity-metric-qr-img"
+              />
+            </button>
           </div>
           <div className="activity-metric-value">₹630</div>
-          <div className="activity-metric-sub activity-metric-sub--deliveries">1 bill verified via GPay</div>
+          <div className="activity-metric-sub activity-metric-sub--deliveries" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <span>1 bill verified via GPay</span>
+            <button
+              type="button"
+              onClick={() => setShowQrModal(true)}
+              className="upi-qr-badge-btn"
+              title="Click to view full UPI QR"
+            >
+              QR 🔍
+            </button>
+          </div>
         </div>
 
         <div className="activity-metric-card">
@@ -262,6 +284,71 @@ export function BillingScreen({ onOpenVoice, onOpenDeliveries }: BillingScreenPr
           </ul>
         )}
       </section>
+
+      {/* UPI QR Code Preview Modal */}
+      {showQrModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="qr-modal-title"
+          className="qr-modal-overlay"
+          onClick={() => setShowQrModal(false)}
+        >
+          <div
+            className="qr-modal-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="qr-modal-header">
+              <div>
+                <span className="qr-modal-badge">
+                  BHIM UPI Merchant QR
+                </span>
+                <h4 id="qr-modal-title" style={{ margin: '2px 0 0', fontSize: '1.1rem', color: '#111827' }}>
+                  Shri Ganesh Kirana
+                </h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowQrModal(false)}
+                className="qr-modal-close-btn"
+                aria-label="Close QR Modal"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="qr-modal-img-container">
+              <img
+                src={fakeUpiQr}
+                alt="Store UPI QR Code"
+                className="qr-modal-large-img"
+              />
+            </div>
+
+            <div className="qr-modal-details">
+              <p style={{ margin: '0 0 6px', fontWeight: 600, fontSize: '0.95rem', color: '#1f2937' }}>
+                UPI ID: <span style={{ fontFamily: 'monospace', color: '#15803d', fontWeight: 700 }}>ganeshkirana@okhdfcbank</span>
+              </p>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '0.8rem', color: '#4b5563', margin: '8px 0 16px' }}>
+                <span>Accepted via:</span>
+                <span className="qr-app-pill">GPay</span>
+                <span className="qr-app-pill">PhonePe</span>
+                <span className="qr-app-pill">Paytm</span>
+                <span className="qr-app-pill">BHIM</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="button button--primary"
+              style={{ width: '100%', padding: '10px' }}
+              onClick={() => setShowQrModal(false)}
+            >
+              Close QR Preview
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { useApp } from '../state/AppContext';
 import { HomeScreen } from '../screens/HomeScreen';
 import { VoiceAssistantScreen } from '../screens/VoiceAssistantScreen';
@@ -90,7 +90,7 @@ export function AppShell() {
   const [tab, setTab] = useState<TabId>('home');
   const [overlay, setOverlay] = useState<Overlay>('none');
 
-  const shopName = (() => {
+  const [shopName, setShopName] = useState(() => {
     try {
       const raw = window.localStorage.getItem('vanivyappar.profile');
       if (raw) {
@@ -103,7 +103,25 @@ export function AppShell() {
       // fallback
     }
     return 'Shri Ganesh Kirana & General Store';
-  })();
+  });
+
+  useEffect(() => {
+    const handleStorage = () => {
+      try {
+        const raw = window.localStorage.getItem('vanivyappar.profile');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.shopName === 'string' && parsed.shopName.trim()) {
+            setShopName(parsed.shopName.trim());
+          }
+        }
+      } catch {
+        // fallback
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
 
   function selectTab(next: TabId) {
     setTab(next);
@@ -195,7 +213,29 @@ export function AppShell() {
             <span>{shopName}</span>
           </p>
         </div>
-        <div className="header-actions">
+        <div className="header-actions" style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <button
+            type="button"
+            className="settings-header-btn profile-header-btn"
+            aria-label="Profile"
+            onClick={() => setOverlay(overlay === 'settings' ? 'none' : 'settings')}
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Profile</span>
+          </button>
           <button
             type="button"
             className="settings-header-btn"

@@ -1,4 +1,5 @@
 import type { CommitOut } from '../types/api';
+import fakeUpiQr from '../assets/fake-upi-qr.png';
 
 export interface InvoiceItem {
   name: string;
@@ -179,7 +180,26 @@ export function CommitSummary({
           </div>
           <div className="receipt-meta-col-right">
             <span className="receipt-meta-label">Payment &amp; Dispatch:</span>
-            <strong className="receipt-meta-value">{invoice.paymentMethod}</strong>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
+              {invoice.paymentMethod.includes('UPI') && (
+                <img
+                  src={fakeUpiQr}
+                  alt="UPI QR"
+                  title="Scan / Verified UPI QR Payment"
+                  style={{
+                    width: '26px',
+                    height: '26px',
+                    borderRadius: '5px',
+                    border: '1.5px solid #229d79',
+                    padding: '1px',
+                    background: '#ffffff',
+                    flexShrink: 0,
+                    boxShadow: '0 1px 4px rgba(0,0,0,0.12)',
+                  }}
+                />
+              )}
+              <strong className="receipt-meta-value" style={{ margin: 0 }}>{invoice.paymentMethod}</strong>
+            </div>
             <span className="receipt-dispatch-slot">{invoice.dispatchSlot}</span>
           </div>
         </div>
