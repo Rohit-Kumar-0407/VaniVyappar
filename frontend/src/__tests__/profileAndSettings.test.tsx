@@ -8,17 +8,29 @@ vi.mock('../services/api', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../services/api')>();
   return {
     ...actual,
-    login: vi.fn(),
+    login: vi.fn().mockResolvedValue({
+      accessToken: 'test-token',
+      refreshToken: 'test-refresh',
+      businessId: 'biz-1',
+    }),
     getInventory: vi.fn().mockResolvedValue([]),
     getOrders: vi.fn().mockResolvedValue([]),
     getDeliveries: vi.fn().mockResolvedValue([]),
     listCommits: vi.fn().mockResolvedValue([]),
     listPending: vi.fn().mockResolvedValue([]),
+    getDailySummary: vi.fn().mockResolvedValue({
+      date: '2026-11-30',
+      orders: 0,
+      deliveries: 0,
+      stockMovements: 0,
+      warnings: [],
+    }),
   };
 });
 
 describe('Profile and Settings Functional Flows', () => {
   beforeEach(() => {
+    window.localStorage.clear();
     vi.mocked(api.login).mockResolvedValue({
       accessToken: 'access-1',
       refreshToken: 'refresh-1',
@@ -29,7 +41,6 @@ describe('Profile and Settings Functional Flows', () => {
     vi.mocked(api.getInventory).mockResolvedValue([]);
     vi.mocked(api.getOrders).mockResolvedValue([]);
     vi.mocked(api.getDeliveries).mockResolvedValue([]);
-    window.localStorage.clear();
   });
 
   it('allows opening Profile, editing merchant details, and updating shop name in header', async () => {

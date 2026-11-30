@@ -4497,7 +4497,7 @@ thead tr th:last-child {
   box-sizing: border-box;
 }
 
-.landing-problems-path-svg {
+.landing-problems-path-svg-old {
   position: absolute;
   top: 0;
   left: 0;
@@ -4609,7 +4609,7 @@ thead tr th:last-child {
 }
 
 @media (max-width: 899px) {
-  .landing-problems-path-svg {
+  .landing-problems-path-svg-old {
     display: none;
   }
   
@@ -6682,3 +6682,112 @@ thead tr th:last-child {
   background: rgba(255, 255, 255, 0.22) !important;
   color: #ffffff !important;
 }
+
+
+/* ========================================================
+   OVERRIDE UPDATES: NORMAL BOXES, 3-3 FEATURES & FULL FOOTER CTA
+   ======================================================== */
+
+/* Normal Problem Boxes (no wavy snake SVG, no staggered offsets) */
+.landing-journey-svg-path {
+  display: none !important;
+}
+
+.landing-problems-track-wrap {
+  width: 100% !important;
+  position: static !important;
+}
+
+.landing-problems-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 24px !important;
+  align-items: stretch !important;
+  position: static !important;
+  width: 100% !important;
+}
+
+.landing-problem-box {
+  background: #ffffff !important;
+  border: 1.5px solid #d5e5dc !important;
+  border-radius: 16px !important;
+  padding: 24px 20px !important;
+  box-shadow: 0 4px 16px rgba(15, 81, 61, 0.06) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin: 0 !important;
+  height: auto !important;
+  min-height: 100% !important;
+  box-sizing: border-box !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.landing-problem-box--top,
+.landing-problem-box--bottom {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.landing-problem-box:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 10px 24px rgba(15, 81, 61, 0.12) !important;
+  border-color: #10b981 !important;
+}
+
+/* 3-3 Features Grid */
+.landing-features-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 24px !important;
+  width: 100% !important;
+}
+
+/* Final CTA Section: Length matches footer */
+.landing-final-cta-section {
+  width: 100% !important;
+  padding: 70px 24px !important;
+  box-sizing: border-box !important;
+  background: radial-gradient(110% 120% at 50% 0%, #176b52 0%, #0f513d 50%, #08251c 100%) !important;
+}
+
+.landing-final-cta-container {
+  max-width: 1200px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Responsiveness adjustments */
+@media (max-width: 1024px) {
+  .landing-problems-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 18px !important;
+  }
+  .landing-features-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .landing-problems-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  .landing-features-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  .landing-hero-title {
+    font-size: 2rem !important;
+    line-height: 1.25 !important;
+  }
+  .landing-final-cta-section {
+    padding: 50px 16px !important;
+  }
+  .landing-final-cta-title {
+    font-size: 1.8rem !important;
+  }
+}
+
+.landing-problems-path-svg { display: none !important; }

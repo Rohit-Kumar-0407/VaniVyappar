@@ -253,8 +253,8 @@ export function LandingPageScreen({ onGoToLogin, onGoToSignup, onEnterApp }: Lan
           </div>
 
           <h1 className="landing-hero-title">
-            Bol Ke Vyappar Chalao,
-            <span className="landing-hero-title-highlight"> Ab Vyappar Made Easy.</span>
+            Bol Ke Vyappar Chalao,<br />
+            <span className="landing-hero-title-highlight">Ab Vyappar Made Easy.</span>
           </h1>
 
           <h2 className="sr-only">Run your shop by voice</h2>
@@ -335,45 +335,7 @@ export function LandingPageScreen({ onGoToLogin, onGoToSignup, onEnterApp }: Lan
 
           <div className="landing-problems-journey-wrapper">
             {/* Hand-drawn style connecting path */}
-            <svg
-              className="landing-problems-path-svg"
-              viewBox="0 0 1000 420"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="probPathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#059669" />
-                  <stop offset="30%" stopColor="#10b981" />
-                  <stop offset="70%" stopColor="#047857" />
-                  <stop offset="100%" stopColor="#10b981" />
-                </linearGradient>
-                <filter id="probGlow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="3.5" result="blur" />
-                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                </filter>
-              </defs>
-              
-              {/* Connecting curve matching user drawing */}
-              <path
-                d="M 18 160 C 60 160 85 160 145 160 C 200 160 260 310 380 310 C 450 310 500 240 560 240 C 600 240 620 310 650 310 C 740 310 790 160 870 160 C 920 160 950 250 982 320"
-                stroke="url(#probPathGrad)"
-                strokeWidth="5"
-                strokeDasharray="10 6"
-                strokeLinecap="round"
-                filter="url(#probGlow)"
-              />
-              
-              {/* Start node */}
-              <circle cx="18" cy="160" r="11" fill="#0f513d" stroke="#10b981" strokeWidth="4.5" />
-              <circle cx="18" cy="160" r="4.5" fill="#6ee7b7" />
-              
-              {/* End node */}
-              <circle cx="982" cy="320" r="11" fill="#0f513d" stroke="#10b981" strokeWidth="4.5" />
-              <circle cx="982" cy="320" r="4.5" fill="#6ee7b7" />
-            </svg>
+            
 
             {/* 4 Staggered Problem Boxes */}
             <div className="landing-problems-grid">
@@ -731,7 +693,7 @@ export function LandingPageScreen({ onGoToLogin, onGoToSignup, onEnterApp }: Lan
           ======================================================== */}
       <section className="landing-final-cta-section">
         <div className="landing-final-cta-container">
-          <h2 className="landing-final-cta-title">Upgrade Your Kirana Store to Voice Today</h2>
+          <h2 className="landing-final-cta-title">Upgrade Your Shop to Voice Today</h2>
           <p className="landing-final-cta-sub">
             Join hundreds of forward-thinking merchants running hands-free, faster, and more profitable shops.
           </p>
