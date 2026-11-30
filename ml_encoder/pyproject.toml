@@ -23,6 +23,15 @@ baseline = [
     "python-crfsuite>=0.9.10",
     "scikit-learn>=1.4,<2",
 ]
+encoder = [
+    "torch>=2.2,<3",
+    "transformers>=4.44,<5",
+    "numpy>=1.26,<2",
+]
+stt = [
+    "faster-whisper>=1.0,<2",
+    "av>=11,<17",
+]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
