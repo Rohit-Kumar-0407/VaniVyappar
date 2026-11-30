@@ -190,7 +190,7 @@ export function CommitSummary({
                     width: '26px',
                     height: '26px',
                     borderRadius: '5px',
-                    border: '1.5px solid #229d79',
+                    border: '1.5px solid #2bb78c',
                     padding: '1px',
                     background: '#ffffff',
                     flexShrink: 0,
@@ -198,7 +198,13 @@ export function CommitSummary({
                   }}
                 />
               )}
-              <strong className="receipt-meta-value" style={{ margin: 0 }}>{invoice.paymentMethod}</strong>
+              {invoice.paymentMethod.includes('PAID') ? (
+                <span className="payment-badge payment-badge--paid" style={{ fontSize: '0.82rem', padding: '3px 8px' }}>
+                  {invoice.paymentMethod}
+                </span>
+              ) : (
+                <strong className="receipt-meta-value" style={{ margin: 0 }}>{invoice.paymentMethod}</strong>
+              )}
             </div>
             <span className="receipt-dispatch-slot">{invoice.dispatchSlot}</span>
           </div>

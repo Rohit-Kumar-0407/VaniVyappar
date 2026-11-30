@@ -2108,9 +2108,11 @@ thead tr th:last-child {
 }
 
 .payment-badge--paid {
-  background: #113c21;
+  background: #16a34a;
   color: #ffffff;
   border: none;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(22, 163, 74, 0.3);
 }
 
 .payment-badge--cod {
