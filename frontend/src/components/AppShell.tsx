@@ -10,7 +10,7 @@ import { SettingsScreen } from '../screens/SettingsScreen';
 import brandBannerImg from '../assets/vani-vyappar-banner.png';
 
 type TabId = 'home' | 'voice' | 'inventory' | 'orders' | 'deliveries' | 'billing';
-type Overlay = 'none' | 'import' | 'settings';
+type Overlay = 'none' | 'import' | 'settings' | 'profile';
 
 const tabPaths: Record<TabId, string> = {
   voice: '/',
